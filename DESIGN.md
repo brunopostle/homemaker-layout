@@ -23523,3 +23523,27 @@ The field starts connected and the search sells connection as it goes, so the ne
 search keeping it, not the seeds making it: the connection guard only protects a fully connected
 parent (`--guard-connection=connected`, §39.179-§39.180), and 17 of 67 started that way and none
 finished so.
+
+### 39.262 The edge-spine field with the unrestricted guard: expectations (`homemaker-py-3xvb`)
+
+§39.261's field started connected and the search sold it: 17 of 67 runs fully connected after
+stage 0, none after stage 5, and 43 runs lost a storey over the race. Under the default guard
+(`connected`, §39.179) a partly disconnected design breeds unguarded and outscores the connected
+ones on raw fails. `run_halving_maple_guard_any.sh` re-races the SAME 67 candidates (same files,
+same rng seed per name, same stamp `6191a33+orth 6191a33 82241975c2`) with only
+`--guard-connection=any`, which declines any child that disconnects a storey its parent had
+connected, as §39.173 and §39.178 raced it. A measurement: the default stays as ruled. Stage 0
+pairs candidate by candidate against §39.261 (`pairs.txt`, with `level` and crinkliness
+re-scored); later stages are unpaired. A preflight replays `edge-24`'s control row first. About
+13.5 h. Written before it ran:
+
+1. **The preflight replays exactly** (106 fails).
+2. **Stage 0 loses far fewer storeys**: at most 5 runs lose a storey against the control's 28,
+   and the paired `level` count is lower, outside its MDD.
+3. **Stage 0 pays for it in other fails**: paired total fails +0.5 to +2 against the control
+   (harbor-house paid +0.91 under `any`, §39.178), within or near its MDD.
+4. **The winner has at most 1 `level N not connected`** (control 3), and at least one finalist
+   has none.
+5. **The winner is at 18-26 fails** (control 21): connection bought at about the price of the
+   fails it cost, not free.
+6. **Crinkliness stays at most 6 in the winner** and no double-loaded corridor over 8 m.
