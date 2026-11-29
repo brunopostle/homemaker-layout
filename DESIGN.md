@@ -23547,3 +23547,51 @@ re-scored); later stages are unpaired. A preflight replays `edge-24`'s control r
 5. **The winner is at 18-26 fails** (control 21): connection bought at about the price of the
    fails it cost, not free.
 6. **Crinkliness stays at most 6 in the winner** and no double-loaded corridor over 8 m.
+
+### 39.263 The edge-spine field with the unrestricted guard: read (`homemaker-py-3xvb`)
+
+`run_halving_maple_guard_any.sh`, 2026-11-28 23:45 to 11-29 13:00, at `6191a33+orth 6191a33
+82241975c2` with `--guard-connection=any`. Results in
+`experiments/results/halving-maple-guard-any/`. The preflight replayed `edge-24`'s control row
+at 106 fails exactly, so the stage-0 pairs are clean.
+
+| budget | any: median, best | connected (§39.261): median, best |
+|---|---|---|
+| 4k | 101, 66 | 101, 66 |
+| 16k | 58, 46 | 59, 45 |
+| 32k | 47, 28 | 50, 33 |
+| 64k | 39, 27 | 37, 28 |
+| 128k | `edge-1` **24**, 33, 35 | `edge-1` 21, 25, 33 |
+
+**`edge-1` wins again, at 24 fails, score 2.8e-08** (control's `edge-1` 21 at 2.3e-07; re-scored
+with `homemaker-fitness`, it reproduces). 2 `level N not connected` (control 3), `too many
+stairs (3, max 2)`, crinkliness 5, no double-loaded corridor.
+
+**Stage 0, paired over 67 (`pairs.txt`):** `any` costs **+2.13 fails** a run (95% CI +0.63 to
++3.64, p 0.006, MDD 1.50), and buys no connection that this sample can see: `level` fails 3.10
+against 3.25 (MDD 0.23, underpowered). Structural and crinkliness are level.
+
+**Where storeys are lost.** From `connect.txt`, a seed's `not connected` count before and after
+stage 0: in both races the 16 fully connected seeds lost nothing, so the default guard already
+holds them. The losses are partly disconnected seeds getting worse: 28 runs under `connected`
+(unguarded by ruling) and still **17 under `any`**, which should guard every bred child. So
+something other than breeding disconnects a storey. Two steps have no parent to be judged
+against: the seed's re-tune at the start of a run (`homemaker-py-3fmw`, closed for want of a
+case under the restricted guard) and the finishing unfold + polish. One run's log (`edge-11`,
+4 -> 5) does not say which; that needs an instrumented replay (`homemaker-py-uyfy`).
+
+Against §39.262:
+
+1. **Preflight replays exactly -- held.**
+2. **At most 5 runs lose a storey, `level` lower outside its MDD -- failed**: 17, and +0.15
+   inside an MDD of 0.23.
+3. **Stage-0 cost +0.5 to +2 -- missed narrowly**: +2.13, and measured (beyond its MDD).
+4. **Winner at most 1 `not connected`, a finalist at none -- failed**: 2; finalists 2, 7, 3.
+5. **Winner at 18-26 -- held** (24).
+6. **Crinkliness at most 6, no double-loaded corridor -- held** (5, none).
+
+**What it says.** On this field the unrestricted guard costs two fails a run at 4k and keeps no
+more storeys connected; the winner is the same seed, three fails worse. The default (`connected`)
+stays as ruled, now with a measurement behind it on maple-court too. The connection the field
+loses is lost mostly where no guard looks, so the next question is which unguarded step does it,
+not how hard to guard breeding.
