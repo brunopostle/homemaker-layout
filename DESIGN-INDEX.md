@@ -235,7 +235,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (370 of them, 23689 lines)
+## Every section of DESIGN.md (371 of them, 23747 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -656,4 +656,5 @@ below are the most recent work.
 - §39.262 · 23527-23550 · The edge-spine field with the unrestricted guard: expectations (`homemaker-py-3xvb`)
 - §39.263 · 23551-23602 · The edge-spine field with the unrestricted guard: read (`homemaker-py-3xvb`)
 - §39.264 · 23603-23663 · Which unguarded step disconnects a storey: the count was pieces, and the one real escape is the polish re-tune (`homemaker-py-uyfy`)
-- §39.265 · 23664-23689 · The edge-spine field with a guard that counts pieces: expectations (`homemaker-py-h3ie`)
+- §39.265 · 23664-23690 · The edge-spine field with a guard that counts pieces: expectations (`homemaker-py-h3ie`)
+- §39.266 · 23691-23747 · The edge-spine field with a guard that counts pieces: read (`homemaker-py-h3ie`)

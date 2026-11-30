@@ -23687,3 +23687,61 @@ against `any`). A measurement: the default stays `connected`. About 13.5 h. Writ
 6. **The winner is at 20-30 fails** (`connected` 21, `any` 24): fewer pieces lost, paid for
    elsewhere, so not better on total.
 7. **Crinkliness at most 6 in the winner**, no double-loaded corridor over 8 m.
+
+### 39.266 The edge-spine field with a guard that counts pieces: read (`homemaker-py-h3ie`)
+
+`run_halving_maple_guard_pieces.sh`, 2026-11-30 09:47 to 23:10, objective `6191a33+orth`, search
+`8effedb`, with `--guard-connection=pieces`. Results in `experiments/results/halving-maple-guard-pieces/`.
+The preflight replayed `edge-24`'s control row at 106 fails exactly, so the stage-0 pairs are clean.
+
+| budget | pieces: median, best | any (§39.263): median, best | connected (§39.261): median, best |
+|---|---|---|---|
+| 4k | 103, 66 | 101, 66 | 101, 66 |
+| 8k | 78, 51 | 73, 56 | 73, 54 |
+| 16k | 59, 40 | 58, 46 | 59, 45 |
+| 32k | 51, 36 | 47, 28 | 50, 33 |
+| 64k | 41, 28 | 39, 27 | 37, 28 |
+| 128k | `edge-17` **25**, `edge-1` 28, `edge-2` 36 | `edge-1` 24, 33, 35 | `edge-1` 21, 25, 33 |
+
+**`edge-17` wins at 25 fails, score 8.4e-09**, re-scored with `homemaker-fitness`: 2 `level N not
+connected`, crinkliness 6, no double-loaded corridor. One of its two shafts moved 15 m over the
+race (`stairs.txt`). `edge-1`, the winner of both earlier races, finishes at 28. The finalist
+`edge-2` has every storey connected, at 36 fails.
+
+**Stage 0, paired over 67:**
+
+| against | total fails | `level N not connected` |
+|---|---|---|
+| `connected` (`pairs.txt`) | **+2.91** a run (95% CI +0.70 to +5.12, p 0.011, MDD 2.21) | **-0.64** (3.25 to 2.61, p < 0.001, MDD 0.29) |
+| `any` (`pairs-any.txt`) | +0.78 (CI -0.88 to +2.43, underpowered) | **-0.49** (3.10 to 2.61, p < 0.001, MDD 0.27) |
+
+Structural and crinkliness are level against both.
+
+**Where pieces are lost** (`connect.txt`, which counts pieces). One stage-0 run ended with more
+`not connected` lines than its seed (`cold-c`, 1 to 2: a cold run, whose bootstrap population is
+constructed and so has no parent to be guarded against). No run lost one at any later stage.
+Under `connected` 28 runs lost one at stage 0 and 43 over the race, and under `any` 17 at stage 0.
+6 runs joined a piece at stage 0 (`any` 3), but the number of fully connected runs is unchanged
+at 18 of 67.
+
+Against §39.265:
+
+1. **Preflight replays exactly -- held** (106).
+2. **At most 3 runs lose a piece, at most 1 a storey -- held** (1, `cold-c`).
+3. **`level` lower than both, outside the MDD against `connected` -- held**, and outside it against
+   `any` too.
+4. **Stage-0 cost +1 to +4 against `connected`, 0 to +2 against `any` -- held** (+2.91, +0.78).
+5. **Winner at most 2 `not connected`, a finalist at most 1 -- held** (2; `edge-2` at 0).
+6. **Winner at 20-30 -- held** (25).
+7. **Crinkliness at most 6, no double-loaded corridor -- held** (6, none).
+
+**What it says.** Counting pieces closes the hole §39.264 found: the search no longer gives
+connection away, at any stage. It costs about what `any` costs at 4k (three fails a run against
+the default; the difference from `any` is unresolved), and it buys a measurable 0.5-0.6 fewer
+`not connected` fails a run. It does not buy a better winner: 25 against the default's 21. Nor
+does it make more designs connected: 18 of 67 runs were fully connected after stage 0, as under `any`.
+A guard only keeps what a design already has. The 49 seeds that start in pieces stay in pieces,
+because nothing in the search joins storeys reliably (`bridge_indoors` failed on every design it
+was tried on, §39.259). So connection has to come either from a move that JOINS pieces or from the
+seeds. The default stays `connected` (§39.179). Whether `pieces` should replace it is the owner's
+call: it trades about three fails a run for a search that never sells connection.
