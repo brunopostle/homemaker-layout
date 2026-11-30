@@ -1,0 +1,33 @@
+stage 0: 67 candidates in both races
+
+fails:
+  N=67   connected mean 99.63   pieces mean 102.54   15W/27L/25T (for pieces)
+  mean diff -2.910  sd 9.058  95% CI [-5.120, -0.701]
+  t=-2.630  p=0.0106  wilcoxon p=0.0213
+  minimum detectable difference at N=67: 2.209
+     margin exceeds the MDD -- the sample can support a verdict.
+
+structural:
+  N=67   connected mean 23.31   pieces mean 23.81   19W/23L/25T (for pieces)
+  mean diff -0.493  sd 5.397  95% CI [-1.809, +0.824]
+  t=-0.747  p=0.4578  wilcoxon p=0.4412
+  minimum detectable difference at N=67: 1.317
+  ** UNDERPOWERED: the observed margin (0.493) is BELOW what N=67 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 464 would be needed for a margin this size.
+
+level fails:
+  N=67   connected mean 3.25   pieces mean 2.61   26W/4L/37T (for pieces)
+  mean diff +0.642  sd 1.190  95% CI [+0.352, +0.932]
+  t=4.416  p=0.0000  wilcoxon p=0.0001
+  minimum detectable difference at N=67: 0.290
+     margin exceeds the MDD -- the sample can support a verdict.
+
+crinkliness fails:
+  N=67   connected mean 16.60   pieces mean 17.48   14W/26L/27T (for pieces)
+  mean diff -0.881  sd 5.059  95% CI [-2.115, +0.353]
+  t=-1.425  p=0.1589  wilcoxon p=0.1758
+  minimum detectable difference at N=67: 1.234
+  ** UNDERPOWERED: the observed margin (0.881) is BELOW what N=67 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 130 would be needed for a margin this size.
