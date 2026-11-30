@@ -170,4 +170,7 @@ def test_build_stamp_of_an_old_round(jp):
     """A round built before pairs carried their objective gets it from git."""
     if not R2.is_file():
         pytest.skip("no round-2 pairs")
-    assert jp.build_stamp(2) == "9a14624+orth (from git)"
+    # git's abbreviation length grows with the repository (7 chars, then 8)
+    import re
+    got = re.sub(r"\b([0-9a-f]{7})[0-9a-f]*", r"\1", jp.build_stamp(2))
+    assert got == "9a14624+orth (from git)"

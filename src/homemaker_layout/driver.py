@@ -459,6 +459,27 @@ def _evaluate(root: dom.Node, programme_dir, x0, budget, inner_kw,
     return ind, r.n_evals
 
 
+def _score_as_is(root: dom.Node, programme_dir, *, lineage: str = "seed",
+                 want_grade: bool = False, leaf_sharing: bool = False,
+                 superpose: bool = False, max_share: int | None = None,
+                 conn_grade: bool = False, collapse_insearch: bool = True,
+                 multi_use: bool = False) -> Individual:
+    """An Individual for ``root`` at its current ratios, scored by the same
+    evaluator :func:`_evaluate` uses, with no inner loop (homemaker-py-dbo3)."""
+    fit = _fitness_for(str(programme_dir), leaf_sharing, superpose, max_share,
+                       conn_grade, collapse_insearch, multi_use)
+    dom.link(root)
+    if want_grade:
+        score, fails, grade = fit.score_with_grade(copy.deepcopy(root))
+    else:
+        (score, fails), grade = fit.score_with_fails(copy.deepcopy(root)), 0.0
+    n_hard, n_soft = fitness.tier_counts(fails)
+    return Individual(root=root, fitness=score, n_fails=len(fails),
+                      ratios=innerloop.ratio_map(root), lineage=lineage,
+                      grade=grade, sig=genome.signature(root),
+                      n_hard=n_hard, n_soft=n_soft, fails=tuple(fails))
+
+
 def _tournament(pop: list[Individual], rng: np.random.Generator, key_fn, k: int = 2) -> Individual:
     picks = rng.integers(len(pop), size=k)
     return max((pop[int(i)] for i in picks), key=key_fn)
@@ -1045,6 +1066,25 @@ def search(
                                        shapecurve_warmstart=shapecurve_warmstart,
                                        shapecurve_prune=shapecurve_prune)
             n_evals += used
+            # homemaker-py-dbo3 (DESIGN.md §39.264): the seed's re-tune has no
+            # parent, so the connection guard judges it against the seed as it
+            # stood. In polish_finish the seed is the main search's best, and an
+            # unguarded re-tune disconnected a storey there. Declined, the seed
+            # is kept untuned.
+            if GUARD_CONNECTION != "off":
+                as_is = _score_as_is(copy.deepcopy(seed_root), programme_dir,
+                                     want_grade=use_grade, leaf_sharing=leaf_sharing,
+                                     superpose=superpose, max_share=max_share,
+                                     conn_grade=conn_grade,
+                                     collapse_insearch=collapse_insearch,
+                                     multi_use=multi_use)
+                # One scoring eval, deliberately not counted: counting it would
+                # move every run's stopping point, and no earlier race would
+                # replay (the halving preflights rely on that).
+                if guard_declines(seed_ind.fails, as_is.fails, GUARD_CONNECTION):
+                    _log(f"[{n_evals:6d} evals] connection guard ({GUARD_CONNECTION}) "
+                         f"declined the seed's re-tune; seed kept as it stood")
+                    seed_ind = as_is
             status = admit(seed_ind, pop)
             if move_log is not None:
                 _record(seed_ind, used, status, None)

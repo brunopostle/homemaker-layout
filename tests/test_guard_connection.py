@@ -103,3 +103,52 @@ def test_without_the_guard_those_children_are_admitted(monkeypatch):
     r = _search_where_every_child_disconnects(monkeypatch, guard="off")
     assert r.n_declined == 0
     assert any(not p.lineage.startswith("construct/") for p in r.population)
+
+
+def _seed_search_where_the_retune_disconnects(monkeypatch, guard: str):
+    """A search from a finished design whose seed RE-TUNE (lineage `seed`) is
+    made to fail a storey the seed as written did not (homemaker-py-dbo3)."""
+    real = driver._evaluate
+
+    def evaluate(*a, **k):
+        ind, used = real(*a, **k)
+        if ind.lineage == "seed":
+            ind = dataclasses.replace(ind, fails=ind.fails + ("level 9 not connected",))
+        return ind, used
+
+    monkeypatch.setattr(driver, "_evaluate", evaluate)
+    monkeypatch.setattr(driver, "GUARD_CONNECTION", guard)
+    monkeypatch.setattr(geometry, "ORTHOGONAL_DIVISION", True)
+    try:
+        return driver.search(dom.load(str(PH / "hand-3storey.dom")), str(PH),
+                             budget=1, seed_budget=20, bootstrap=False,
+                             leaf_sharing=False)
+    finally:
+        geometry.clear_cache()
+
+
+def test_the_guard_keeps_the_seed_when_its_retune_disconnects(monkeypatch):
+    r = _seed_search_where_the_retune_disconnects(monkeypatch, guard="any")
+    assert "level 9 not connected" not in r.best.fails
+
+
+def test_without_the_guard_the_seed_retune_is_admitted(monkeypatch):
+    """Negative control for the test above."""
+    r = _seed_search_where_the_retune_disconnects(monkeypatch, guard="off")
+    assert "level 9 not connected" in r.best.fails
+
+
+def test_score_as_is_is_the_canonical_score(monkeypatch):
+    """The untuned seed is scored by the same evaluator a re-tune uses."""
+    from homemaker_layout.fitness import Fitness
+    from homemaker_layout.fitness_cmd import load_config
+
+    monkeypatch.setattr(geometry, "ORTHOGONAL_DIVISION", True)
+    try:
+        root = dom.load(str(PH / "hand-3storey.dom"))
+        ind = driver._score_as_is(root, str(PH), collapse_insearch=False)
+        score, fails = Fitness(*load_config(PH)).score_with_fails(
+            dom.load(str(PH / "hand-3storey.dom")))
+        assert (ind.fitness, ind.fails) == (score, tuple(fails))
+    finally:
+        geometry.clear_cache()

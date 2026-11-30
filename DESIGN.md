@@ -23637,15 +23637,26 @@ final fail count against the race's `out.dom`. `edge-16` replays exactly (110 fa
 
 Neither the run-start re-tune (`homemaker-py-3fmw`) nor the unfold nor the collapse did it. The
 finishing polish (`driver.polish_finish`) starts a fresh `search` on the unfolded best, and that
-search evaluates its seed with `x0=None`: a COLD ratio solve of a tree the main search had
-already tuned. The result is admitted with no parent to be guarded against, and here it lost
-storey 0 for a better score (5.8e-37 to 7.3e-35). One case in 67. It is not what limits this
-field, but it is a hole in the `any` guard and a waste of the main search's ratios.
+search re-tunes its seed (`_evaluate`, `x0=None`, exploratory step sizes). `x0=None` starts
+from the tree's CURRENT ratios, so this is a warm re-tune of the main search's best, now under the
+canonical scorer rather than the sharing one. Its result is admitted with no parent to be guarded
+against, and here it lost storey 0 for a better score (5.8e-37 to 7.3e-35). One case in 67. It
+is not what limits this field, but it is a hole in the `any` guard.
 
 Follow-ups: guarding pieces as well as storeys would be a new guard mode and a race question
-(`homemaker-py-h3ie`). Warm-starting the polish seed from the main best's ratios, or guarding
-it against the main best, closes the escape (`homemaker-py-dbo3`).
+(`homemaker-py-h3ie`). Guarding a seed's re-tune against the seed
+as it stood closes the escape (`homemaker-py-dbo3`).
 
 The first eight losing runs picked for replay could have shown nothing: every one began with all
 three storeys disconnected, so nothing they did could disconnect a new one. Classify before you
 replay.
+
+**Fixed (`homemaker-py-dbo3`).** `driver.search` now judges its seed's re-tune by the connection
+guard against the seed as it stood (`driver._score_as_is`, the same evaluator, no inner loop), and
+keeps the seed untuned when the guard declines. That covers both the run-start re-tune and the
+polish's. The extra scoring eval is not counted, so a run in which the guard does not fire is
+unchanged: `edge-24`'s stage-0 control row still replays at 106 fails. `edge-16` under `any` now
+keeps storey 0 (1, 2 -> 1, 2) and ends at 111 fails against the race's 110. Under the default
+`connected` it can fire only on a fully connected seed, and none of the 16 in either race lost a
+storey, so no recorded race moves. `tests/test_guard_connection.py` holds it, with its negative
+control.
