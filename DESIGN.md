@@ -23745,3 +23745,8 @@ because nothing in the search joins storeys reliably (`bridge_indoors` failed on
 was tried on, §39.259). So connection has to come either from a move that JOINS pieces or from the
 seeds. The default stays `connected` (§39.179). Whether `pieces` should replace it is the owner's
 call: it trades about three fails a run for a search that never sells connection.
+
+**Deferred (owner, 2026-11-30):** the choice of default guard (`connected` or `pieces`) waits until
+the field has been re-raced with a move that joins circulation pieces (`homemaker-py-c0jw`). A guard that never
+gives connection away is worth more once the search can make connection, so the two are raced
+together.
