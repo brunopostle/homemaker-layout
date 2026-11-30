@@ -23595,3 +23595,57 @@ more storeys connected; the winner is the same seed, three fails worse. The defa
 stays as ruled, now with a measurement behind it on maple-court too. The connection the field
 loses is lost mostly where no guard looks, so the next question is which unguarded step does it,
 not how hard to guard breeding.
+
+**Corrected by §39.264:** the counts above are pieces of circulation, not storeys. Under `any`
+only 1 run disconnected a new storey (14 under `connected`); the rest split storeys that were
+already in pieces, which no guard mode looks at.
+
+### 39.264 Which unguarded step disconnects a storey: the count was pieces, and the one real escape is the polish re-tune (`homemaker-py-uyfy`)
+
+§39.263 counted 17 stage-0 runs under `--guard-connection=any` ending with more `level N not
+connected` than their seed, and read that as storeys lost where no guard looks. **Most of it is
+a counting error.** Since the owner's ruling of §39.215 a storey pays one `not connected` fail
+per piece of circulation beyond the first, so `diag_halving_connect.py` (and the `level` family
+in `pairs.txt`) count PIECES. The guard (`driver.disconnects`) compares the SET of storeys named.
+A child that splits an already-disconnected storey into more pieces adds a fail line and passes
+every guard mode, by design.
+
+Re-scoring each stage-0 run's `seed.dom` and `out.dom` canonically and splitting the losses:
+
+| race | runs ending with more `not connected` | a NEW storey disconnected | only more pieces |
+|---|---|---|---|
+| `connected` (§39.261) | 28 | **14** | 14 |
+| `any` (§39.263) | 17 | **1** (`edge-16`) | 16 |
+
+So **the `any` guard does what it says.** It cuts new storey disconnections from 14 runs to 1.
+§39.263's "buys no connection" is wrong at the storey level and right at the piece level,
+which is the unit the objective charges. Whether that is worth +2.13 fails a run is unchanged,
+and so is the default (`connected`, §39.179).
+
+**The one escape, replayed.** `experiments/diag_uyfy_unguarded.py` replays a race run in-process
+with its own arguments and rng seed, logs the disconnected storeys after each step, and checks the
+final fail count against the race's `out.dom`. `edge-16` replays exactly (110 fails):
+
+| step | storeys not connected |
+|---|---|
+| seed (canonical) | 1, 2 |
+| main search: seed re-tune | 1, 2 |
+| main search: best | 1, 2 |
+| unfold (0 copies) | 1, 2 |
+| **polish: seed re-tune** | **0, 1, 2** |
+| polish best, collapse, `out.dom` | 0, 1, 2 |
+
+Neither the run-start re-tune (`homemaker-py-3fmw`) nor the unfold nor the collapse did it. The
+finishing polish (`driver.polish_finish`) starts a fresh `search` on the unfolded best, and that
+search evaluates its seed with `x0=None`: a COLD ratio solve of a tree the main search had
+already tuned. The result is admitted with no parent to be guarded against, and here it lost
+storey 0 for a better score (5.8e-37 to 7.3e-35). One case in 67. It is not what limits this
+field, but it is a hole in the `any` guard and a waste of the main search's ratios.
+
+Follow-ups: guarding pieces as well as storeys would be a new guard mode and a race question
+(`homemaker-py-h3ie`). Warm-starting the polish seed from the main best's ratios, or guarding
+it against the main best, closes the escape (`homemaker-py-dbo3`).
+
+The first eight losing runs picked for replay could have shown nothing: every one began with all
+three storeys disconnected, so nothing they did could disconnect a new one. Classify before you
+replay.
