@@ -243,7 +243,10 @@ AIM_UNDIVIDE = __import__("os").environ.get("HOMEMAKER_AIM_UNDIVIDE", "1") != "0
 # homemaker-py-1d5p (owner's ruling, §39.179): by default only a parent with
 # EVERY storey connected is guarded -- `connected`. `any` is the guard as
 # §39.173/§39.178 raced it (any parent, any new disconnection); `off` is none.
-GUARD_MODES = ("off", "any", "connected")
+# homemaker-py-h3ie (§39.264): `pieces` is `any` counted as the objective counts
+# it since §39.215 -- one fail per piece beyond the first -- so a child that
+# splits a storey already in pieces into more is declined too.
+GUARD_MODES = ("off", "any", "connected", "pieces")
 
 
 def guard_mode(v: str) -> str:
@@ -274,11 +277,24 @@ def disconnects(child_fails, parent_fails) -> bool:
     return bool(_unconnected_levels(child_fails) - _unconnected_levels(parent_fails))
 
 
+def _unconnected_pieces(fails) -> dict:
+    """``level N not connected`` lines per storey: its pieces beyond the first."""
+    out: dict = {}
+    for f in fails:
+        if f.startswith("level ") and f.endswith(" not connected"):
+            out[f] = out.get(f, 0) + 1
+    return out
+
+
 def guard_declines(child_fails, parent_fails, mode: str) -> bool:
     """True when the connection guard in ``mode`` turns the child away. Under
-    `connected` a parent already partly disconnected breeds unguarded."""
+    `connected` a parent already partly disconnected breeds unguarded; under
+    `pieces` any storey in more pieces than the parent's is declined."""
     if mode == "off":
         return False
+    if mode == "pieces":
+        parent = _unconnected_pieces(parent_fails)
+        return any(n > parent.get(f, 0) for f, n in _unconnected_pieces(child_fails).items())
     if mode == "connected" and _unconnected_levels(parent_fails):
         return False
     return disconnects(child_fails, parent_fails)

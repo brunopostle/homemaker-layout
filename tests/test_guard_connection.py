@@ -152,3 +152,17 @@ def test_score_as_is_is_the_canonical_score(monkeypatch):
         assert (ind.fitness, ind.fails) == (score, tuple(fails))
     finally:
         geometry.clear_cache()
+
+
+def test_pieces_mode_counts_pieces_as_the_objective_does():
+    """homemaker-py-h3ie (§39.264): since §39.215 a storey pays one fail per
+    piece beyond the first; `any` sees only WHICH storeys, `pieces` how many."""
+    one, two = ["level 1 not connected"], ["level 1 not connected"] * 2
+    assert not driver.guard_declines(two, one, "any")     # the hole
+    assert driver.guard_declines(two, one, "pieces")
+    assert driver.guard_declines(one, [], "pieces")       # a new storey, as `any`
+    assert not driver.guard_declines(one, two, "pieces")  # joining is welcome
+    assert not driver.guard_declines(two, two, "pieces")
+    assert driver.guard_mode("pieces") == "pieces"
+    from homemaker_layout import evolve
+    assert evolve._parse_args(["init.dom", "--guard-connection=pieces"]).guard_connection == "pieces"

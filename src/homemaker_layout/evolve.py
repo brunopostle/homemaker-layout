@@ -286,6 +286,8 @@ def _parse_args(argv=None) -> argparse.Namespace:
                         "MODE 'connected' guards only a parent with every "
                         "storey connected (owner's ruling, §39.179); 'any' "
                         "guards every parent, as §39.173/§39.178 raced it; "
+                        "'pieces' also declines a storey split into more "
+                        "pieces (homemaker-py-h3ie); "
                         "'off' is no guard (default: connected)")
     p.add_argument("--no-guard-connection", dest="guard_connection",
                    action="store_const", const="off",

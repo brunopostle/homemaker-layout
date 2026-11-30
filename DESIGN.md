@@ -23660,3 +23660,30 @@ keeps storey 0 (1, 2 -> 1, 2) and ends at 111 fails against the race's 110. Unde
 `connected` it can fire only on a fully connected seed, and none of the 16 in either race lost a
 storey, so no recorded race moves. `tests/test_guard_connection.py` holds it, with its negative
 control.
+
+### 39.265 The edge-spine field with a guard that counts pieces: expectations (`homemaker-py-h3ie`)
+
+§39.264 found the `any` guard holds STOREYS (1 run of 67 disconnected a new one, against 14
+under `connected`) but not PIECES: 16 runs split a storey already in pieces into more, which
+costs a fail each since §39.215 and which no guard looked at. `--guard-connection=pieces`
+(`driver.guard_declines`) declines a bred child, or a seed's re-tune (`homemaker-py-dbo3`), that
+leaves any storey in more pieces than its parent had. `run_halving_maple_guard_pieces.sh`
+re-races the same 67 candidates (same files, same rng seed per name, objective `6191a33+orth`)
+with only that flag. The search commit has moved since §39.261/§39.263 (the seed re-tune guard,
+which changed `edge-16` under `any` and nothing under `connected`), so the stamp check is on
+the objective alone and the preflight replays `edge-24`'s control row under the default guard.
+Stage 0 pairs against both earlier races (`pairs.txt` against `connected`, `pairs-any.txt`
+against `any`). A measurement: the default stays `connected`. About 13.5 h. Written before it ran:
+
+1. **The preflight replays exactly** (106 fails).
+2. **Stage 0 almost never loses a piece**: at most 3 runs end with more `not connected` lines
+   than their seed (`any` 17, `connected` 28), and at most 1 with a new storey disconnected.
+3. **The paired `level` count is lower** than both earlier races, outside its MDD against
+   `connected`; against `any` lower, though perhaps within the MDD (0.23 there).
+4. **Stage 0 pays in other fails**: paired total fails +1 to +4 against `connected` (`any` paid
+   +2.13) and 0 to +2 against `any`. Over +4 would mean the guard starves the search.
+5. **The winner has at most 2 `level N not connected`** (`connected` 3, `any` 2), and at least
+   one finalist at most 1.
+6. **The winner is at 20-30 fails** (`connected` 21, `any` 24): fewer pieces lost, paid for
+   elsewhere, so not better on total.
+7. **Crinkliness at most 6 in the winner**, no double-loaded corridor over 8 m.
