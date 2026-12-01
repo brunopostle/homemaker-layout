@@ -23843,3 +23843,77 @@ Written before it ran:
 6. **The guard still holds**: at most 3 stage-0 runs end with more pieces than their seed.
 7. **The winner is at 20-30 fails with at most 1 `level N not connected`**, and at least two
    finalists fully connected (`pieces`: winner 25 with 2, one finalist at 0).
+
+### 39.269 Partial cover: the design, priced (`homemaker-py-vcop`)
+
+The owner's ruling (§39.268): an outdoor cell is covered only where something stands over it.
+Today `dom.is_covered` (Urb's `Is_Covered`) answers yes if ANY indoor leaf stands over any part
+of it. `experiments/diag_vcop_partial_cover.py` prices candidate rules by monkeypatch before
+anything changes, the counterfactual pattern of §39.72.
+
+**Where a cell can be partly covered.** An upper storey inherits the cuts below it, so the node
+over an outdoor cell has the same footprint. When that node is divided further, its leaves split
+the cell. If some are indoor and some outdoor, the cell is partly covered. That is rare in
+finished designs: 6 of 72 `+orth` cold-start designs, and none of 1,088 halving-race designs
+(`halving-*/`). It is also NOT what `bridge_circulation`'s retype makes. Of the 128 courtyard
+cells it newly covered in §39.267's census (41 at `O` cost 6), every one was covered whole,
+because the retyped cell spans the cell below. Only the cut variant (`--bridge-cut`), which
+lays a strip across the cell above, leaves part of a courtyard open.
+
+**The design: three questions, because `is_covered` has three kinds of reader.**
+
+| reader | question | rule |
+|---|---|---|
+| the cell's own status: `covered outside above ground`, `unsupported covered outside`, `enclosed outside`, "uncovered outside is lit by definition", the void test (§39.58), the width exemption, and the mirrors in `solver.py`, `shapecurve.py`, `rooms_export.py` | is this cell covered outside? | by **majority of area**: covered when at least half is under indoor leaves. A tie stays covered, with a 1e-6 tolerance, because `mutate_divide` cuts at 0.5 and float area must not decide it |
+| daylight: `Fitness.area_outside`, the whole of crinkliness | how much of the wall a room shares with the cell lets light in | **wall**: the stretch of the shared wall that faces an open part of the cell; or **fraction**: the shared wall scaled by the cell's open fraction |
+| cost: `Fitness.leaf_cost` | what the area costs | **by area**: the covered fraction at the covered rate, the rest at the open rate (a void above ground: nothing, v8n) |
+| indoor cells (the stair checks in `fitness.py`, the operators) | is there a storey above? | **unchanged** |
+
+A cell with nothing over it, only open cells over it, or only indoor cells over it scores
+exactly as today, so only partly covered cells can move.
+
+**Priced on the corpus** (`--rule wall`, then `--rule fraction`): 6 of 72 designs move. Five by
+less than 0.5% of score with no fail changed. One (`maple-court/coldstart-1a24b6a+orth-500000-s0`)
+gains x8.5: its cell `1/lrlr` is 49.9% covered, so it stops being covered outside above ground,
+and two rooms beside it gain daylight (91 to 88 fails). The two rules agree on every fail; the
+scores differ in the fourth figure.
+
+**Priced on the joining move** (§39.267's census, 67 designs, 3 draws, `diag_c0jw_bridge.py --cover`):
+
+| arm | rule | fails vs re-tuned parent, median | cuts alone | joined and no worse |
+|---|---|---|---|---|
+| cut, `O` cost 0 | today (`any`) | +7 | +8, better in 1/67 | 7/147 |
+| cut, `O` cost 0 | **wall** | +4 | **+2, better in 21/67** | 30/147 |
+| cut, `O` cost 0 | fraction | +4 | +2, better in 23/67 | 31/147 |
+| cut, `O` cost 6 | today | +3 | +6, better in 5/45 | 44/147 |
+| cut, `O` cost 6 | **wall** | **+2** | +2, better in 15/45 | **54/147** |
+| retype, `O` cost 6 | today | +3 | -- | 39/147 |
+| retype, `O` cost 6 | wall | +3 | -- | 39/147 (identical: retypes cover whole cells) |
+
+- **Partial cover rescues the cut, as expected.** A strip across a courtyard now costs a median
+  +2 instead of +8, and one cut in three leaves the design no worse. The retype is untouched.
+  That is the check the arm was there for.
+- **Cut plus `O` cost 6 under the new rule is the best joining move measured**: 54 of 147
+  bridges join a piece and come out no worse, against 39 for the move now racing.
+- **Wall and fraction cannot be told apart here** (30 against 31 joined and no worse). The
+  choice between them is a question of meaning. `wall` is the literal reading of "only where
+  something stands over it": a window directly under the strip gets nothing, and one beside
+  the open part gets all of it. It also rewards a bridge that runs away from windows. `fraction`
+  lights every window on the courtyard a little less. Recommended: **wall**.
+
+**A null that was not a null.** The first census run reported all three rules identical. The patch
+had been applied before `multiprocessing.Pool` started, and Python 3.14 starts workers by
+forkserver, so they re-imported the unpatched scorer. The workers now patch themselves through
+the pool's initializer, and the census prints which `is_covered` every worker scored with. It
+refuses to report if that is not the rule asked for. This is the CLAUDE.md rule about negative
+controls, met again; the `retype, wall` row reproducing `retype, today` exactly is that check
+done after the fact.
+
+**To land it** (owner: wall or fraction?), after the bridge race (§39.268) finishes:
+`geometry.covered_fraction(leaf)` (area of the indoor leaves over it, by polygon intersection
+where the leaves above are larger than the cell), an outdoor branch in the status readers, and
+`area_outside` / `leaf_cost` as above. Then `tests/` pins: a half-covered cell is covered, a 49%
+one is not, and the score of every design with no partly covered cell is bit-identical
+(`diag_8b2u_score_cost.py --snapshot/--diff`). Then a sweep's expectations, because this moves
+the objective stamp. The racing question that follows is the bridge with `--bridge-cut
+--bridge-outside-cost 6` under the new rule, against a fresh control.

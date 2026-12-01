@@ -82,7 +82,8 @@ def one(args):
     geometry.clear_cache()
     parent = driver._score_as_is(copy.deepcopy(root), str(PROG))
     if not pieces(parent.fails):
-        return {"path": str(path), "pieces": 0}
+        return {"path": str(path), "pieces": 0,
+                "cover": dom.is_covered.__module__ + "." + dom.is_covered.__name__}
     control = tuned(copy.deepcopy(root), budget)
     rows = []
     for seed in range(draws):
@@ -105,6 +106,7 @@ def one(args):
             "fam": collections.Counter(map(family, t.fails)),
         })
     return {"path": str(path), "pieces": pieces(parent.fails),
+            "cover": dom.is_covered.__module__ + "." + dom.is_covered.__name__,
             "parent_fails": parent.n_fails, "parent_missing": missing(parent.fails),
             "control_fails": control.n_fails,
             "control_fam": collections.Counter(map(family, control.fails)), "control_pieces": pieces(control.fails),
@@ -166,6 +168,13 @@ def report(results, draws):
         print(f"  {name:10s} {r['pieces']} -> {r['control_pieces']}   {cells}")
 
 
+def _apply_cover(rule: str) -> None:
+    """Score under ``rule`` (``diag_vcop_partial_cover.RULES``) in this process."""
+    sys.path.insert(0, str(REPO / "experiments"))
+    import diag_vcop_partial_cover
+    diag_vcop_partial_cover.patch(rule)
+
+
 def self_test() -> int:
     """The census must be able to see a join: give it a design whose storey was
     split by retyping one corridor cell, and require a bridge that clears it."""
@@ -206,15 +215,27 @@ def main(argv=None) -> int:
     ap.add_argument("--slots", type=int, default=8)
     ap.add_argument("--outside-cost", type=float, default=operators.BRIDGE_OUTSIDE_COST,
                     help="the bridge's cost to cross an O cell (operators.BRIDGE_OUTSIDE_COST)")
+    ap.add_argument("--cover", default="any",
+                    help="cover rule, from diag_vcop_partial_cover.py (any = today's objective)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
+    if a.cover != "any":
+        _apply_cover(a.cover)
     if not geometry.ORTHOGONAL_DIVISION:
         sys.exit("set HOMEMAKER_ORTHOGONAL_DIVISION=1")
     if a.self_test:
         return self_test()
-    with mp.Pool(a.slots) as pool:
+    # Each worker patches itself: Python 3.14 starts workers by forkserver, so a
+    # patch made here before the pool would not reach them.
+    with mp.Pool(a.slots, initializer=_apply_cover, initargs=(a.cover,)) as pool:
         results = pool.map(one, [(p, a.draws, a.budget, a.outside_cost) for p in a.doms], chunksize=1)
-    print(f"bridge outside cost {a.outside_cost:g}, cut {operators.BRIDGE_CUT}")
+    print(f"bridge outside cost {a.outside_cost:g}, cut {operators.BRIDGE_CUT}, cover {a.cover}")
+    # §39.269: a patch made in the parent once failed to reach the workers and
+    # three rules reported identical numbers. Say which rule each worker scored.
+    seen = sorted({r.get("cover", "?") for r in results})
+    print(f"  is_covered in the workers: {', '.join(seen)}")
+    if (a.cover == "any") != (seen == ["homemaker_layout.dom.is_covered"]):
+        sys.exit(f"!!! --cover {a.cover} did not reach the workers ({seen})")
     report(results, a.draws)
     return 0
 
