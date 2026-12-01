@@ -786,6 +786,14 @@ def _ordered_components(G, nodes) -> list[list[dom.Node]]:
     return sorted(comps, key=lambda c: path(c[0]))
 
 
+# homemaker-py-c0jw (DESIGN.md §39.267): what a bridge pays to cross a generic
+# outside (`O`) cell. 0, the original, made `O` the free route, and on
+# maple-court 149 of 158 bridged cells were `O`: the courtyard air over a lower
+# storey, which a corridor roofs over, burying its neighbours' daylight. A
+# required room costs 5 and anything else 1.
+BRIDGE_OUTSIDE_COST = float(__import__("os").environ.get("HOMEMAKER_BRIDGE_OUTSIDE_COST", "0"))
+
+
 def mutate_bridge_circulation(root: dom.Node, rng: np.random.Generator,
                               types: list[str], reqs=None) -> tuple[dom.Node, str]:
     """Repair operator (homemaker-py-8sh): retype the leaves on the cheapest
@@ -821,7 +829,7 @@ def mutate_bridge_circulation(root: dom.Node, rng: np.random.Generator,
         if not n.type:
             return 1
         if n.type in dom.GENERIC_OUTSIDE:
-            return 0
+            return BRIDGE_OUTSIDE_COST
         if reqs and n.type in reqs:
             return 5
         return 1
@@ -868,10 +876,82 @@ def mutate_bridge_circulation(root: dom.Node, rng: np.random.Generator,
         return _finalise(child), "bridge_circulation noop"
 
     li, path = _pick(rng, per_level)
+    names = ",".join(leaf.id or "root" for leaf in path)
+    if BRIDGE_CUT:
+        cut = _bridge_by_cutting(child, li, [leaf.id for leaf in path], rng)
+        if cut is not None:
+            return _finalise(cut), f"bridge_circulation lvl{li}: {names} cut"
     for leaf in path:
         leaf.type = "C"
-    names = ",".join(leaf.id or "root" for leaf in path)
     return _finalise(child), f"bridge_circulation lvl{li}: {names} -> C"
+
+
+# homemaker-py-c0jw (DESIGN.md §39.267): bridge by CUTTING a corridor strip
+# through each cell of the path instead of retyping it whole. The lesson of
+# §39.74/§39.75 for shafts, in a second place: on maple-court a whole-cell
+# bridge roofed a courtyard (149 of 158 cells were `O`) and cost a median +8
+# fails, almost all crinkliness. A strip leaves the rest of the cell what it was.
+BRIDGE_CUT = __import__("os").environ.get("HOMEMAKER_BRIDGE_CUT", "0") == "1"
+# `width_circulation` targets 2.4 m and fails below about 1.97 m.
+_BRIDGE_STRIP_M = 2.4
+
+
+def _bridge_by_cutting(root: dom.Node, li: int, ids: list[str],
+                       rng: np.random.Generator) -> "dom.Node | None":
+    """``root`` with a ``C`` strip cut through each cell named in ``ids`` on
+    storey ``li`` so that the storey's circulation has fewer pieces, or None
+    if no combination of cuts does. Each cell may be cut across either axis,
+    the strip on either side; a combination is kept only if the storey's own
+    leaf graph (the scorer's adjacency) shows fewer circulation pieces. A
+    cell too narrow to leave a useful remainder beside a strip is not cut."""
+    import itertools
+
+    import networkx as nx
+
+    from . import geometry as _geo, graph as _graph
+
+    def n_pieces(tree: dom.Node) -> int:
+        _geo.clear_cache()
+        lvl = dom.levels(tree)[li]
+        G = _geo.leaf_graph(lvl, _graph.DOOR_WIDTH)
+        circ = [n for n in G.nodes() if dom.is_circulation(n)]
+        return nx.number_connected_components(G.subgraph(circ)) if circ else 0
+
+    before = n_pieces(root)
+    options = []
+    for cid in ids:
+        leaf = dom.levels(root)[li].by_id(cid)
+        if leaf is None or _geo.n_edges(leaf) != 4:
+            return None
+        opts = []
+        for rot in (0, 1):
+            span = (_geo.edge_length(leaf, rot) + _geo.edge_length(leaf, rot + 2)) / 2.0
+            if span < 2.0 * _BRIDGE_STRIP_M:
+                continue
+            f = _BRIDGE_STRIP_M / span
+            opts += [(rot, f, "l"), (rot, 1.0 - f, "r")]
+        if not opts:
+            return None
+        options.append(opts)
+    combos = list(itertools.product(*options))
+    if len(combos) > 64:
+        return None
+    good = []
+    for combo in combos:
+        trial = _finalise(copy.deepcopy(root))
+        for cid, (rot, ratio, side) in zip(ids, combo):
+            node = dom.levels(trial)[li].by_id(cid)
+            kept = node.type
+            node.division = [ratio, ratio]
+            node.rotation = rot
+            strip, rest = dom.Node(type="C"), dom.Node(type=kept)
+            node.left, node.right = (strip, rest) if side == "l" else (rest, strip)
+            node.type = None
+        _finalise(trial)
+        if n_pieces(trial) < before:
+            good.append(trial)
+    _geo.clear_cache()
+    return _pick(rng, good) if good else None
 
 
 def repair_circulation_settled(lvl: dom.Node, reqs, max_bridges: int = 8) -> int:

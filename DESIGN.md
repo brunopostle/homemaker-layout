@@ -23750,3 +23750,64 @@ call: it trades about three fails a run for a search that never sells connection
 the field has been re-raced with a move that joins circulation pieces (`homemaker-py-c0jw`). A guard that never
 gives connection away is worth more once the search can make connection, so the two are raced
 together.
+
+### 39.267 A move that joins circulation pieces: the census (`homemaker-py-c0jw`)
+
+§39.266 left maple-court's edge field with 49 of 67 seeds in pieces and nothing that joins them.
+A joining move exists: `bridge_circulation` (`homemaker-py-8sh`), which on a storey in pieces
+finds the cheapest path between two pieces and retypes the cells on it to `C`. It has been off
+since §22's null, measured on cold runs under an older objective with no guard. Since §39.237
+(`STAIRS_JOIN_STOREYS` off) its storey-by-storey components are exactly the pieces the scorer
+charges, so it aims at the right thing.
+
+`experiments/diag_c0jw_bridge.py` applies it to each of the `pieces` race's 67 stage-0 designs
+(3 draws), re-tunes each child as the search would (`driver._evaluate`, 80 evals, in-search
+collapse), and compares it with the parent re-tuned on the same budget. Its `--self-test`
+removes a corridor cell and requires the census to see the operator put the piece back.
+
+**As it stands, it joins every time and costs eight fails.** It fired on all 49 designs in pieces
+and removed a piece in 147 of 147 draws, usually by retyping one cell. But against the re-tuned
+parent it cost a median **+8 fails** (8 of 147 better), and crinkliness was +11.6 of that. 149 of
+the 158 cells it retyped were outside (`O`), because its path cost made `O` free ("nothing
+displaced", as for `place_missing`). On the upper storeys an `O` cell is the air over a
+courtyard, and `dom.is_covered` (Urb's `Is_Covered`) counts an outdoor cell covered when ANY leaf
+above it is indoor. A corridor over part of a courtyard roofs all of it, and every room around it
+loses that daylight. This is §39.74's lesson about shafts, met again in another operator.
+
+**Priced and cut variants** (`operators.BRIDGE_OUTSIDE_COST`, `--bridge-outside-cost`; a room
+costs 5, anything else 1; `operators.BRIDGE_CUT`, `--bridge-cut`, cuts a 2.4 m `C` strip through
+each cell instead of retyping it, keeping the rest of the cell's type, and is used only where the
+scorer's own leaf graph confirms the cut joins):
+
+| arm | fails vs re-tuned parent, median | crinkliness / bridge | rooms lost / bridge | joined and no worse |
+|---|---|---|---|---|
+| retype, `O` cost 0 (original) | +8 | +11.3 | +0.06 | 8/147 |
+| retype, `O` cost 3 | +8 | +11.3 | +0.10 | 5/147 |
+| **retype, `O` cost 6** | **+3** | +4.1 | +0.54 | **39/147** |
+| retype, `O` cost 12 | +3 | +3.0 | +0.69 | 39/147 |
+| cut, `O` cost 0 | +7 (cuts alone +8) | +9.6 | +0.01 | -- |
+| cut, `O` cost 6 | +3 (cuts alone +6) | +3.3 | +0.44 | -- |
+| cut, `O` cost 50 | +3 (cuts alone +5) | +0.8 | +1.50 | -- |
+
+- **The cut does not rescue it.** A strip over part of a courtyard still roofs the whole of it, by
+  the same rule. Through a room it leaves a narrow corridor beside a narrowed room, which costs
+  crinkliness again (cuts alone +5 to +8). The retype through a room costs a missing room
+  instead, which `place_missing` can put back elsewhere. `--bridge-cut` stays off.
+- **Pricing `O` at 6 quadruples the useful bridges**: 39 of 147 join a piece and come out no
+  worse in total, against 8. Beyond 6 nothing improves, and more rooms are lost.
+- Even the best arm costs a median +3 fails for the one it clears. Most bridges lose on total
+  fails, so a race will keep only the minority that pay. 39 in 147 is a rate a 4k stage can find.
+
+Both knobs are search knobs, recorded in `search_config` (`SEARCH_KNOBS`); the defaults leave
+the operator as it was. Note that `polish_finish` does not pass `enable_bridge_circulation`, so
+a run's finishing polish never bridges. `tests/test_bridge_outside_cost.py` holds the price, with
+the original as its negative control.
+
+The cover rule itself (`is_covered`: any indoor leaf above covers all of an outdoor cell) is an
+objective question and is left alone here. A partial-cover rule would let a narrow corridor cross
+a courtyard and keep most of its light. That is the owner's to rule on, not something to land
+because a move would score better under it.
+
+**Next:** the race the owner asked for (§39.266's deferral). The same 67 candidates with
+`--bridge-circulation --bridge-outside-cost 6`, once under each guard, paired at stage 0 with the
+`connected` race (§39.261) and the `pieces` race (§39.266).

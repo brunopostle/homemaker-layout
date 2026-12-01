@@ -335,6 +335,18 @@ def _parse_args(argv=None) -> argparse.Namespace:
                    help="a repair move that gives a token room's cell (under "
                         "token_fraction of its target, or a sliver) to the "
                         "cell beside it (owner's ruling, §39.249; default: on)")
+    p.add_argument("--bridge-outside-cost", dest="bridge_outside_cost", type=float,
+                   default=float(os.environ.get("HOMEMAKER_BRIDGE_OUTSIDE_COST", "0")),
+                   help="homemaker-py-c0jw (DESIGN.md §39.267): what a "
+                        "bridge_circulation path pays to cross an outside (O) "
+                        "cell; a required room pays 5, anything else 1. 0, the "
+                        "original, routes bridges over courtyards (default: 0)")
+    p.add_argument("--bridge-cut", dest="bridge_cut",
+                   action=argparse.BooleanOptionalAction,
+                   default=_env_bool("HOMEMAKER_BRIDGE_CUT", False),
+                   help="homemaker-py-c0jw (DESIGN.md §39.267): bridge_circulation "
+                        "cuts a corridor strip through each cell instead of "
+                        "retyping it whole; measured worse (default: off)")
     p.add_argument("--split-stair", dest="split_stair",
                    action=argparse.BooleanOptionalAction,
                    default=_env_bool("HOMEMAKER_SPLIT_STAIR", True),
@@ -538,6 +550,10 @@ def main(argv=None) -> int:
     os.environ["HOMEMAKER_REMOVE_TOKEN"] = "1" if args.remove_token else "0"
     os.environ["HOMEMAKER_GUARD_CONNECTION"] = args.guard_connection
     driver.GUARD_CONNECTION = args.guard_connection
+    os.environ["HOMEMAKER_BRIDGE_OUTSIDE_COST"] = repr(float(args.bridge_outside_cost))
+    driver.operators.BRIDGE_OUTSIDE_COST = float(args.bridge_outside_cost)
+    os.environ["HOMEMAKER_BRIDGE_CUT"] = "1" if args.bridge_cut else "0"
+    driver.operators.BRIDGE_CUT = bool(args.bridge_cut)
     os.environ["HOMEMAKER_GUARD_DOUBLE_LOADED"] = "1" if args.guard_double_loaded else "0"
     driver.GUARD_DOUBLE_LOADED = bool(args.guard_double_loaded)
     os.environ["HOMEMAKER_SEED_SOLVER"] = "1" if args.seed_solver else "0"
@@ -651,6 +667,8 @@ def main(argv=None) -> int:
     print(f"pivot3             : {args.pivot3}", file=sys.stderr)
     print(f"swap cells         : {args.swap_cells}", file=sys.stderr)
     print(f"split stair        : {args.split_stair}", file=sys.stderr)
+    print(f"bridge outside cost: {args.bridge_outside_cost:g}", file=sys.stderr)
+    print(f"bridge cut         : {args.bridge_cut}", file=sys.stderr)
     print(f"merge circulation  : {args.merge_circulation}", file=sys.stderr)
     print(f"remove token       : {args.remove_token}", file=sys.stderr)
     print(f"guard connection   : {args.guard_connection}", file=sys.stderr)
