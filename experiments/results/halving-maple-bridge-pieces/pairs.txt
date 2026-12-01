@@ -1,0 +1,37 @@
+stage 0: 67 candidates in both races
+
+fails:
+  N=67   pieces mean 102.54   bridge mean 100.84   34W/27L/6T (for bridge)
+  mean diff +1.701  sd 9.037  95% CI [-0.503, +3.906]
+  t=1.541  p=0.1281  wilcoxon p=0.1112
+  minimum detectable difference at N=67: 2.204
+  ** UNDERPOWERED: the observed margin (1.701) is BELOW what N=67 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 111 would be needed for a margin this size.
+
+structural:
+  N=67   pieces mean 23.81   bridge mean 23.64   32W/26L/9T (for bridge)
+  mean diff +0.164  sd 5.572  95% CI [-1.195, +1.523]
+  t=0.241  p=0.8102  wilcoxon p=0.5950
+  minimum detectable difference at N=67: 1.359
+  ** UNDERPOWERED: the observed margin (0.164) is BELOW what N=67 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 4428 would be needed for a margin this size.
+
+level fails:
+  N=67   pieces mean 2.61   bridge mean 2.46   19W/9L/39T (for bridge)
+  mean diff +0.149  sd 0.702  95% CI [-0.022, +0.320]
+  t=1.741  p=0.0864  wilcoxon p=0.0877
+  minimum detectable difference at N=67: 0.171
+  ** UNDERPOWERED: the observed margin (0.149) is BELOW what N=67 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 88 would be needed for a margin this size.
+
+crinkliness fails:
+  N=67   pieces mean 17.48   bridge mean 17.51   28W/26L/13T (for bridge)
+  mean diff -0.030  sd 5.516  95% CI [-1.375, +1.316]
+  t=-0.044  p=0.9648  wilcoxon p=0.7789
+  minimum detectable difference at N=67: 1.345
+  ** UNDERPOWERED: the observed margin (0.030) is BELOW what N=67 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 100000 would be needed for a margin this size.
