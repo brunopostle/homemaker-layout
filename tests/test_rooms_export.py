@@ -110,8 +110,16 @@ def test_an_unmapped_usage_is_refused_not_defaulted(monkeypatch):
 
 
 def _split(root, code, a, b):
+    """Split the first ground-storey leaf of `code` in two. Where the storey above
+    already divides that cell, split it along the SAME wall: an upper storey
+    inherits the cuts below it, so any other cut would move the wall upstairs,
+    and with it how much of an outdoor cell is covered (§39.272)."""
     leaf = next(lf for lf in dom.levels(root)[0].leaves() if lf.type == code)
-    leaf.division, leaf.rotation = [0.5, 0.5], 0
+    above = dom._above_node(leaf)
+    if above is not None and above.divided:
+        leaf.division, leaf.rotation = list(above.division), above.rotation
+    else:
+        leaf.division, leaf.rotation = [0.5, 0.5], 0
     leaf.left, leaf.right, leaf.type = dom.Node(type=a), dom.Node(type=b), None
     dom.link(root)
 

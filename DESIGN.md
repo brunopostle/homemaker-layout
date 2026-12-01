@@ -24009,3 +24009,70 @@ race needs a fresh control. The `connected` arm of this race at today's objectiv
 run: its answer would be superseded by the rule change.
 
 The default guard stays `connected` until that race too is read (owner's deferral, §39.266).
+
+### 39.272 Partial cover: landed (`homemaker-py-vcop`)
+
+The owner's rule (§39.268, §39.270) is in the objective. It changes two objective sources:
+
+- `dom.is_covered`: for an indoor cell, Urb's rule (any indoor leaf above). For an outdoor cell
+  with both indoor and outdoor leaves over it, covered when `geometry.covered_fraction` is at
+  least 0.5, less `dom.COVER_TIE` (1e-6), so a tie stays covered. Every reader of
+  `is_covered` follows: the fails, the void test, daylight, `solver`, `shapecurve`,
+  `rooms_export`, the operators.
+- `geometry.covered_fraction(n)`: the share of `n`'s area under indoor leaves. Exact 0 or 1
+  when the leaves above are all one kind. Otherwise it uses their areas, since the node above
+  at `n`'s path has `n`'s footprint. Where that path stops short, it intersects polygons with
+  shapely.
+- `Fitness.leaf_cost`: a partly covered outdoor cell costs the covered share at the covered
+  rate and the rest at the open rate. Above ground, an unsupported open cell is a void and costs
+  nothing (v8n).
+
+**Checked bit for bit.** 1,164 designs were scored before and after: the 72 `+orth` cold-start
+designs and every halving-race design. Exactly 6 moved, the same 6, by the same fails and the
+same scores, as `diag_vcop_partial_cover.py --rule majority` priced them (§39.269, §39.270).
+`diag_8b2u_score_cost.py --snapshot/--diff`, quad and native, moved 28 of 432 entries (14
+files, each in both trees). Every one has a partly covered cell AS SCORED. Two of them show
+none in the file as written: the scorer's `merge_divided` fuses two outdoor siblings below a
+divided cell above, and the merged cell is partly covered.
+
+**One test changed, and why.** `test_rooms_follow_the_scorers_merge_and_count` split a covered
+outdoor cell at 0.5 and expected the export unchanged. An upper storey inherits the cuts below
+it, so that split moved the wall on the storey above, and the merge then handed the 0.5 cut up
+(`dom.hand_cut_up`). Under Urb's rule a moved wall over a covered cell could not matter. Under
+the new one it moved programme-house s0's yard from 64% to just under half covered. The test now
+splits along the wall that is already above. That keeps its premise, a split that changes
+nothing, true.
+
+`tests/test_partial_cover.py` pins the rule, each case with Urb's rule as its negative control:
+maple-court's 49.9% cell, a tie on a rectangular cell, a 30% and a 40% roof, cost by area, indoor
+cells unchanged, and whole cells unchanged. `diag_vcop_partial_cover.py`'s rules are now
+relative to the landed code: `majority` is today's objective, unpatched, and `any` patches
+Urb's rule back in. `diag_c0jw_bridge.py --cover` defaults to `majority` and still refuses to
+report if a worker scored with another rule.
+
+The objective stamp moves with this commit. No sweep corpus is at it.
+
+### 39.273 The edge-spine field at the partial-cover objective: expectations (`homemaker-py-vcop`)
+
+`run_halving_maple_cover.sh` races the same 67 candidates twice under `--guard-connection=pieces`.
+`ARM=control` adds nothing else. `ARM=bridge` adds `--bridge-circulation --bridge-cut
+--bridge-outside-cost 6`, the best joining move measured (§39.270's census: 54 of 147 join a piece
+and come out no worse). The bridge arm checks the control's stamp and replays its `edge-24` row
+before it starts, then pairs with it at stage 0. Each arm takes about 13.5 h. The `connected`-guard
+pair, which the owner's guard decision also waits on (§39.266), is the same script with
+`GUARD=connected`. Whether to run it is decided after this pair is read. Written before either ran:
+
+1. **The control is the `pieces` race again** (§39.266), within noise: 6 of 1,164 designs moved
+   under the rule. Stage-0 median 101-105, winner at 20-30 fails, 17-20 runs fully connected
+   after stage 0.
+2. **The bridge arm's preflight replays the control exactly.**
+3. **The bridge joins**: after stage 0, more runs fully connected than the control, by at least 3,
+   and the paired `level N not connected` count lower, outside the MDD (about 0.17).
+   §39.271's retype bridge managed +1 and missed the MDD; the cut should do better, because it no
+   longer pays for roofing the courtyard it crosses.
+4. **It costs nothing in total**: paired stage-0 total fails within -2 to +2.
+5. **Crinkliness up by at most 1 a run at stage 0.**
+6. **It makes partly covered cells**: at least 5 of the bridge arm's 67 stage-0 designs carry
+   one (counted with `diag_vcop_partial_cover.partly_covered`), and at most 2 of the control's.
+7. **The bridge's winner is no worse than the control's by more than 3 fails, has at most 1
+   `level N not connected`, and at least one finalist is fully connected.**

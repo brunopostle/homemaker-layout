@@ -478,6 +478,36 @@ def _triangle_area(a: Point, b: Point, c: Point) -> float:
     return math.sqrt(max(0.0, s * (s - da) * (s - db) * (s - dc)))
 
 
+def covered_fraction(n: Node) -> float:
+    """The fraction of ``n``'s area under INDOOR leaves of the storey above
+    (DESIGN.md §39.269). 0 with nothing above.
+
+    The node over ``n`` at the same path has ``n``'s footprint (an upper storey
+    inherits the cuts below it), so its leaves partition ``n`` and their areas
+    are enough. Where that path stops short -- ``n`` lies inside a single leaf
+    above, or inside a subtree reached through a parent -- the leaves above are
+    larger than ``n`` and are intersected with it.
+    """
+    from . import dom
+
+    above = dom._above_leaves(n)
+    indoor = [lf for lf in above if not dom.is_outside(lf)]
+    if not indoor:
+        return 0.0
+    if len(indoor) == len(above):
+        return 1.0
+    if dom._above_node(n) is not None:
+        total = sum(area(lf) for lf in above)
+        return min(1.0, sum(area(lf) for lf in indoor) / total) if total else 1.0
+    from shapely.geometry import Polygon
+
+    base = Polygon(polygon(n))
+    if not base.area:
+        return 1.0
+    return min(1.0, sum(base.intersection(Polygon(polygon(lf))).area
+                        for lf in indoor) / base.area)
+
+
 def area(n: Node) -> float:
     """Area of quad ``n``; mirrors ``Urb::Quad::Area`` (two Heron triangles).
     A native cell's is its polygon's."""

@@ -2179,8 +2179,20 @@ class Fitness:
 
     def leaf_cost(self, leaf: Node) -> float:
         if dom_mod.is_outside(leaf):
-            covered = dom_mod.is_covered(leaf)
             supported = dom_mod.is_supported(leaf)
+            frac = geometry.covered_fraction(leaf)
+            if 0.0 < frac < 1.0:
+                # Partly covered (§39.270): each part at its own rate, by area.
+                covered_rate = self.cost("outside_covered_supported" if supported
+                                         else "outside_covered")
+                if supported:
+                    open_rate = self.cost("outside_supported")
+                elif dom_mod.level_of(leaf) == 0:
+                    open_rate = self.cost("outside")
+                else:
+                    open_rate = 0.0         # v8n: a void, nothing built
+                return (frac * covered_rate + (1 - frac) * open_rate) * geometry.area(leaf)
+            covered = dom_mod.is_covered(leaf)
             if covered and supported:
                 rate = self.cost("outside_covered_supported")
             elif covered:

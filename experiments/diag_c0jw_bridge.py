@@ -83,7 +83,7 @@ def one(args):
     parent = driver._score_as_is(copy.deepcopy(root), str(PROG))
     if not pieces(parent.fails):
         return {"path": str(path), "pieces": 0,
-                "cover": dom.is_covered.__module__ + "." + dom.is_covered.__name__}
+                "cover": geometry.covered_fraction.__module__ + "." + geometry.covered_fraction.__name__}
     control = tuned(copy.deepcopy(root), budget)
     rows = []
     for seed in range(draws):
@@ -106,7 +106,7 @@ def one(args):
             "fam": collections.Counter(map(family, t.fails)),
         })
     return {"path": str(path), "pieces": pieces(parent.fails),
-            "cover": dom.is_covered.__module__ + "." + dom.is_covered.__name__,
+            "cover": geometry.covered_fraction.__module__ + "." + geometry.covered_fraction.__name__,
             "parent_fails": parent.n_fails, "parent_missing": missing(parent.fails),
             "control_fails": control.n_fails,
             "control_fam": collections.Counter(map(family, control.fails)), "control_pieces": pieces(control.fails),
@@ -215,11 +215,12 @@ def main(argv=None) -> int:
     ap.add_argument("--slots", type=int, default=8)
     ap.add_argument("--outside-cost", type=float, default=operators.BRIDGE_OUTSIDE_COST,
                     help="the bridge's cost to cross an O cell (operators.BRIDGE_OUTSIDE_COST)")
-    ap.add_argument("--cover", default="any",
-                    help="cover rule, from diag_vcop_partial_cover.py (any = today's objective)")
+    ap.add_argument("--cover", default="majority",
+                    help="cover rule, from diag_vcop_partial_cover.py (majority = today's "
+                         "objective, any = Urb's rule before §39.272)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
-    if a.cover != "any":
+    if a.cover != "majority":
         _apply_cover(a.cover)
     if not geometry.ORTHOGONAL_DIVISION:
         sys.exit("set HOMEMAKER_ORTHOGONAL_DIVISION=1")
@@ -233,8 +234,8 @@ def main(argv=None) -> int:
     # §39.269: a patch made in the parent once failed to reach the workers and
     # three rules reported identical numbers. Say which rule each worker scored.
     seen = sorted({r.get("cover", "?") for r in results})
-    print(f"  is_covered in the workers: {', '.join(seen)}")
-    if (a.cover == "any") != (seen == ["homemaker_layout.dom.is_covered"]):
+    print(f"  covered_fraction in the workers: {', '.join(seen)}")
+    if (a.cover == "majority") != (seen == ["homemaker_layout.geometry.covered_fraction"]):
         sys.exit(f"!!! --cover {a.cover} did not reach the workers ({seen})")
     report(results, a.draws)
     return 0

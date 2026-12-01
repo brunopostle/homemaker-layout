@@ -21,8 +21,8 @@ reader of ``is_covered``, and each rule below answers all three:
 
 Rules (``--rule``):
 
-  any       today's objective, unpatched (the control: must reproduce exactly).
-  majority  status by majority of area; daylight through the WHOLE shared wall
+  any       Urb's rule, the objective before §39.272 (patched back in).
+  majority  TODAY'S OBJECTIVE since §39.272, unpatched. Status by majority of area; daylight through the WHOLE shared wall
             when the cell is not covered by that status, none when it is (the
             owner's ruling, §39.270: a window onto an outside space is a window,
             and guessing what fraction of one it is waits for the daylight
@@ -55,13 +55,12 @@ sys.path.insert(0, str(REPO / "src"))
 
 from shapely.geometry import Polygon  # noqa: E402
 
-from homemaker_layout import cells, dom, fitness, geometry, shapecurve, solver  # noqa: E402
+from homemaker_layout import cells, dom, fitness, geometry  # noqa: E402
 
 RULES = ("any", "majority", "wall", "fraction")
-TIE = 1e-6
 _REAL_IS_COVERED = dom.is_covered
+_REAL_COVERED_FRACTION = geometry.covered_fraction
 _REAL_AREA_OUTSIDE = fitness.Fitness.area_outside
-_REAL_LEAF_COST = fitness.Fitness.leaf_cost
 
 
 def _poly(n):
@@ -84,29 +83,9 @@ def cover(n) -> "tuple[float, list]":
     return min(1.0, under / base.area), [a for a in above if dom.is_outside(a)]
 
 
-def _is_covered(n) -> bool:
-    if not dom.is_outside(n):
-        return _REAL_IS_COVERED(n)
-    # A tie stays covered, as today: ``mutate_divide`` cuts at 0.5, so exact
-    # halves are common, and float area must not decide them either way.
-    return cover(n)[0] >= 0.5 - TIE
-
-
-def _leaf_cost(self, leaf):
-    if not dom.is_outside(leaf):
-        return _REAL_LEAF_COST(self, leaf)
-    c, _ = cover(leaf)
-    if c in (0.0, 1.0):
-        return _REAL_LEAF_COST(self, leaf)
-    supported = dom.is_supported(leaf)
-    covered_rate = self.cost("outside_covered_supported" if supported else "outside_covered")
-    if supported:
-        open_rate = self.cost("outside_supported")
-    elif dom.level_of(leaf) == 0:
-        open_rate = self.cost("outside")
-    else:
-        open_rate = 0.0                       # a void: nothing built (v8n)
-    return (c * covered_rate + (1 - c) * open_rate) * geometry.area(leaf)
+def _urb_covered_fraction(n) -> float:
+    """Urb's ``Is_Covered`` as a fraction: any indoor leaf above covers all of it."""
+    return 1.0 if any(not dom.is_outside(lf) for lf in dom._above_leaves(n)) else 0.0
 
 
 def _make_area_outside(rule):
@@ -136,26 +115,21 @@ def _make_area_outside(rule):
 
 
 def patch(rule: str) -> None:
+    """Score under ``rule`` in this process. Since the rule landed (§39.272),
+    ``majority`` is today's code and ``any`` patches Urb's rule back in."""
     if rule not in RULES:
         raise ValueError(rule)
+    unpatch()
     if rule == "any":
-        unpatch()
-        return
-    for mod in (dom, solver, shapecurve):
-        if hasattr(mod, "is_covered"):
-            mod.is_covered = _is_covered
-    if rule != "majority":      # majority: today's area_outside, which asks the patched is_covered
+        geometry.covered_fraction = _urb_covered_fraction   # status and cost both read it
+    elif rule in ("wall", "fraction"):
         fitness.Fitness.area_outside = _make_area_outside(rule)
-    fitness.Fitness.leaf_cost = _leaf_cost
     geometry.clear_cache()
 
 
 def unpatch() -> None:
-    for mod in (dom, solver, shapecurve):
-        if hasattr(mod, "is_covered"):
-            mod.is_covered = _REAL_IS_COVERED
+    geometry.covered_fraction = _REAL_COVERED_FRACTION
     fitness.Fitness.area_outside = _REAL_AREA_OUTSIDE
-    fitness.Fitness.leaf_cost = _REAL_LEAF_COST
     geometry.clear_cache()
 
 
@@ -231,7 +205,8 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("doms", nargs="*")
-    ap.add_argument("--rule", choices=RULES[1:], default="majority")
+    ap.add_argument("--rule", choices=RULES, default="majority",
+                    help="compared against 'any', Urb's rule")
     ap.add_argument("--programme", help="examples/<name> to score against (default: each file's directory)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)

@@ -417,9 +417,31 @@ def level_of(n: Node) -> int:
     return i
 
 
+# A tie in `is_covered`'s majority stays covered: `mutate_divide` cuts at 0.5,
+# which halves a rectangular cell exactly, and float area must not decide it.
+COVER_TIE = 1e-6
+
+
 def is_covered(n: Node) -> bool:
-    """Any leaf above n is indoor; mirrors ``Urb::Dom::Is_Covered``."""
-    return any(not is_outside(lf) for lf in _above_leaves(n))
+    """Is there building over ``n``?
+
+    For an INDOOR cell this is Urb's ``Is_Covered``: any leaf above is indoor,
+    i.e. a storey stands over it (the stair rules ask this).
+
+    For an OUTDOOR cell it is the owner's partial-cover rule (DESIGN.md
+    §39.268-§39.270): the cell is covered only where something stands over it,
+    and counts as covered outside when at least half its area is under indoor
+    leaves. Urb's rule called a courtyard covered when any indoor leaf stood
+    over any part of it, so a corridor strip across one darkened all of it.
+    A cell with only outdoor, or only indoor, leaves over it scores as before.
+    """
+    above = _above_leaves(n)
+    indoor = sum(1 for lf in above if not is_outside(lf))
+    if not is_outside(n) or indoor in (0, len(above)):
+        return indoor > 0
+    from . import geometry
+
+    return geometry.covered_fraction(n) >= 0.5 - COVER_TIE
 
 
 def is_supported(n: Node) -> bool:
