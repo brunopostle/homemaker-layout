@@ -23811,3 +23811,35 @@ because a move would score better under it.
 **Next:** the race the owner asked for (§39.266's deferral). The same 67 candidates with
 `--bridge-circulation --bridge-outside-cost 6`, once under each guard, paired at stage 0 with the
 `connected` race (§39.261) and the `pieces` race (§39.266).
+
+### 39.268 A move that joins circulation pieces: race expectations, and a ruling on cover (`homemaker-py-c0jw`)
+
+**Owner ruling, 2026-12-01: partial cover is acceptable.** §39.267 found that `dom.is_covered`
+(Urb's `Is_Covered`: an outdoor cell is covered when ANY indoor leaf stands over any part of it)
+is what makes a corridor across a courtyard so expensive: the whole courtyard goes dark. The
+owner accepts changing it so that a cell is covered only where something actually stands over
+it. That is an objective change with its own design questions (which light-and-access rules read
+`is_covered`; what a part-covered cell counts as), so it is filed as its own bead
+(`homemaker-py-vcop`, below) and lands only after the race that follows, which runs at today's
+objective so its stage-0 pairs are clean.
+
+**The race.** `run_halving_maple_bridge.sh` with `GUARD=pieces`: the same 67 candidates as the
+`pieces` race (§39.266), same seed files and rng seed per name, objective `6191a33+orth`, with
+`--bridge-circulation --bridge-outside-cost 6 --guard-connection=pieces`. Stage 0 pairs against
+the `pieces` race, so the only difference is the move. About 13.5 h. The `connected` arm is the
+same script with `GUARD=connected`; whether to spend another 13.5 h on it at this objective, or
+to race both guards again after the cover ruling lands, is decided after this one is read.
+Written before it ran:
+
+1. **The preflight replays exactly** (`edge-24`, 106 fails).
+2. **More designs are joined**: after stage 0, 22 to 35 of 67 runs have every storey connected
+   (18 in the `pieces` race). Fewer than 22 would mean the search does not keep the bridges the
+   census found (39 of 147 paid).
+3. **The paired `level` count is lower** than the `pieces` race's, outside the MDD (about 0.27).
+4. **Total fails are about level**: paired stage-0 difference within -2 to +2 a run. The census
+   priced a bridge at +3 fails, but a race keeps only the ones that pay. Over +2 means the move
+   is diluting the search's budget more than it gives back.
+5. **Crinkliness up by at most 1 a run** at stage 0 (the price of the bridges that are kept).
+6. **The guard still holds**: at most 3 stage-0 runs end with more pieces than their seed.
+7. **The winner is at 20-30 fails with at most 1 `level N not connected`**, and at least two
+   finalists fully connected (`pieces`: winner 25 with 2, one finalist at 0).
