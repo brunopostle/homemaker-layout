@@ -22,6 +22,11 @@ reader of ``is_covered``, and each rule below answers all three:
 Rules (``--rule``):
 
   any       today's objective, unpatched (the control: must reproduce exactly).
+  majority  status by majority of area; daylight through the WHOLE shared wall
+            when the cell is not covered by that status, none when it is (the
+            owner's ruling, §39.270: a window onto an outside space is a window,
+            and guessing what fraction of one it is waits for the daylight
+            calculator); cost by area.
   wall      status by majority of area; daylight through the stretch of the
             shared wall that faces an OPEN part of the cell; cost by area.
   fraction  status by majority of area; daylight through the shared wall
@@ -52,7 +57,7 @@ from shapely.geometry import Polygon  # noqa: E402
 
 from homemaker_layout import cells, dom, fitness, geometry, shapecurve, solver  # noqa: E402
 
-RULES = ("any", "wall", "fraction")
+RULES = ("any", "majority", "wall", "fraction")
 TIE = 1e-6
 _REAL_IS_COVERED = dom.is_covered
 _REAL_AREA_OUTSIDE = fitness.Fitness.area_outside
@@ -139,7 +144,8 @@ def patch(rule: str) -> None:
     for mod in (dom, solver, shapecurve):
         if hasattr(mod, "is_covered"):
             mod.is_covered = _is_covered
-    fitness.Fitness.area_outside = _make_area_outside(rule)
+    if rule != "majority":      # majority: today's area_outside, which asks the patched is_covered
+        fitness.Fitness.area_outside = _make_area_outside(rule)
     fitness.Fitness.leaf_cost = _leaf_cost
     geometry.clear_cache()
 
@@ -215,7 +221,7 @@ def self_test() -> int:
                 if dom.level_of(B):
                     print(f"  'covered outside above ground' under any: {cov_any}, under wall: {cov_wall}")
                     ok &= cov_any and not cov_wall
-                ok &= res["wall"][0] > res["any"][0] and res["fraction"][0] > res["any"][0]
+                ok &= all(res[r][0] > res["any"][0] for r in RULES[1:])
                 print("PASS" if ok else "FAIL")
                 return 0 if ok else 1
     print("self-test: no open cell over an open cell found")
@@ -225,7 +231,7 @@ def self_test() -> int:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("doms", nargs="*")
-    ap.add_argument("--rule", choices=RULES[1:], default="wall")
+    ap.add_argument("--rule", choices=RULES[1:], default="majority")
     ap.add_argument("--programme", help="examples/<name> to score against (default: each file's directory)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)

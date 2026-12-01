@@ -23917,3 +23917,35 @@ one is not, and the score of every design with no partly covered cell is bit-ide
 (`diag_8b2u_score_cost.py --snapshot/--diff`). Then a sweep's expectations, because this moves
 the objective stamp. The racing question that follows is the bridge with `--bridge-cut
 --bridge-outside-cost 6` under the new rule, against a fresh control.
+
+### 39.270 Partial cover: a window onto an outside space is a window (`homemaker-py-vcop`)
+
+**Owner ruling, 2026-12-01:** "a window in a wall to an outside space counts as a window, until we
+reinsert the daylight calculator there is no point trying to guess what fraction of a window it
+provides." So §39.269's `wall` and `fraction` daylight rules are both out: each guessed how much
+light part of a wall lets in. The rule becomes one predicate:
+
+- **An outdoor cell is covered when at least half its area is under indoor leaves** (a tie stays
+  covered). That decides its own status, as in §39.269.
+- **Daylight is today's code, unchanged**: a wall onto an outdoor cell that is not covered counts
+  in full, and one onto a covered cell counts for nothing.
+- **Cost by area**, as in §39.269. That is accounting, not a guess about light.
+- Indoor cells keep Urb's rule (is there a storey above?).
+
+`diag_vcop_partial_cover.py --rule majority` is this rule. On the 72 `+orth` cold-start designs it
+moves the same 6 designs, by the same fails, as `wall` (§39.269). Its self-test case is a
+courtyard exactly half roofed, which stays covered, so only the cost moves there.
+
+**Priced on the joining move** (§39.267's census with `--cover majority`, the workers confirmed
+patched):
+
+| arm | median vs re-tuned parent | cuts alone | joined and no worse | (`wall`, §39.269) |
+|---|---|---|---|---|
+| cut, `O` cost 0 | +4 | +2, better in 18/67 | 30/147 | 30/147 |
+| cut, `O` cost 6 | +2 | +2, better in 15/45 | **54/147** | 54/147 |
+
+The ruled rule does as well as the guessed one: the bridge's strip covers less than half of the
+courtyard cell, which then stays an outside space and keeps every window onto it. So the rule to
+land is `majority`, and the race to follow is `--bridge-circulation --bridge-cut
+--bridge-outside-cost 6` under it, against a fresh control. Implementation waits for the bridge
+race (§39.268) to finish.
