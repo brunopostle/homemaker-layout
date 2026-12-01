@@ -23949,3 +23949,63 @@ courtyard cell, which then stays an outside space and keeps every window onto it
 land is `majority`, and the race to follow is `--bridge-circulation --bridge-cut
 --bridge-outside-cost 6` under it, against a fresh control. Implementation waits for the bridge
 race (§39.268) to finish.
+
+### 39.271 A move that joins circulation pieces: the race, read (`homemaker-py-c0jw`)
+
+`run_halving_maple_bridge.sh` with `GUARD=pieces`, 2026-12-01 06:52 to 20:41, objective
+`6191a33+orth`, search `c8aa00f`, with `--bridge-circulation --bridge-outside-cost 6
+--guard-connection=pieces`. Results in `experiments/results/halving-maple-bridge-pieces/`. The
+preflight replayed `edge-24`'s control row at 106 fails exactly, so the stage-0 pairs are clean.
+
+| budget | bridge: median, best | pieces (§39.266): median, best |
+|---|---|---|
+| 4k | 101, 62 | 103, 66 |
+| 8k | 76, 55 | 78, 51 |
+| 16k | 59, 39 | 59, 40 |
+| 32k | 52, 34 | 51, 36 |
+| 64k | 37, 31 | 41, 28 |
+| 128k | `edge-17` **21**, `edge-1` 28, `edge-2` 30 | `edge-17` 25, `edge-1` 28, `edge-2` 36 |
+
+**`edge-17` wins at 21 fails, score 2.2e-07**, re-scored with `homemaker-fitness`: 1 `level N not
+connected` (level 2), crinkliness 3. That is 26 times the `pieces` race's winner (8.4e-09,
+also `edge-17`) and level on fails with the default guard's winner (21, §39.261). It has two
+double-loaded corridors of 5.8 m each (`double-loaded-winner.txt`). One of its two shafts moved
+10.7 m. `edge-2` finishes fully connected at 30 fails (36 in the `pieces` race); `edge-1`
+finishes at 28 with two storeys in pieces.
+
+**Stage 0, paired over 67 against the `pieces` race (`pairs.txt`):**
+
+| | pieces | bridge | difference | |
+|---|---|---|---|---|
+| total fails | 102.54 | 100.84 | -1.70 (CI -3.91 to +0.50) | MDD 2.20, underpowered |
+| `level N not connected` | 2.61 | 2.46 | -0.15 (CI -0.32 to +0.02) | MDD 0.17, underpowered |
+| crinkliness | 17.48 | 17.51 | +0.03 | level |
+
+**Where pieces are joined** (`connect.txt`): 21 stage-0 runs joined a piece (6 in the `pieces`
+race), and 2 lost one (`cold-b`, `cold-c`, cold runs whose bootstrap has no parent to guard).
+But only 19 of 67 were fully connected after stage 0 (18 before). The joins mostly take a storey
+from three pieces to two, not from two to one.
+
+Against §39.268:
+
+1. **Preflight replays exactly -- held** (106).
+2. **22 to 35 fully connected after stage 0 -- failed** (19). The move joins pieces three and a half
+   times as often, but rarely finishes the job.
+3. **`level` lower, outside the MDD -- failed narrowly** (-0.15 against an MDD of 0.17; right
+   direction, p 0.09).
+4. **Total fails within -2 to +2 -- held** (-1.70, unresolved, in the move's favour).
+5. **Crinkliness up at most 1 -- held** (+0.03). The `O` price did what the census said.
+6. **At most 3 stage-0 runs lose a piece -- held** (2).
+7. **Winner at 20-30 with at most 1 not connected -- held** (21, 1); **at least two finalists fully
+   connected -- failed** (one, `edge-2`).
+
+**What it says.** The priced bridge is cheap: it costs nothing measurable at stage 0 and the
+race's winner is its best yet on score, with fewer pieces. But it does not make connected
+designs: it joins three pieces into two far more often than two into one. The single cell it
+retypes is usually the cheap end of a long gap. Whether the strip-cut bridge does better is the
+next question. Its census was 54 of 147 joined and no worse against 39 for this one, under the
+partial-cover rule the owner has ruled for (§39.270). That rule changes the objective, so the next
+race needs a fresh control. The `connected` arm of this race at today's objective is not
+run: its answer would be superseded by the rule change.
+
+The default guard stays `connected` until that race too is read (owner's deferral, §39.266).
