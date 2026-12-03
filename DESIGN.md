@@ -24076,3 +24076,60 @@ pair, which the owner's guard decision also waits on (§39.266), is the same scr
    one (counted with `diag_vcop_partial_cover.partly_covered`), and at most 2 of the control's.
 7. **The bridge's winner is no worse than the control's by more than 3 fails, has at most 1
    `level N not connected`, and at least one finalist is fully connected.**
+
+### 39.274 The edge-spine field at the partial-cover objective: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
+
+Both arms of §39.273 ran at `df76b7cf+orth c8aa00f2 b1d91c709a` under `--guard-connection=pieces`:
+the control 2026-12-01 21:45 to 12-02 11:16, the bridge (`--bridge-circulation --bridge-cut
+--bridge-outside-cost 6`) 12-02 11:16 to 12-03 00:49. Results are in
+`experiments/results/halving-maple-cover-pieces-{control,bridge}/`. Every finalist re-scores to the
+fail count its race recorded.
+
+| | control | bridge |
+|---|---|---|
+| stage-0 median fails | 104 | 100 |
+| runs that joined a storey at stage 0 | 4 | 21 |
+| fully connected after stage 0 / 1 / 2 | 18 / 12 / 7 | 19 / 13 / 9 |
+| stage-0 designs with a partly covered cell | 12 of 67 | 17 of 67 |
+| winner | edge-17, 25 fails, 1.1e-08 | edge-17, 16 fails, 5.9e-06 |
+| winner's `level N not connected` | 2 (levels 1, 2) | 1 (level 2) |
+| finalists' fails (`not connected`) | 25 (2), 36 (2), 38 (1) | 16 (1), 23 (2), 33 (1) |
+
+Paired at stage 0 (`pairs.txt`, N = 67, bridge minus control):
+
+| measure | bridge better by | MDD | verdict |
+|---|---|---|---|
+| total fails | 1.69 | 2.34 | underpowered |
+| structural fails | 0.36 | 1.41 | underpowered |
+| `level N not connected` | 0.27 (23 better, 10 worse) | 0.22 | resolved, p = 0.017 |
+| crinkliness | 0.09 | 1.41 | underpowered |
+
+Against the expectations:
+
+1. **Held.** The control is the `pieces` race again: stage-0 median 104, winner 25 fails, 18
+   fully connected.
+2. **Held.** The preflight replayed `edge-24` at 106 fails, the same as the control.
+3. **Half held.** The paired `level N not connected` count is lower by 0.27, past the MDD, the
+   first time a bridge arm has resolved on it (§39.271's missed). But fully connected runs rose by
+   1, not 3. As in §39.271, the bridge joins pieces (21 runs against 4) far more often than it
+   connects a whole building: most designs that join one piece still have another.
+4. **Held.** Total fails are 1.69 better for the bridge, inside -2 to +2.
+5. **Held.** Crinkliness moved by 0.09.
+6. **Wrong about the control.** The bridge arm made partly covered cells (17 of 67, at least 5
+   expected), but so did the control (12 of 67, at most 2 expected). The expectation was drawn from
+   the re-score, where 6 of 1,164 old designs had one. That counted designs made under Urb's rule,
+   where partly roofing a courtyard paid nothing. Under the new rule it can pay: an uncovered
+   courtyard lights its neighbours, and the ordinary divide and retype moves find it. No finalist
+   in either arm carries one.
+7. **Mostly held.** The bridge's winner is 9 fails better than the control's, not worse. It has
+   one `level N not connected`. But no finalist in either arm is fully connected.
+
+**Reading.** At the partial-cover objective the cut bridge is a measured gain in connection at
+stage 0 and costs nothing measurable elsewhere. It also produced the best maple-court design
+this field has made: edge-17 at 16 fails, against 25 for the same candidate without it and 21
+under §39.271's retype bridge at the old objective. That is one race, and a winner is one draw,
+so it says the bridge is worth keeping in the next comparison and not that it is the default.
+What it does not do is finish the job. Every finalist still has a storey in pieces, and the
+search keeps them because a joined piece is still worth less than the rooms it moves. That is the
+question the `connected` guard asks, so the next pair is §39.273's script with `GUARD=connected`,
+and the owner's default-guard decision (§39.266) waits on it.

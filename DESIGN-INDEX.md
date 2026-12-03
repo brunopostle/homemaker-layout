@@ -235,7 +235,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (378 of them, 24078 lines)
+## Every section of DESIGN.md (379 of them, 24135 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -664,4 +664,5 @@ below are the most recent work.
 - §39.270 · 23921-23952 · Partial cover: a window onto an outside space is a window (`homemaker-py-vcop`)
 - §39.271 · 23953-24012 · A move that joins circulation pieces: the race, read (`homemaker-py-c0jw`)
 - §39.272 · 24013-24054 · Partial cover: landed (`homemaker-py-vcop`)
-- §39.273 · 24055-24078 · The edge-spine field at the partial-cover objective: expectations (`homemaker-py-vcop`)
+- §39.273 · 24055-24079 · The edge-spine field at the partial-cover objective: expectations (`homemaker-py-vcop`)
+- §39.274 · 24080-24135 · The edge-spine field at the partial-cover objective: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
