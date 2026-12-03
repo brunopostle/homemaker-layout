@@ -24133,3 +24133,27 @@ What it does not do is finish the job. Every finalist still has a storey in piec
 search keeps them because a joined piece is still worth less than the rooms it moves. That is the
 question the `connected` guard asks, so the next pair is §39.273's script with `GUARD=connected`,
 and the owner's default-guard decision (§39.266) waits on it.
+
+### 39.275 The edge-spine field under the default guard, with and without the bridge: expectations (`homemaker-py-vcop`, `homemaker-py-c0jw`)
+
+§39.274's pair again with `GUARD=connected`, the default guard (§39.179): the same 67
+candidates, the same script, `ARM=control` then `ARM=bridge`, at `df76b7cf+orth c8aa00f2
+b1d91c709a`. With the `pieces` pair it makes a two-by-two at one objective (guard x bridge),
+and the owner's default-guard decision (§39.266) waits on it. Each arm about 13.5 h. Written
+before either ran:
+
+1. **The control is §39.261's `connected` race again**, within noise: stage-0 median 99-105,
+   winner at 18-30 fails, about 18 runs fully connected after stage 0, and many runs that lose a
+   piece at stage 0 (§39.266 counted 28; expect 20-35).
+2. **The bridge arm's preflight replays the control exactly.**
+3. **The bridge joins under this guard too**: paired `level N not connected` lower, outside the
+   MDD (about 0.25). Smaller than under `pieces` or no smaller, never larger: this guard does not
+   stop a later child selling a joined piece back unless the whole building is connected.
+4. **It costs nothing in total**: paired stage-0 total fails within -2.5 to +2.5.
+5. **Crinkliness up by at most 1 a run at stage 0.**
+6. **Across guards** (pairing the two controls, and the two bridge arms, with
+   `pair_halving_stages.py`): `pieces` costs 1-4 fails a run at stage 0 and buys 0.4-0.7 fewer
+   `level N not connected`, as §39.266 measured at the old objective; and the bridge does not
+   change that trade's sign.
+7. **Winners**: the `connected` bridge arm's winner within 5 fails of the `pieces` bridge arm's
+   16, and no finalist of either `connected` arm fully connected unless it started that way.
