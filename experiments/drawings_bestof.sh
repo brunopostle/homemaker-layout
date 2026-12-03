@@ -1,8 +1,9 @@
 #!/bin/bash
 # General-arrangement PDF drawings of the best design per programme
 # (homemaker-py-m1mv): .dom -> homemaker-rooms -> homemaker-addon rooms2ifc.py
-# -> ifcpatch GenerateGeneralArrangementDrawings -> headless Bonsai
-# (render_drawings.py, render_sheets.py) -> one PDF per design.
+# -> ifcpatch GenerateGeneralArrangementDrawings -> label_ifc_spaces.py (room
+# names on the labels) -> headless Bonsai (render_drawings.py,
+# render_sheets.py) -> one PDF per design.
 #
 #   experiments/drawings_bestof.sh [name ...]      # default: every pick
 #
@@ -12,7 +13,9 @@
 # Needs: the IfcOpenShell rpms with the ifcpatch recipe (0.9.1 20261028 or
 # later -- earlier Bonsai builds fail in create_drawing), Blender with Bonsai,
 # rsvg-convert, pdfunite; homemaker-addon at $ADDON and the two Blender
-# drivers at $RENDER (from etruria-house-ifc/scripts).
+# drivers at $RENDER (from etruria-house-ifc/scripts). render_drawings.py must
+# import each drawing's annotations before create_drawing (etruria-house-ifc,
+# 2026-12-03), or the room labels are silently left off the sheets.
 set -euo pipefail
 
 ADDON=${ADDON:-$HOME/src/homemaker-addon}
@@ -31,6 +34,7 @@ programme-house|experiments/results/seedsolve-ab/seedsolve-ab-programme-house-bu
 harbor-house-handseed|examples/harbor-house/handseed-4428262+orth-500000-s2.dom|examples/harbor-house|200|A1|
 harbor-house-evolved|experiments/results/halving-harbor-heights/best-heights-nospine-1-a.dom|examples/harbor-house|200|A2|
 maple-court|experiments/results/halving-maple-connect/guard/winner.dom|examples/maple-court|200|A1|
+maple-court-cover|experiments/results/halving-maple-cover-pieces-bridge/final-edge-17.dom|examples/maple-court|200|A1|
 health-centre|experiments/results/pivot-ab/pivot-ab-health-centre-pivot-s4.dom|examples/health-centre|200|A2|
 "
 
@@ -46,6 +50,8 @@ draw() {
     python3 "$ADDON/rooms2ifc.py" "$name.dom.rooms.json" "$name.ifc"
     python3 -m ifcpatch -i "$name.ifc" -o "$name-ga.ifc" \
         -r GenerateGeneralArrangementDrawings -a "$scale" "$sheet" > ifcpatch.log 2>&1
+    python3 "$ROOT/experiments/label_ifc_spaces.py" "$name-ga.ifc" "$name.dom.rooms.json" \
+        "$name.dom" "$ROOT/$programme" > labels.log 2>&1
     blender -b --python "$RENDER/render_drawings.py" -- "$dir/$name-ga.ifc" \
         > drawings.log 2>&1
     blender -b --python "$RENDER/render_sheets.py" -- "$dir/$name-ga.ifc" \
