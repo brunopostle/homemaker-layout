@@ -53,8 +53,10 @@ def test_priced_outside_routes_round_it(monkeypatch):
     assert _bridged_types(monkeypatch, 6).count("O") < 2
 
 
-def test_default_is_the_original(monkeypatch):
+def test_default_is_the_ruled_bridge(monkeypatch):
+    # owner's ruling on DESIGN.md §39.276: the cut bridge at cost 6 is the default
     monkeypatch.delenv("HOMEMAKER_BRIDGE_OUTSIDE_COST", raising=False)
+    monkeypatch.delenv("HOMEMAKER_BRIDGE_CUT", raising=False)
     from homemaker_layout import evolve
-    assert evolve._parse_args(["init.dom"]).bridge_outside_cost == 0
-    assert evolve._parse_args(["init.dom"]).bridge_cut is False
+    assert evolve._parse_args(["init.dom"]).bridge_outside_cost == 6
+    assert evolve._parse_args(["init.dom"]).bridge_cut is True

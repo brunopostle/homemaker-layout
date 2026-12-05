@@ -39,7 +39,7 @@ done
 git pull -q --rebase || echo "(pull failed; working with what is here)"
 STAMP=$(python -c "import importlib.util as u; s=u.spec_from_file_location('r','experiments/run_coldstart_baseline.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print(m.objective_commit(), m.search_commit(), m.search_config()[0])")
 case "$ARM" in
-    control) ARGS="--guard-connection=$GUARD" ;;
+    control) ARGS="--no-bridge-circulation --guard-connection=$GUARD" ;;   # explicit since the bridge is default on (§39.277)
     bridge)  ARGS="--bridge-circulation --bridge-cut --bridge-outside-cost 6 --guard-connection=$GUARD" ;;
     *) echo "!!! ARM must be control or bridge"; exit 1 ;;
 esac

@@ -185,6 +185,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | One-direction escape travel, from a room's door in the corridor, over 11 m fails `dead end`: to a stair core above the ground, to the street or a courtyard or garden with street access on the ground. The inter-storey detour waits until this has been raced (2026-11-17) | §39.246 |
 | A room (not a corridor, not a WC) over aspect 2.5, or its own proportion target if higher, fails `narrow room` (per programme, health-centre first); outdoor space is not circulation until a sahn feature (default off); a token room, under 25% of target or a sliver, is scored as missing and `remove_token` gives it away (2026-11-18) | §39.249 |
 | No aggregation switch yet (2026-11-15): A0 stays the default while shape and token rooms are worked; the question returns with fresh Phase 3 arms | §39.227 |
+| Choose the search configuration that gives the better ultimate result: `--guard-connection=pieces` with the cut bridge (`--bridge-circulation --bridge-cut --bridge-outside-cost 6`) are the defaults, on §39.276's two-by-two (2026-12-05) | §39.277 |
 | "We want to do the right thing; chasing scores is of no value if they depend on flawed logic" | `CLAUDE.md`, applied throughout §39 |
 
 ## Measured and negative: read before proposing again
@@ -235,7 +236,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (381 of them, 24223 lines)
+## Every section of DESIGN.md (382 of them, 24261 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -667,4 +668,5 @@ below are the most recent work.
 - §39.273 · 24055-24079 · The edge-spine field at the partial-cover objective: expectations (`homemaker-py-vcop`)
 - §39.274 · 24080-24136 · The edge-spine field at the partial-cover objective: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
 - §39.275 · 24137-24160 · The edge-spine field under the default guard, with and without the bridge: expectations (`homemaker-py-vcop`, `homemaker-py-c0jw`)
-- §39.276 · 24161-24223 · The edge-spine field under the default guard, with and without the bridge: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
+- §39.276 · 24161-24224 · The edge-spine field under the default guard, with and without the bridge: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
+- §39.277 · 24225-24261 · The default guard is `pieces`, with the cut bridge on (owner's ruling, `homemaker-py-c0jw`)

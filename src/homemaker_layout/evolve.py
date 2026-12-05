@@ -195,13 +195,14 @@ def _parse_args(argv=None) -> argparse.Namespace:
                         "else 1e-3)")
     p.add_argument("--bridge-circulation", dest="bridge_circulation",
                    action=argparse.BooleanOptionalAction,
-                   default=_env_bool("HOMEMAKER_BRIDGE_CIRCULATION", False),
+                   default=_env_bool("HOMEMAKER_BRIDGE_CIRCULATION", True),
                    help="homemaker-py-8sh (qi6 mechanism (a) follow-on): "
                         "explicit repair mutation that retypes the cheapest "
                         "path between two disconnected circulation components "
                         "to circulation, directly clearing a 'level N not "
                         "connected' fail instead of relying on the qi6 graded "
-                        "comparator key (measured negative, §18) (default: off)")
+                        "comparator key (measured negative, §18). On by default with --bridge-cut, cost 6 and the pieces guard: owner's ruling on §39.276, the combination with the best final design "
+                        "(default: on)")
     p.add_argument("--ruin-recreate", dest="ruin_recreate",
                    action=argparse.BooleanOptionalAction,
                    default=_env_bool("HOMEMAKER_RUIN_RECREATE", False),
@@ -279,7 +280,7 @@ def _parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--guard-connection", dest="guard_connection", nargs="?",
                    const="connected", type=driver.guard_mode, metavar="MODE",
                    default=driver.guard_mode(
-                       os.environ.get("HOMEMAKER_GUARD_CONNECTION", "connected")),
+                       os.environ.get("HOMEMAKER_GUARD_CONNECTION", "pieces")),
                    help="homemaker-py-2g7.13.1.10 (DESIGN.md §39.167): decline "
                         "a child that leaves a storey 'not connected' which "
                         "its parent had connected; the objective is unchanged. "
@@ -287,8 +288,9 @@ def _parse_args(argv=None) -> argparse.Namespace:
                         "storey connected (owner's ruling, §39.179); 'any' "
                         "guards every parent, as §39.173/§39.178 raced it; "
                         "'pieces' also declines a storey split into more "
-                        "pieces (homemaker-py-h3ie); "
-                        "'off' is no guard (default: connected)")
+                        "pieces (homemaker-py-h3ie), the default since the "
+                        "owner's ruling on §39.276; a bare --guard-connection "
+                        "means 'connected'; 'off' is no guard (default: pieces)")
     p.add_argument("--no-guard-connection", dest="guard_connection",
                    action="store_const", const="off",
                    help="the same as --guard-connection=off")
@@ -336,17 +338,18 @@ def _parse_args(argv=None) -> argparse.Namespace:
                         "token_fraction of its target, or a sliver) to the "
                         "cell beside it (owner's ruling, §39.249; default: on)")
     p.add_argument("--bridge-outside-cost", dest="bridge_outside_cost", type=float,
-                   default=float(os.environ.get("HOMEMAKER_BRIDGE_OUTSIDE_COST", "0")),
+                   default=float(os.environ.get("HOMEMAKER_BRIDGE_OUTSIDE_COST", "6")),
                    help="homemaker-py-c0jw (DESIGN.md §39.267): what a "
                         "bridge_circulation path pays to cross an outside (O) "
                         "cell; a required room pays 5, anything else 1. 0, the "
-                        "original, routes bridges over courtyards (default: 0)")
+                        "original, routes bridges over courtyards (default: 6, §39.276)")
     p.add_argument("--bridge-cut", dest="bridge_cut",
                    action=argparse.BooleanOptionalAction,
-                   default=_env_bool("HOMEMAKER_BRIDGE_CUT", False),
+                   default=_env_bool("HOMEMAKER_BRIDGE_CUT", True),
                    help="homemaker-py-c0jw (DESIGN.md §39.267): bridge_circulation "
                         "cuts a corridor strip through each cell instead of "
-                        "retyping it whole; measured worse (default: off)")
+                        "retyping it whole; at the partial-cover objective the "
+                        "better bridge (§39.274, §39.276) (default: on)")
     p.add_argument("--split-stair", dest="split_stair",
                    action=argparse.BooleanOptionalAction,
                    default=_env_bool("HOMEMAKER_SPLIT_STAIR", True),

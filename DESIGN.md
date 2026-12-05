@@ -24221,3 +24221,41 @@ This is evidence for the owner's guard decision (§39.266, deferred). It does no
 The measured trade: `pieces` plus the bridge pays about 3 fails a run at stage 0 for 0.7 fewer
 `not connected` fails a run and the field's best winner. Under `connected` the bridge is not worth
 turning on.
+
+### 39.277 The default guard is `pieces`, with the cut bridge on (owner's ruling, `homemaker-py-c0jw`)
+
+The owner, on §39.276's two-by-two (2026-12-05): "We should use the one that gives better ultimate
+results." The judgement is on the final design, not the stage-0 field. The combination with the
+best final design is `pieces` with the cut bridge (`edge-17`, 16 fails, against 24, 25 and 27 for
+the other three cells), so `homemaker-evolve` now defaults to:
+
+- `--guard-connection=pieces` (was `connected`, §39.179/§39.180). A bare `--guard-connection`
+  still means `connected`. `HOMEMAKER_GUARD_CONNECTION` still overrides.
+- `--bridge-circulation` on, with `--bridge-cut` on and `--bridge-outside-cost 6` (all were off
+  or 0). The three go together: §39.276 found the bridge worthless under `connected`, and §39.271's
+  retype bridge (cost 6, the old objective) joined pieces but missed the MDD on connection. `--no-bridge-circulation` and the
+  environment variables still turn them off.
+
+Search-side only. The objective stamp does not move, but the search config does: `b1d91c709a` is
+the old default with no flags, and the new one is `4c08be1a36`
+(`experiments/results/search_configs/`). The
+operator library's own defaults (`operators.BRIDGE_CUT`, `BRIDGE_OUTSIDE_COST`,
+`driver.GUARD_CONNECTION`, `driver.search(enable_bridge_circulation=False)`) are unchanged. The
+CLI is the search's configuration, as for `--split-stair`. A race script that relied on the old
+defaults for its control arm now runs the new search unless it says otherwise.
+`run_halving_maple_cover.sh`'s control now passes `--no-bridge-circulation`, so the pair it made
+can be replayed.
+
+Changing these defaults exposed a leak in the test suite. `evolve.main` configures the search by
+writing module globals and `HOMEMAKER_*` environment variables, and a test that runs it (here
+`test_move_log`'s module-scoped fixture) left them set for every later test. It went unseen while
+each CLI default equalled its library default. `tests/conftest.py` now restores the state from
+import time around every test.
+
+This rests on one race per cell, and a winner is one draw (§39.274), as the guard and spine
+defaults did once (§39.174). The stage-0 measurements behind it are paired and resolved: the
+`pieces` guard costs about 2.5 fails a run at 4k and buys 0.5-0.7 fewer `level N not
+connected`. The winners are not paired. It is maple-court only. Harbor-house and the other
+programmes have not been raced with the bridge, so the next sweep at this search config is the
+first test of the ruling elsewhere. Expect `level N not connected` lower there than at the old
+default, and stage-0 totals a few fails higher.

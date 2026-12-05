@@ -54,7 +54,7 @@ def test_connected_mode_guards_only_a_fully_connected_parent():
         assert not driver.guard_declines(partly, partly, mode)
 
 
-def test_guard_modes_parse_and_default_to_connected(monkeypatch):
+def test_guard_modes_parse_and_default_to_pieces(monkeypatch):
     assert driver.guard_mode("1") == driver.guard_mode("on") == "connected"
     assert driver.guard_mode("0") == "off"
     assert driver.guard_mode("ANY") == "any"
@@ -62,7 +62,8 @@ def test_guard_modes_parse_and_default_to_connected(monkeypatch):
         driver.guard_mode("sometimes")
     from homemaker_layout import evolve
     monkeypatch.delenv("HOMEMAKER_GUARD_CONNECTION", raising=False)
-    assert evolve._parse_args(["init.dom"]).guard_connection == "connected"
+    # owner's ruling on DESIGN.md §39.276: the guard with the best final design
+    assert evolve._parse_args(["init.dom"]).guard_connection == "pieces"
     assert evolve._parse_args(["init.dom", "--guard-connection"]).guard_connection == "connected"
     assert evolve._parse_args(["init.dom", "--guard-connection=any"]).guard_connection == "any"
     assert evolve._parse_args(["init.dom", "--no-guard-connection"]).guard_connection == "off"
@@ -166,3 +167,21 @@ def test_pieces_mode_counts_pieces_as_the_objective_does():
     assert driver.guard_mode("pieces") == "pieces"
     from homemaker_layout import evolve
     assert evolve._parse_args(["init.dom", "--guard-connection=pieces"]).guard_connection == "pieces"
+
+
+def test_search_defaults_are_the_bridge_with_the_pieces_guard(monkeypatch):
+    """Owner's ruling on DESIGN.md §39.276: use the combination that gave the
+    best final design, the cut bridge at outside cost 6 under the pieces guard."""
+    from homemaker_layout import evolve
+    for v in ("HOMEMAKER_GUARD_CONNECTION", "HOMEMAKER_BRIDGE_CIRCULATION",
+              "HOMEMAKER_BRIDGE_CUT", "HOMEMAKER_BRIDGE_OUTSIDE_COST"):
+        monkeypatch.delenv(v, raising=False)
+    a = evolve._parse_args(["init.dom"])
+    assert a.guard_connection == "pieces"
+    assert a.bridge_circulation is True
+    assert a.bridge_cut is True
+    assert a.bridge_outside_cost == 6.0
+    b = evolve._parse_args(["init.dom", "--no-bridge-circulation", "--no-bridge-cut",
+                            "--bridge-outside-cost", "0", "--guard-connection=connected"])
+    assert (b.guard_connection, b.bridge_circulation, b.bridge_cut,
+            b.bridge_outside_cost) == ("connected", False, False, 0.0)
