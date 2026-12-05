@@ -24259,3 +24259,39 @@ connected`. The winners are not paired. It is maple-court only. Harbor-house and
 programmes have not been raced with the bridge, so the next sweep at this search config is the
 first test of the ruling elsewhere. Expect `level N not connected` lower there than at the old
 default, and stage-0 totals a few fails higher.
+
+### 39.278 §39.277's defaults on harbor-house: expectations
+
+§39.277 made `--guard-connection=pieces` and the cut bridge (`--bridge-circulation --bridge-cut
+--bridge-outside-cost 6`) the defaults on one maple-court race per cell. This is the first test
+elsewhere. `run_halving_harbor_bridge.sh` races a harbor-house catalogue field twice at
+`df76b7cf+orth`:
+
+- `ARM=old`: `--guard-connection=connected --no-bridge-circulation`, the defaults before §39.277;
+- `ARM=new`: the new defaults, spelt out in full.
+
+The field is new, `experiments/results/halving-harbor-bridge-field/`, built at today's seeder
+with `seed_from_catalogue.py --max-seeds 32 --core-variants 3 --write 96 --clean-seeds`. 58 seeds
+survive the double-loaded filter, and with three cold copies of `init.dom` that makes 61
+candidates. §39.257's harbor race had 31, too few to pair at stage 0. Budget 4k rising x2 to
+128k, ranked on total fails, 8 slots. The new arm replays the old arm's `seed-1` row before it
+starts, then pairs with it at stage 0. The only reference is §39.257 (`6191a33+orth`, 31
+candidates, winner 16 fails, stage-0 median 61, 18 of 31 fully connected after stage 0, 9 lost a
+storey there). That race is at an older objective and on a different field, so the numbers below
+are ranges. Written before either ran:
+
+1. **The old arm resembles §39.257**: stage-0 median 50-70, winner at 10-25 fails, and a fifth to
+   two-fifths of stage-0 runs lose a storey's connection.
+2. **The new arm's preflight replays the old arm exactly.**
+3. **The new arm keeps connection**: at most 3 stage-0 runs lose a storey (the `pieces` guard;
+   maple-court lost 1 of 67), and the paired `level N not connected` is lower, past its MDD.
+4. **Stage-0 total fails within -2 to +3 a run, new minus old.** On maple-court the guard cost
+   about 2.5 and the bridge gave some of it back: `pieces`+bridge against `connected`+no bridge
+   was +0.6.
+5. **Crinkliness within 1.5 a run either way.**
+6. **The ruling's premise:** the new arm's winner is no worse than the old arm's by more than 3
+   fails. On maple-court it was 9 better (16 against 25).
+7. **At least as many fully connected finalists in the new arm as in the old.**
+
+If 6 fails, so that the old defaults make the better final design here, the ruling rests on
+maple-court alone, and the owner should see this before the defaults go into a sweep.
