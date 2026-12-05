@@ -24157,3 +24157,67 @@ before either ran:
    change that trade's sign.
 7. **Winners**: the `connected` bridge arm's winner within 5 fails of the `pieces` bridge arm's
    16, and no finalist of either `connected` arm fully connected unless it started that way.
+
+### 39.276 The edge-spine field under the default guard, with and without the bridge: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
+
+Both arms of §39.275 ran at `df76b7cf+orth c8aa00f2 b1d91c709a` under `--guard-connection=connected`:
+the control 2026-12-03 19:48 to 12-04 09:15, the bridge 12-04 09:21 to 22:41. Results are in
+`experiments/results/halving-maple-cover-connected-{control,bridge}/`; `pairs.txt` is bridge
+against control, and each arm's `pairs-vs-pieces.txt` pairs it with the same arm of §39.274.
+Every finalist re-scores to the fail count its race recorded. With §39.274 this is a two-by-two
+at one objective:
+
+| | `connected` control | `connected` bridge | `pieces` control | `pieces` bridge |
+|---|---|---|---|---|
+| stage-0 mean (median) fails | 99.75 (100) | 97.49 (95) | 102.03 (104) | 100.34 (100) |
+| stage 0: joined / lost a storey | 6 / 26 | 11 / 21 | 4 / 1 | 21 / 1 |
+| fully connected after stage 0 / 1 / 2 | 17 / 10 / 6 | 18 / 11 / 7 | 18 / 12 / 7 | 19 / 13 / 9 |
+| stage-0 designs with a partly covered cell | 11 | 15 | 12 | 17 |
+| winner | `edge-8`, 24 fails | `edge-41`, 27 fails | `edge-17`, 25 fails | `edge-17`, **16** fails |
+| winner's `level N not connected` | 2 | **10** | 2 | 1 |
+| finalists' fails (`not connected`) | 24 (2), 28 (2), 30 (6) | 27 (10), 27 (3), 34 (2) | 25 (2), 36 (2), 38 (1) | 16 (1), 23 (2), 33 (1) |
+
+Paired at stage 0, N = 67:
+
+| pair | total fails | `level N not connected` | crinkliness |
+|---|---|---|---|
+| bridge - control, `connected` | 2.25 better, MDD 2.74, underpowered | 0.08 better, MDD 0.32, underpowered | 0.75 worse, MDD 1.40, underpowered |
+| bridge - control, `pieces` (§39.274) | 1.69 better, underpowered | **0.27 better**, MDD 0.22 | 0.09 better |
+| `pieces` - `connected`, controls | **2.28 worse**, MDD 1.80, p 0.014 | **0.49 better**, MDD 0.28, p < 0.001 | 1.18 worse, MDD 1.33, underpowered |
+| `pieces` - `connected`, bridge arms | **2.85 worse**, MDD 2.40, p 0.02 | **0.69 better**, MDD 0.31, p < 0.001 | 0.34 worse, underpowered |
+
+Against the expectations:
+
+1. **Held.** The control is §39.261's `connected` race again: median 100, winner 24, 17 runs fully
+   connected after stage 0, 26 runs lost a piece at stage 0.
+2. **Held.** The preflight replayed `edge-24` at 106 fails, the same as the control.
+3. **Wrong.** Under `connected` the bridge does not measurably reduce `level N not connected`
+   (0.08, against an MDD of 0.32). It joins storeys at stage 0 (11 runs against 6), but the guard
+   lets later children split them again (21 runs lost a piece, against 26). A join only lasts if
+   the guard protects it, and `connected` protects only a building that is already whole.
+4. **Held.** Total fails are 2.25 better for the bridge, inside -2.5 to +2.5 (underpowered).
+5. **Held.** Crinkliness is 0.75 worse, inside +1 (underpowered).
+6. **Held.** `pieces` costs 2.3 fails a run at stage 0 without the bridge and 2.9 with it, and it
+   buys 0.5 and 0.7 fewer `level N not connected`. All four are past their MDDs. The bridge does not
+   change the trade's sign. If anything it makes the connection side larger.
+7. **Wrong about the winner, held on the finalists.** The `connected` bridge arm's winner is
+   `edge-41` at 27 fails, 11 worse than the `pieces` bridge arm's 16. It has ten
+   `level N not connected` fails. Its storeys went from 3 pieces at the seed to 10 over the race
+   (`connect.txt`), and it won on rooms and daylight. No finalist in any of the four arms is fully
+   connected.
+
+**Reading.** The bridge and the `pieces` guard work together, and neither does much alone. Under
+the default guard the bridge's joins are sold back, and its connection gain disappears. Under
+`pieces` the joins are kept, and that is the only cell of the four where the bridge resolves on
+connection and the only one with a winner under 20 fails. The guard's price is the same as
+§39.266 measured at the old objective, about 2.5 fails a run at 4k. By the finalists the price
+cannot be seen: `pieces` finalists run 16-38 fails and `connected` finalists 24-34, and one race
+is one draw. What the default guard buys is a stage-0 field 2-3 fails better. It also lets a
+finalist win in pieces (`edge-41`, ten `not connected`). Even the best combination makes no fully
+connected finalist, so connection still has to come from the seeds or from a move that connects
+a whole building.
+
+This is evidence for the owner's guard decision (§39.266, deferred). It does not make the decision.
+The measured trade: `pieces` plus the bridge pays about 3 fails a run at stage 0 for 0.7 fewer
+`not connected` fails a run and the field's best winner. Under `connected` the bridge is not worth
+turning on.
