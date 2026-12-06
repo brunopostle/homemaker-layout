@@ -1,0 +1,35 @@
+stage 0: 61 candidates in both races
+
+fails:
+  N=61   old mean 65.85   new mean 65.39   28W/29L/4T (for new)
+  mean diff +0.459  sd 7.189  95% CI [-1.382, +2.300]
+  t=0.499  p=0.6198  wilcoxon p=0.7114
+  minimum detectable difference at N=61: 1.841
+  ** UNDERPOWERED: the observed margin (0.459) is BELOW what N=61 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 945 would be needed for a margin this size.
+
+structural:
+  N=61   old mean 16.82   new mean 16.30   29W/23L/9T (for new)
+  mean diff +0.525  sd 3.139  95% CI [-0.279, +1.329]
+  t=1.305  p=0.1968  wilcoxon p=0.3131
+  minimum detectable difference at N=61: 0.804
+  ** UNDERPOWERED: the observed margin (0.525) is BELOW what N=61 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 140 would be needed for a margin this size.
+
+level fails:
+  N=61   old mean 1.59   new mean 1.18   14W/4L/43T (for new)
+  mean diff +0.410  sd 1.321  95% CI [+0.071, +0.748]
+  t=2.423  p=0.0185  wilcoxon p=0.0168
+  minimum detectable difference at N=61: 0.338
+     margin exceeds the MDD -- the sample can support a verdict.
+
+crinkliness fails:
+  N=61   old mean 13.02   new mean 12.84   25W/22L/14T (for new)
+  mean diff +0.180  sd 2.668  95% CI [-0.503, +0.864]
+  t=0.528  p=0.5995  wilcoxon p=0.7168
+  minimum detectable difference at N=61: 0.683
+  ** UNDERPOWERED: the observed margin (0.180) is BELOW what N=61 can resolve.
+     This experiment could not distinguish it from zero however it came out. Do not declare a winner.
+     N ~= 844 would be needed for a margin this size.
