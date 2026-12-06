@@ -236,7 +236,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (383 of them, 24297 lines)
+## Every section of DESIGN.md (384 of them, 24348 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -670,4 +670,5 @@ below are the most recent work.
 - §39.275 · 24137-24160 · The edge-spine field under the default guard, with and without the bridge: expectations (`homemaker-py-vcop`, `homemaker-py-c0jw`)
 - §39.276 · 24161-24224 · The edge-spine field under the default guard, with and without the bridge: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
 - §39.277 · 24225-24262 · The default guard is `pieces`, with the cut bridge on (owner's ruling, `homemaker-py-c0jw`)
-- §39.278 · 24263-24297 · §39.277's defaults on harbor-house: expectations
+- §39.278 · 24263-24298 · §39.277's defaults on harbor-house: expectations
+- §39.279 · 24299-24348 · §39.277's defaults on harbor-house: read (`homemaker-py-qezc`)

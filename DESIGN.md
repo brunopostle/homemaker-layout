@@ -24295,3 +24295,54 @@ are ranges. Written before either ran:
 
 If 6 fails, so that the old defaults make the better final design here, the ruling rests on
 maple-court alone, and the owner should see this before the defaults go into a sweep.
+
+### 39.279 §39.277's defaults on harbor-house: read (`homemaker-py-qezc`)
+
+Both arms of §39.278 ran at `df76b7cf+orth 54573fe9 4c08be1a36`: old (`--guard-connection=connected
+--no-bridge-circulation`) 2026-12-05 14:24 to 22:42, new (`pieces` + cut bridge at cost 6) 22:47
+to 12-06 07:25. Results are in `experiments/results/halving-harbor-bridge-{old,new}/`. The
+preflight replayed `seed-1` at 44 fails in both arms, and every finalist re-scores to the fail
+count its race recorded.
+
+| | old defaults | new defaults |
+|---|---|---|
+| stage-0 median (best) fails | 65 (35) | 64 (44) |
+| stage 0: joined / lost a storey | 2 / 10 | 8 / 3 |
+| fully connected after stage 0 / 1 / 2 / 3 / 4 | 37 / 18 / 11 / 5 / 3 | 41 / 24 / 14 / 7 / 4 |
+| winner | `seed-25`, 13 fails, 6.4e-05 | `seed-10`, 14 fails, 3.0e-05 |
+| other finalist | `seed-2`, 14 fails, 2.8e-05 | `seed-18`, 18 fails, 1.8e-06 |
+| finalists fully connected | 2 of 2 | 2 of 2 |
+
+Paired at stage 0 (`pairs.txt`, N = 61, new minus old):
+
+| measure | new better by | MDD | verdict |
+|---|---|---|---|
+| total fails | 0.46 | 1.84 | underpowered |
+| structural fails | 0.53 | 0.80 | underpowered |
+| `level N not connected` | **0.41** (14 better, 4 worse) | 0.34 | resolved, p = 0.019 |
+| crinkliness | 0.18 | 0.68 | underpowered |
+
+Against the expectations:
+
+1. **Mostly held.** Old median 65, winner 13, both in range. But 10 of 61 stage-0 runs lost a
+   storey (16%), just under the fifth expected.
+2. **Held.** The preflight replayed exactly.
+3. **Held.** 3 stage-0 runs lost a storey under the new defaults, against 10, and the paired `level`
+   count is 0.41 lower, past the MDD.
+4. **Held.** Total fails are 0.46 better for the new defaults, inside -2 to +3. Unlike the
+   guard alone on maple-court, the combination costs nothing measurable here.
+5. **Held.** Crinkliness moved by 0.18.
+6. **Held, narrowly.** The new arm's winner is 1 fail worse (14 against 13) and half the score.
+   That is inside the 3 allowed, but it is not the maple-court result repeated: there the new
+   defaults won by 9.
+7. **Held.** Both arms' finalists are fully connected.
+
+**Reading.** On a second programme the new defaults do what they were chosen to do. They keep
+connection (more runs fully connected at every stage, and a resolved paired gain at stage 0), and
+they cost nothing measurable in total. Harbor-house's winners are a tie for practical purposes:
+13 against 14, one race each, and both winners fully connected with no double-loaded corridor.
+So the better ultimate result §39.277 was chosen for is not repeated here. What is repeated is
+that the defaults do no harm to it. The winners differ in kind: the old one's 13 are mostly size
+and crinkliness, and the new one's 14 are spread across adjacency, size, access, one `too few
+stairs` and one `too many spaces`. Nothing in this race argues for reversing the ruling. The next
+test is a sweep at search config `4c08be1a36`.
