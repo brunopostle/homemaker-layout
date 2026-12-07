@@ -1,0 +1,156 @@
+seed         : /home/bruno/src/homemaker-layout/examples/programme-house/init.dom
+programme    : programme-house
+budget       : 500000
+pop          : 16
+child_budget : 80
+workers      : 1
+rng seed     : 0
+leaf sharing : True (factor=3)
+superpose    : False
+multi_use    : False
+conn grade   : False
+use tiers    : False
+rank         : fails
+aggregation  : config (A0 unless set)
+bridge circulation : True
+ruin recreate      : False
+support outside    : True
+level add+migrate  : False
+repair shaft       : True
+light well         : False
+retype kind        : False
+pivot              : False
+pivot3             : False
+swap cells         : False
+split stair        : True
+bridge outside cost: 6
+bridge cut         : True
+merge circulation  : True
+remove token       : True
+guard connection   : pieces
+guard double-loaded: True
+tune storey heights: False
+core_undivide repaired : True
+seed solver        : False
+label write-back   : True
+aim undivide       : True
+collapse in-search : True
+shapecurve warmstart : False
+shapecurve prune     : False
+output       : /home/bruno/src/homemaker-layout/examples/programme-house/coldstart-a0a4a0b9+orth-500000-s0.dom
+[    80 evals] best 1.40246e-08 (fails 20) via construct/0
+[   320 evals] best 0.000374801 (fails 6) via construct/3
+[  1440 evals] best 0.000391162 (fails 6) via core_undivide noop
+[  2240 evals] best 0.0003931 (fails 6) via core_divide noop
+[  2720 evals] best 0.000393213 (fails 6) via stair noop
+[  3120 evals] best 0.000393262 (fails 6) via stair noop
+[  8640 evals] best 0.000756137 (fails 5) via support_outside place 0/rl (split from b2)
+[ 10960 evals] best 0.000756559 (fails 5) via bridge_circulation noop
+[ 18800 evals] best 0.00801185 (fails 5) via repair_shaft lll (2 storeys, 1 room(s) narrowed)
+[ 19280 evals] best 0.0180751 (fails 4) via repair_shaft noop (shaft intact)
+[ 19600 evals] best 0.0181938 (fails 4) via level_fix noop
+[ 19920 evals] best 0.0182411 (fails 4) via merge_circulation noop
+[ 20640 evals] best 0.0182425 (fails 4) via place_missing noop
+[ 25440 evals] best 0.0185676 (fails 4) via undivide 0/rl
+[ 25440 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s0.dom.checkpoint (4 fails)
+[ 26160 evals] best 0.0185772 (fails 4) via remove_token noop
+[ 28240 evals] best 0.0790502 (fails 2) via rotate 0/r
+[ 29680 evals] best 0.0803715 (fails 2) via undivide 0/rl
+[ 30960 evals] best 0.0804899 (fails 2) via level_fix noop
+[ 31600 evals] best 0.0914394 (fails 2) via retype 1/llr->l1
+[ 33200 evals] best 0.0915031 (fails 2) via stair noop
+[ 33680 evals] best 0.0915226 (fails 2) via place_missing noop
+[ 34480 evals] best 0.0915241 (fails 2) via crossover lr<->lr
+[ 38560 evals] best 0.16212 (fails 1) via crossover lrl<->rll
+[ 39120 evals] best 0.162139 (fails 1) via stair noop
+[ 39840 evals] best 0.162139 (fails 1) via remove_token noop
+[ 43120 evals] best 0.169365 (fails 1) via crossover lr<->ll
+[ 43360 evals] best 0.170609 (fails 1) via bridge_circulation noop
+[ 43440 evals] best 0.170623 (fails 1) via crossover rlr<->rrl
+[ 44560 evals] best 0.170624 (fails 1) via support_outside noop
+[ 45200 evals] best 0.170632 (fails 1) via repair_shaft noop (shaft intact)
+[ 45440 evals] best 0.170638 (fails 1) via level_fix noop
+[ 46320 evals] best 0.178111 (fails 1) via retype 0/rlr->O
+[ 46960 evals] best 0.17818 (fails 1) via level_fix noop
+[ 47760 evals] best 0.178198 (fails 1) via place_missing noop
+[ 48320 evals] best 0.178223 (fails 1) via undivide 0/rl
+[ 49280 evals] best 0.17825 (fails 1) via stair noop
+[ 53680 evals] best 0.178457 (fails 1) via crossover root<->root
+[ 53680 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s0.dom.checkpoint (1 fails)
+[ 56400 evals] best 0.178471 (fails 1) via remove_token noop
+[ 57200 evals] best 0.178473 (fails 1) via remove_token noop
+[108240 evals] best 0.187167 (fails 1) via level_add (3 storeys)
+[108240 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s0.dom.checkpoint (1 fails)
+[110240 evals] best 0.18717 (fails 1) via stair noop
+[111040 evals] best 0.18718 (fails 1) via level_compound_fix noop
+[158160 evals] best 0.187196 (fails 1) via support_outside noop
+[158160 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s0.dom.checkpoint (1 fails)
+[500000 evals] connection guard (pieces) declined 506 children
+
+--- finishing (homemaker-py-3l6): unfold + polish 250000 evals ---
+[finish] unfold: materialised 0 shared-leaf copies
+[   200 evals] best 0.1872 (fails 1) via seed
+[  7400 evals] best 0.187207 (fails 1) via crossover lr<->lr
+[  7720 evals] best 0.187215 (fails 1) via crossover rl<->rl
+[ 10920 evals] best 0.187218 (fails 1) via level_fix noop
+[ 13080 evals] best 0.187223 (fails 1) via merge_circulation noop
+[250040 evals] connection guard (pieces) declined 277 children
+
+--- collapse (homemaker-py-94g): finish-time cell→room relabel ---
+[finish] collapse: 1 → 1 fails (applied)
+
+--- done ---
+elapsed      : 12737.6s
+evals        : 750040 across 8591 topologies
+best         : 0.187223 (1 fails) via merge_circulation noop+collapse
+
+improvement history:
+  [    80] 1.40246e-08  (share:construct/0)
+  [   320] 0.000374801  (share:construct/3)
+  [  1440] 0.000391162  (share:core_undivide noop)
+  [  2240] 0.0003931  (share:core_divide noop)
+  [  2720] 0.000393213  (share:stair noop)
+  [  3120] 0.000393262  (share:stair noop)
+  [  8640] 0.000756137  (share:support_outside place 0/rl (split from b2))
+  [ 10960] 0.000756559  (share:bridge_circulation noop)
+  [ 18800] 0.00801185  (share:repair_shaft lll (2 storeys, 1 room(s) narrowed))
+  [ 19280] 0.0180751  (share:repair_shaft noop (shaft intact))
+  [ 19600] 0.0181938  (share:level_fix noop)
+  [ 19920] 0.0182411  (share:merge_circulation noop)
+  [ 20640] 0.0182425  (share:place_missing noop)
+  [ 25440] 0.0185676  (share:undivide 0/rl)
+  [ 26160] 0.0185772  (share:remove_token noop)
+  [ 28240] 0.0790502  (share:rotate 0/r)
+  [ 29680] 0.0803715  (share:undivide 0/rl)
+  [ 30960] 0.0804899  (share:level_fix noop)
+  [ 31600] 0.0914394  (share:retype 1/llr->l1)
+  [ 33200] 0.0915031  (share:stair noop)
+  [ 33680] 0.0915226  (share:place_missing noop)
+  [ 34480] 0.0915241  (share:crossover lr<->lr)
+  [ 38560] 0.16212  (share:crossover lrl<->rll)
+  [ 39120] 0.162139  (share:stair noop)
+  [ 39840] 0.162139  (share:remove_token noop)
+  [ 43120] 0.169365  (share:crossover lr<->ll)
+  [ 43360] 0.170609  (share:bridge_circulation noop)
+  [ 43440] 0.170623  (share:crossover rlr<->rrl)
+  [ 44560] 0.170624  (share:support_outside noop)
+  [ 45200] 0.170632  (share:repair_shaft noop (shaft intact))
+  [ 45440] 0.170638  (share:level_fix noop)
+  [ 46320] 0.178111  (share:retype 0/rlr->O)
+  [ 46960] 0.17818  (share:level_fix noop)
+  [ 47760] 0.178198  (share:place_missing noop)
+  [ 48320] 0.178223  (share:undivide 0/rl)
+  [ 49280] 0.17825  (share:stair noop)
+  [ 53680] 0.178457  (share:crossover root<->root)
+  [ 56400] 0.178471  (share:remove_token noop)
+  [ 57200] 0.178473  (share:remove_token noop)
+  [108240] 0.187167  (share:level_add (3 storeys))
+  [110240] 0.18717  (share:stair noop)
+  [111040] 0.18718  (share:level_compound_fix noop)
+  [158160] 0.187196  (share:support_outside noop)
+  [500200] 0.1872  (polish:seed)
+  [507400] 0.187207  (polish:crossover lr<->lr)
+  [507720] 0.187215  (polish:crossover rl<->rl)
+  [510920] 0.187218  (polish:level_fix noop)
+  [513080] 0.187223  (polish:merge_circulation noop)
+written      : /home/bruno/src/homemaker-layout/examples/programme-house/coldstart-a0a4a0b9+orth-500000-s0.dom
