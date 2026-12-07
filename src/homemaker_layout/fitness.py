@@ -972,6 +972,40 @@ class Fitness:
         req = (self._programme or {}).get(leaf.type)
         return req.usage if req else ""
 
+    def meets_street(self, leaf: Node, G: nx.Graph, root: "Node | None" = None) -> bool:
+        """Does this ground-storey cell have a door to the street (the
+        ``street`` adjacency entry, owner's ruling, DESIGN.md §39.280)?
+
+        Yes if one of its walls is on a public side of the plot, or if it
+        opens onto usable outdoor space that is (a front garden). The same
+        two ways in that a corridor has: ``_public_access`` and
+        ``_public_access_outside``."""
+        if leaf.divided or dom_mod.level_of(leaf) != 0:
+            return False
+        if root is None:
+            root = leaf
+            while root.parent is not None:
+                root = root.parent
+        if self._public_access(leaf, root) is not None:
+            return True
+        if not G.has_node(leaf):
+            return False
+        return any(dom_mod.is_outside(nb) and dom_mod.is_usable(nb)
+                   and self._public_access(nb, root) is not None
+                   for nb in G.neighbors(leaf))
+
+    def front_door(self, leaf: Node, G: nx.Graph, root: "Node | None" = None) -> bool:
+        """Is this room the building's way in from the street: a room whose
+        brief asks for ``street`` adjacency (§39.280), and has it? Such a room
+        meets ``no outside public access`` as a street-side corridor does, and
+        the corridor cells beside it are street exits for ``dead end``."""
+        from .graph import STREET
+        req = (self._programme or {}).get(leaf.type)
+        if req is None or not any(str(a).lower() == STREET
+                                  for a in req.adjacency):
+            return False
+        return self.meets_street(leaf, G, root)
+
     # ------------------------------------------------------------------ #
     # Type superposition + collapse (homemaker-py-9o5)
     # ------------------------------------------------------------------ #
@@ -2730,6 +2764,8 @@ class Fitness:
                             and leaf.type in dom_mod.GENERIC_INDOOR_CIRCULATION
                             and self._public_access(leaf, root) is not None):
                         tracking["has_public_access_inside"] = True
+                    elif not level_id and self.front_door(leaf, G, root):
+                        tracking["has_public_access_inside"] = True   # §39.280
 
         for a, b in G.edges():
             cost += self.edge_cost(G, a, b)
@@ -2752,9 +2788,16 @@ class Fitness:
 
             limit = self.conf("dead_end_max")
             if limit and root is not None:
+                # A corridor beside a front-door room reaches the street
+                # through it (§39.280).
+                doors = {v for v in G.nodes() if not level_id
+                         and not dom_mod.is_circulation(v) and not dom_mod.is_outside(v)
+                         and self.front_door(v, G, root)}
                 far = graph_mod.dead_ends(
                     graph_circ[level_id], G, level_id,
-                    lambda v: self._public_access(v, root) is not None)
+                    lambda v: self._public_access(v, root) is not None
+                    or (dom_mod.is_circulation(v) and G.has_node(v)
+                        and any(nb in doors for nb in G.neighbors(v))))
                 for leaf in sorted((c for c, d in far.items() if d > limit),
                                    key=lambda c: c.id):
                     fail(f"{level_id}/{leaf.id} dead end")
@@ -3026,7 +3069,8 @@ class Fitness:
 
         failures.extend(graph_mod.check_adjacency(
             root, programme, graph_base_pre, missing,
-            self._multi_use, self.colocate_pairs()))
+            self._multi_use, self.colocate_pairs(),
+            street=lambda lf, G: self.meets_street(lf, G, root)))
         failures.extend(graph_mod.check_level_constraints(
             root, programme, missing, self._multi_use, self.colocate_pairs()))
         failures.extend(graph_mod.check_vertical_connectivity(

@@ -36,6 +36,7 @@ USAGE_MAP = {
     "none": "void",
     "utility": "utility",
     "workshop": "living",     # a workshop is a living space with one more way in (§39.138)
+    "public": "living",       # waiting room, entrance lobby: rooms people sit and pass in (§39.280)
 }
 
 

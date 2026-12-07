@@ -869,6 +869,15 @@ def code_matches_requirement(code: str, target_code: str) -> bool:
     return _codes_match_prefix([code], _adjacency_target(target_code))
 
 
+# The ``adjacency:`` entry that asks for a door to the street (owner's ruling,
+# 2026-12-07, DESIGN.md §39.280: the health centre's entrance lobby "requires
+# street, circulation and reception adjacency"). No neighbour's code meets it.
+# The scorer asks its own predicate, because the street is a plot side and not
+# a cell: see ``Fitness.meets_street``. A ground room that meets it is a front
+# door.
+STREET = "street"
+
+
 def _adjacency_target(target_code: str):
     """Resolve one ``adjacency:`` entry to a matcher.
 
@@ -880,6 +889,8 @@ def _adjacency_target(target_code: str):
     names; every other requirement keeps Perl's prefix semantics.
     """
     tc = target_code.lower()
+    if tc == STREET:
+        return frozenset()   # met by geometry, not by a neighbour's code (§39.280)
     if tc == "c":
         return frozenset(dom.GENERIC_CIRCULATION)
     if tc == "o":
@@ -909,7 +920,8 @@ def serves_utility(nb: Node, usages: dict[str, str]) -> bool:
     if dom.is_outside(nb):
         return dom.is_usable(nb) and satisfies_as_outside(nb)
     usage = usages.get(nb.type or "", "")
-    return bool(usage) and usage != "bedroom"
+    # not through a bedroom, nor through a public room (§39.280)
+    return bool(usage) and usage not in ("bedroom", "public")
 
 
 def satisfies_as_outside(nb: Node) -> bool:
@@ -949,7 +961,7 @@ def satisfies_as_outside(nb: Node) -> bool:
 
 def has_adjacency(leaf: Node, target_code: str, G: nx.Graph,
                   colocate_pairs=(), multi_use: bool = False,
-                  serves=None) -> bool:
+                  serves=None, street=None) -> bool:
     """True if ``leaf`` (or its nearest graphed ancestor) has a neighbour whose
     type matches ``^target_code`` (case-insensitive prefix); mirrors
     ``ProgrammeDriven.pm::has_adjacency``.
@@ -962,7 +974,12 @@ def has_adjacency(leaf: Node, target_code: str, G: nx.Graph,
     ``serves``, if given, is asked of each neighbour as well: one it accepts
     counts whatever its code. That is how a utility room's ``adjacency: c`` is
     met by what :func:`serves_utility` allows.
+
+    ``street``, if given, answers the ``street`` entry (:data:`STREET`) for the
+    leaf; without it that entry is never met.
     """
+    if target_code.lower() == STREET:
+        return bool(street is not None and street(leaf))
     node: Node | None = leaf
     while node is not None and not G.has_node(node):
         node = node.parent
@@ -1167,11 +1184,13 @@ def check_adjacency(
     missing: list[str],
     multi_use: bool = False,
     colocate_pairs=(),
+    street=None,
 ) -> list[str]:
     """Adjacency check failures; mirrors
     ``check_adjacency_requirements`` in ``ProgrammeDriven.pm:218-278``.
 
-    Run on the UNMERGED tree with the pre-merge ``graph_base``.
+    Run on the UNMERGED tree with the pre-merge ``graph_base``. ``street(leaf,
+    G)`` answers a ``street`` entry (§39.280).
     """
     lvls = levels(root)
     missing_set = set(missing)
@@ -1211,8 +1230,11 @@ def check_adjacency(
                     serves = None
                     if req.usage in _pr.SERVICE_USAGES and adj_code.lower() == "c":
                         serves = lambda nb: serves_utility(nb, usages)  # noqa: E731
+                    meets = None
+                    if street is not None:
+                        meets = lambda lf, G=G: street(lf, G)  # noqa: E731
                     if not has_adjacency(leaf, adj_code, G, colocate_pairs, multi_use,
-                                         serves=serves):
+                                         serves=serves, street=meets):
                         failures.append(
                             f"{li}/{leaf.id} ({code}) not adjacent to {adj_code}"
                         )

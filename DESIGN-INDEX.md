@@ -186,6 +186,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | A room (not a corridor, not a WC) over aspect 2.5, or its own proportion target if higher, fails `narrow room` (per programme, health-centre first); outdoor space is not circulation until a sahn feature (default off); a token room, under 25% of target or a sliver, is scored as missing and `remove_token` gives it away (2026-11-18) | §39.249 |
 | No aggregation switch yet (2026-11-15): A0 stays the default while shape and token rooms are worked; the question returns with fresh Phase 3 arms | §39.227 |
 | Choose the search configuration that gives the better ultimate result: `--guard-connection=pieces` with the cut bridge (`--bridge-circulation --bridge-cut --bridge-outside-cost 6`) are the defaults, on §39.276's two-by-two (2026-12-05) | §39.277 |
+| Health-centre brief redone: an entrance lobby room `lb1` with `street`, `c` and `rc1` adjacency (a ground room that meets `street` is a front door); reception a staff workspace; clinical rooms beside waiting; a nurse room and an accessible WC; no store reached through a public room (new usage `public`); `ao1`-`rc1`, `mo1`-`ao1` (2026-12-07) | §39.280 |
 | "We want to do the right thing; chasing scores is of no value if they depend on flawed logic" | `CLAUDE.md`, applied throughout §39 |
 
 ## Measured and negative: read before proposing again
@@ -236,7 +237,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (384 of them, 24348 lines)
+## Every section of DESIGN.md (386 of them, 24423 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -671,4 +672,6 @@ below are the most recent work.
 - §39.276 · 24161-24224 · The edge-spine field under the default guard, with and without the bridge: read (`homemaker-py-vcop`, `homemaker-py-c0jw`)
 - §39.277 · 24225-24262 · The default guard is `pieces`, with the cut bridge on (owner's ruling, `homemaker-py-c0jw`)
 - §39.278 · 24263-24298 · §39.277's defaults on harbor-house: expectations
-- §39.279 · 24299-24348 · §39.277's defaults on harbor-house: read (`homemaker-py-qezc`)
+- §39.279 · 24299-24349 · §39.277's defaults on harbor-house: read (`homemaker-py-qezc`)
+- §39.280 · 24350-24403 · The health-centre brief redone: an entrance lobby, a public usage, and four more rulings (owner, `homemaker-py-5fje.27`, `homemaker-py-r2a9`)
+- §39.281 · 24404-24423 · The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations

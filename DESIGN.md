@@ -24346,3 +24346,78 @@ that the defaults do no harm to it. The winners differ in kind: the old one's 13
 and crinkliness, and the new one's 14 are spread across adjacency, size, access, one `too few
 stairs` and one `too many spaces`. Nothing in this race argues for reversing the ruling. The next
 test is a sweep at search config `4c08be1a36`.
+
+### 39.280 The health-centre brief redone: an entrance lobby, a public usage, and four more rulings (owner, `homemaker-py-5fje.27`, `homemaker-py-r2a9`)
+
+Both beads waited for "the next all-programme rerun", and that rerun is §39.281. The owner's answers
+of 2026-12-07 to the questions left open by `5fje.27` and `r2a9`:
+
+- **The entrance is a room.** A new programme room `lb1`, *Entrance Lobby* (`public`, 9 m^2,
+  width 2.4, level 0), with `adjacency: [street, c, rc1]`. This was the larger of the two options
+  offered. The smaller was an entry `lobby` on reception, met by the scorer's existing lobby
+  corridor.
+- **Reception is a staff workspace**: `rc1` from `none` to `bedroom`, a terminal room that is
+  never a route through to waiting.
+- **Clinical rooms round the waiting room**: `gp1`, `pt1`, `qr1`, `tr1` and the new nurse room
+  list `wa1`.
+- **A nurse room**: `nr1`, 14 m^2, `bedroom`, `adjacency: [c, wa1]`.
+- **An accessible WC with baby change**: `t12`, 4.5 m^2, `toilet`, level 0, `adjacency: [c]`.
+- **Service rooms not reached through public rooms**: no plant room or store reached through
+  waiting, the lobby or reception.
+- And the owner's two rulings from 2026-11-18 in `r2a9`: `ao1` beside `rc1`, `mo1` beside `ao1`.
+
+The brief goes from 19 codes and 20 rooms to 23 codes and 24 rooms.
+
+**How it is built.** Two additions to the objective, each a single definition:
+
+1. **`street`, an adjacency entry met by geometry** (`graph.STREET`). No neighbour's code meets
+   it. `Fitness.meets_street` does: a ground cell with a wall on a public side of the plot, or
+   opening onto usable outdoor space that has one (a front garden). These are the same two ways
+   in that a corridor has (`_public_access`, `_public_access_outside`). `check_adjacency` and
+   `has_adjacency` take the predicate. CP-SAT and the constructor get no match for it, so placing
+   the lobby on the street is left to the search.
+2. **A room that meets its `street` entry is a front door** (`Fitness.front_door`). It meets `no
+   outside public access` as a street-side corridor does, and any corridor cell beside it is a
+   street exit for `dead end`. Without the second part, a building entered only through its lobby
+   room has no exit at all, and the dead-end rule falls silent (it reports nothing without one).
+   The generic corridor lobby (`Fitness._lobby`, `width_lobby`) is unchanged and still applies to
+   a street-side corridor if there is one.
+
+And one new usage class: **`public`** (`programme.USAGES`), given to `wa1` and `lb1`. It is `none`
+in everything, so clinical rooms may still open off the waiting room, except that
+`graph.serves_utility` refuses it: no utility room or workshop is reached through it. A new class
+rather than a change to `none`, because `none` is also maple-court's reception. The rooms export
+writes it as `living`.
+
+**Priced before landing.** The code alone moves no score: 440 designs (every `+orth` cold-start
+artefact on the four programmes, every halving finalist and winner, and 302 stage-0 designs from
+nine health-centre races) score bit for bit the same as at `HEAD`. Under the new brief, the 327
+health-centre designs gain a median of 26 fails, 22 of them the placeholders for the three rooms
+they never had. The rest (median 6, range 2-10) are the new adjacencies, which no design was
+aiming at: `not adjacent to wa1` on `qr1`/`pt1`/`gp1`/`tr1` (about 300 each), `ao1`-`rc1` 294,
+`mo1`-`ao1` 289. Behind them come `access` +26, `inaccessible usable space` +23 and utility rooms
+`not adjacent to c` +26, which is the `public` and staff-reception rules taking a room off its
+only way in. No fail disappears from any design. `tests/test_health_lobby.py` pins the lobby on
+and off the street, the lobby as the only way in, dead-end exits through it, and `public` against
+`serves_utility`, with negative controls.
+
+### 39.281 The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations
+
+`run_coldstart_baseline.py --budget 500000 --seeds 3 --slots 8`, `+orth`, the documented sweep:
+four programmes, three seeds each, cold. It is the first corpus since `4428262+orth` (§39.142), and
+the objective has moved many times since, so nothing here is compared with an older corpus except
+as description. The objective commit is the one that lands §39.280. For harbor-house, maple-court
+and programme-house that commit moves no score (§39.280's 440-design check), so their numbers are
+today's objective under §39.277's search defaults. Written before it ran:
+
+1. **Health-centre places the new rooms**: in at least 2 of 3 runs, none of `lb1`, `nr1`, `t12`
+   is missing.
+2. **The lobby finds the street in at least 1 of 3 health-centre runs.** The constructor and
+   CP-SAT cannot see `street` (§39.280), so only the search places it.
+3. **The new adjacencies are the largest new block of health-centre fails**: every run carries at
+   least two `not adjacent to wa1`.
+4. **Connection** (§39.277's guard and bridge, now default): at most 1 `level N not connected` in
+   each run's final design, on the median over all 12.
+5. **No run raises.** `verify_results_table.py` re-scores every new row to its recorded fails.
+6. **Makespan 17-24 h** at 8 slots. §39.82 measured 18.6 h, and health-centre has four more
+   rooms.

@@ -528,8 +528,12 @@ Leaf types share a first character across three namespaces:
   tests match `C`/`O`/`S`/`E` exactly, so `cr1` is a room, not circulation, and
   `ef1` is not a stair.
 - **`usage:`** — every space declares its access-requirement class
-  (`living`/`kitchen`/`bedroom`/`toilet`/`utility`/`none`), mandatory, no
-  fallback (DESIGN.md §39.7). A code's spelling decides nothing to the SCORER:
+  (`living`/`kitchen`/`bedroom`/`toilet`/`utility`/`workshop`/`public`/`none`;
+  `programme.USAGES` is the list), mandatory, no fallback (DESIGN.md §39.7).
+  `public` is `none` except that no store or plant room is reached through it
+  (§39.280). An `adjacency:` entry is a room code, a generic `c`/`o`/`s`, or
+  `street` -- a door to the street, met by geometry, and a ground room that
+  meets it is a front door (§39.280). A code's spelling decides nothing to the SCORER:
   `name:` is free text, `usage:` drives behaviour, and
   `test_scoring_is_invariant_under_programme_code_spelling` holds the line.
   The CONSTRUCTOR agreed with none of that until `homemaker-py-1v7`: three
