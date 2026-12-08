@@ -1,0 +1,408 @@
+WARNING: 341 m2 per storey needs ~70 m of daylit wall; the plot's non-private perimeter gives 55 m. Roughly 23 m2 of courtyard closes the gap. (DESIGN.md §38.3)
+WARNING: 399 m2 is pinned to level 0 by the programme and needs ~82 m of daylit wall, against the 55 m the plot perimeter gives. The ground floor cannot set itself back to buy more, so a square courtyard of roughly 46 m2 (6.8 m a side) is what closes it. (DESIGN.md §39.17)
+seed         : /home/bruno/src/homemaker-layout/examples/maple-court/init.dom
+programme    : maple-court
+budget       : 500000
+pop          : 16
+child_budget : 80
+workers      : 1
+rng seed     : 1
+leaf sharing : True (factor=3)
+superpose    : False
+multi_use    : False
+conn grade   : False
+use tiers    : False
+rank         : fails
+aggregation  : config (A0 unless set)
+bridge circulation : True
+ruin recreate      : False
+support outside    : True
+level add+migrate  : False
+repair shaft       : True
+light well         : False
+retype kind        : False
+pivot              : False
+pivot3             : False
+swap cells         : False
+split stair        : True
+bridge outside cost: 6
+bridge cut         : True
+merge circulation  : True
+remove token       : True
+guard connection   : pieces
+guard double-loaded: True
+tune storey heights: False
+core_undivide repaired : True
+seed solver        : False
+label write-back   : True
+aim undivide       : True
+collapse in-search : True
+shapecurve warmstart : False
+shapecurve prune     : False
+output       : /home/bruno/src/homemaker-layout/examples/maple-court/coldstart-a0a4a0b9+orth-500000-s1.dom
+[    80 evals] best 7.41516e-41 (fails 115) via construct/0
+[  1600 evals] best 1.79331e-40 (fails 114) via merge_circulation noop
+[  3760 evals] best 2.12505e-40 (fails 114) via core_undivide noop
+[  3840 evals] best 1.17815e-39 (fails 111) via crossover rrrr<->rll
+[  4560 evals] best 1.28076e-39 (fails 111) via retype 1/lllr->q1
+[  4720 evals] best 8.20649e-39 (fails 109) via divide 2/llrr
+[  4880 evals] best 4.28648e-38 (fails 108) via level_compound_fix noop
+[  5760 evals] best 4.82427e-38 (fails 108) via remove_token noop
+[  5840 evals] best 1.89612e-36 (fails 102) via place_missing ut1 -> llrl
+[  7520 evals] best 1.10966e-35 (fails 101) via divide 2/rlrl
+[  8080 evals] best 4.51164e-36 (fails 100) via undivide 0/lllr aimed
+[  8400 evals] best 2.39496e-34 (fails 96) via place_missing py -> llll
+[  9520 evals] best 2.72403e-34 (fails 96) via level_compound_fix noop
+[  9680 evals] best 4.78608e-34 (fails 95) via core_undivide noop
+[  9760 evals] best 8.72312e-34 (fails 94) via place_missing n -> llllr
+[ 12400 evals] best 8.98649e-34 (fails 94) via remove_token noop
+[ 12960 evals] best 9.25061e-34 (fails 94) via level_retype 1/rrrr<->2/rrll
+[ 15120 evals] best 3.42673e-33 (fails 92) via core_divide noop
+[ 16640 evals] best 3.83827e-33 (fails 92) via retype 2/rrrlr->n
+[ 16880 evals] best 4.11141e-33 (fails 92) via core_undivide noop
+[ 17040 evals] best 4.16871e-33 (fails 92) via merge_circulation noop
+[ 18000 evals] best 6.2007e-33 (fails 91) via divide 1/lrlr
+[ 18400 evals] best 6.48894e-33 (fails 91) via remove_token noop
+[ 18480 evals] best 2.5643e-32 (fails 89) via merge_circulation noop
+[ 18800 evals] best 2.60785e-32 (fails 89) via level_compound_fix noop
+[ 19600 evals] best 2.63851e-32 (fails 89) via core_undivide noop
+[ 19760 evals] best 2.68353e-32 (fails 89) via core_divide noop
+[ 19840 evals] best 7.12963e-31 (fails 84) via place_missing py -> llllrr
+[ 20480 evals] best 7.29495e-31 (fails 84) via stair noop
+[ 20800 evals] best 7.4208e-31 (fails 84) via core_undivide noop
+[ 22800 evals] best 7.50927e-31 (fails 84) via remove_token noop
+[ 23520 evals] best 7.73946e-31 (fails 84) via level_compound_fix noop
+[ 24320 evals] best 1.56504e-30 (fails 83) via rotate 1/llllrr
+[ 25440 evals] best 1.58086e-30 (fails 83) via core_divide noop
+[ 25440 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (83 fails)
+[ 27360 evals] best 1.59518e-30 (fails 83) via merge_circulation noop
+[ 29120 evals] best 1.39961e-30 (fails 82) via undivide 0/rrrr aimed
+[ 30800 evals] best 1.45981e-30 (fails 82) via level_fix noop
+[ 32080 evals] best 1.33932e-29 (fails 80) via crossover llrll<->rrrrr
+[ 35760 evals] best 1.39528e-29 (fails 80) via remove_token noop
+[ 36320 evals] best 1.45592e-29 (fails 80) via core_undivide noop
+[ 36640 evals] best 9.91735e-29 (fails 79) via crossover rrrr<->rrrl
+[ 42240 evals] best 1.03259e-28 (fails 79) via core_undivide noop
+[ 44400 evals] best 1.07694e-28 (fails 79) via swap 0/rrr
+[ 48960 evals] best 1.08746e-28 (fails 79) via stair noop
+[ 51600 evals] best 1.49279e-28 (fails 78) via undivide 1/llllrr aimed
+[ 51600 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (78 fails)
+[ 51680 evals] best 1.5592e-28 (fails 78) via retype 2/lrrl->lr1
+[ 53680 evals] best 1.62959e-28 (fails 78) via stair noop
+[ 54080 evals] best 1.64592e-28 (fails 78) via crossover rlll<->lrlr
+[ 56400 evals] best 1.66092e-28 (fails 78) via level_fix noop
+[ 58560 evals] best 1.6742e-28 (fails 78) via remove_token noop
+[ 59200 evals] best 1.68101e-28 (fails 78) via remove_token noop
+[ 59280 evals] best 1.6922e-28 (fails 78) via core_divide noop
+[ 60560 evals] best 1.72324e-28 (fails 78) via level_compound_fix noop
+[ 61200 evals] best 1.72663e-28 (fails 78) via stair noop
+[ 69280 evals] best 1.72681e-28 (fails 78) via remove_token noop
+[ 72960 evals] best 1.72693e-28 (fails 78) via stair noop
+[ 81360 evals] best 2.42426e-28 (fails 78) via rotate 0/root
+[ 81360 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (78 fails)
+[ 82000 evals] best 2.676e-28 (fails 78) via remove_token noop
+[ 87120 evals] best 2.69397e-28 (fails 78) via crossover lllrl<->rlll
+[ 92560 evals] best 5.47863e-28 (fails 77) via remove_token noop
+[ 93200 evals] best 5.64714e-28 (fails 77) via stair noop
+[ 93360 evals] best 5.91976e-28 (fails 77) via remove_token noop
+[ 95120 evals] best 6.04737e-28 (fails 77) via split_stair noop
+[ 95840 evals] best 6.12996e-28 (fails 77) via stair noop
+[ 97520 evals] best 6.1635e-28 (fails 77) via level_retype 0/rllr<->2/rrrlr
+[ 97760 evals] best 6.1703e-28 (fails 77) via retype 0/lrrlr->m
+[104800 evals] best 6.17651e-28 (fails 77) via split_stair noop
+[110720 evals] best 6.18647e-28 (fails 77) via swap 0/rrlr
+[110720 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (77 fails)
+[111600 evals] best 6.19955e-28 (fails 77) via retype 1/rlll->la1
+[114320 evals] best 6.20619e-28 (fails 77) via core_divide noop
+[115520 evals] best 6.21223e-28 (fails 77) via level_compound_fix noop
+[116240 evals] best 6.2174e-28 (fails 77) via split_stair noop
+[119200 evals] best 6.22141e-28 (fails 77) via core_divide noop
+[120080 evals] best 6.22422e-28 (fails 77) via level_compound_fix noop
+[121440 evals] best 6.2255e-28 (fails 77) via remove_token noop
+[126160 evals] best 6.2262e-28 (fails 77) via crossover rlll<->rlll
+[130320 evals] best 6.22661e-28 (fails 77) via remove_token noop
+[138480 evals] best 5.22466e-27 (fails 74) via rotate 0/lrl
+[138480 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (74 fails)
+[138560 evals] best 5.24655e-27 (fails 74) via retype 1/lrlrr->en1
+[142720 evals] best 5.25154e-27 (fails 74) via split_stair noop
+[143680 evals] best 5.25603e-27 (fails 74) via split_stair noop
+[146400 evals] best 5.25982e-27 (fails 74) via stair noop
+[146560 evals] best 5.26267e-27 (fails 74) via level_compound_fix noop
+[147200 evals] best 5.26453e-27 (fails 74) via crossover llrll<->rrrr
+[147440 evals] best 5.26509e-27 (fails 74) via crossover lrlr<->rllr
+[346400 evals] best 8.83973e-27 (fails 74) via crossover lllrr<->llrl
+[346400 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (74 fails)
+[351440 evals] best 8.83973e-27 (fails 74) via retype 0/lrlr->ws1
+[425280 evals] best 2.1884e-26 (fails 72) via rotate 0/rll
+[425280 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (72 fails)
+[480560 evals] best 2.18954e-26 (fails 72) via remove_token noop
+[480560 evals] checkpoint -> coldstart-a0a4a0b9+orth-500000-s1.dom.checkpoint (72 fails)
+[500000 evals] connection guard (pieces) declined 828 children
+
+--- finishing (homemaker-py-3l6): unfold + polish 250000 evals ---
+[finish] unfold: materialised 18 shared-leaf copies
+[   200 evals] best 1.39654e-40 (fails 119) via seed
+[   280 evals] best 9.48692e-39 (fails 113) via remove_token 1/lrrlr (n to tn)
+[  1080 evals] best 1.07376e-38 (fails 113) via remove_token noop
+[  2280 evals] best 1.07979e-38 (fails 113) via level_compound_fix noop
+[  3400 evals] best 1.09763e-38 (fails 113) via place_missing noop
+[  3720 evals] best 1.09983e-38 (fails 113) via split_stair noop
+[  4120 evals] best 1.09985e-38 (fails 113) via merge_circulation noop
+[  4280 evals] best 1.10213e-38 (fails 113) via level_fix noop
+[  4680 evals] best 1.10432e-38 (fails 113) via place_missing noop
+[  5000 evals] best 1.10657e-38 (fails 113) via level_fix noop
+[  6360 evals] best 1.10659e-38 (fails 113) via level_retype 2/lrrrl<->1/rrrl
+[  6760 evals] best 2.21645e-38 (fails 112) via swap 2/lrrr
+[  6920 evals] best 4.21143e-38 (fails 111) via place_missing noop
+[  7240 evals] best 8.43174e-38 (fails 110) via core_divide noop
+[  9240 evals] best 8.44889e-38 (fails 110) via merge_circulation noop
+[  9880 evals] best 8.44889e-38 (fails 110) via rotate 0/llrlr
+[ 10120 evals] best 8.46523e-38 (fails 110) via remove_token noop
+[ 10440 evals] best 8.48129e-38 (fails 110) via retype 0/rrlrll->lr1
+[ 10760 evals] best 8.49615e-38 (fails 110) via core_divide noop
+[ 11080 evals] best 8.50918e-38 (fails 110) via place_missing noop
+[ 11160 evals] best 8.51916e-38 (fails 110) via crossover rlrrrl<->rrlrlrr
+[ 13400 evals] best 8.52688e-38 (fails 110) via level_compound_fix noop
+[ 14680 evals] best 8.53191e-38 (fails 110) via level_fix noop
+[ 14840 evals] best 8.53635e-38 (fails 110) via level_compound_fix noop
+[ 15000 evals] best 8.53679e-38 (fails 110) via level_fix noop
+[ 16120 evals] best 8.53792e-38 (fails 110) via merge_circulation noop
+[ 17320 evals] best 3.41377e-37 (fails 108) via crossover rrlrlr<->llrlrr
+[ 18680 evals] best 3.41422e-37 (fails 108) via retype 1/rrrl->t
+[ 19640 evals] best 3.41489e-37 (fails 108) via level_retype 2/rrrllrl<->0/lllrl
+[ 19800 evals] best 3.41489e-37 (fails 108) via place_missing noop
+[ 22760 evals] best 6.94349e-37 (fails 107) via undivide 1/llllr
+[ 24360 evals] best 6.95065e-37 (fails 107) via place_missing noop
+[ 24680 evals] best 6.95575e-37 (fails 107) via level_fix noop
+[ 26200 evals] best 6.9592e-37 (fails 107) via crossover lrrr<->rrr
+[ 26600 evals] best 6.96084e-37 (fails 107) via stair noop
+[ 27800 evals] best 6.96117e-37 (fails 107) via place_missing noop
+[ 29240 evals] best 6.96208e-37 (fails 107) via split_stair noop
+[ 29800 evals] best 2.76225e-36 (fails 105) via swap 2/rrrr
+[ 30680 evals] best 2.76463e-36 (fails 105) via level_compound_fix noop
+[ 34440 evals] best 2.9428e-36 (fails 105) via crossover lllr<->lrl
+[ 35320 evals] best 8.18074e-36 (fails 103) via place_missing noop
+[ 35720 evals] best 8.81795e-36 (fails 103) via level_fix noop
+[ 37720 evals] best 8.81837e-36 (fails 103) via core_divide noop
+[ 38360 evals] best 8.81939e-36 (fails 103) via stair noop
+[ 40680 evals] best 8.82117e-36 (fails 103) via stair noop
+[ 42280 evals] best 8.82166e-36 (fails 103) via level_compound_fix noop
+[ 44600 evals] best 8.82166e-36 (fails 103) via swap 0/rlrrr
+[ 44920 evals] best 9.24457e-36 (fails 103) via level_retype 1/lrrll<->0/rrlrlrl
+[ 46600 evals] best 9.24457e-36 (fails 103) via level_fix noop
+[ 71960 evals] best 1.69471e-35 (fails 102) via rotate 0/lllr
+[ 73720 evals] best 1.69487e-35 (fails 102) via retype 2/rrrlll->q1
+[ 73960 evals] best 1.77768e-35 (fails 102) via place_missing noop
+[ 75720 evals] best 1.77798e-35 (fails 102) via level_compound_fix noop
+[ 76120 evals] best 1.77803e-35 (fails 102) via remove_token noop
+[ 76200 evals] best 1.77803e-35 (fails 102) via core_undivide noop
+[ 81960 evals] best 1.817e-35 (fails 102) via rotate 0/rrlr
+[ 83800 evals] best 3.59264e-35 (fails 101) via remove_token noop
+[ 86760 evals] best 3.59273e-35 (fails 101) via retype 1/lrll->py
+[ 87640 evals] best 3.59282e-35 (fails 101) via split_stair noop
+[ 88040 evals] best 3.59291e-35 (fails 101) via core_divide noop
+[ 88520 evals] best 3.59301e-35 (fails 101) via level_retype 2/lrrrlr<->0/rlrrrl
+[ 88760 evals] best 3.59312e-35 (fails 101) via level_fix noop
+[ 90120 evals] best 3.59323e-35 (fails 101) via place_missing noop
+[ 91240 evals] best 3.59335e-35 (fails 101) via split_stair noop
+[ 91880 evals] best 3.59335e-35 (fails 101) via split_stair noop
+[ 95000 evals] best 3.59338e-35 (fails 101) via crossover lllrl<->lrlr
+[ 97000 evals] best 3.59338e-35 (fails 101) via split_stair noop
+[115080 evals] best 8.66266e-35 (fails 100) via divide 2/rrrlr
+[115960 evals] best 1.62272e-34 (fails 99) via level_compound_fix noop
+[116040 evals] best 2.82314e-34 (fails 98) via level_fix noop
+[117320 evals] best 2.88759e-34 (fails 98) via retype 2/rlrr->ur3
+[118440 evals] best 2.89025e-34 (fails 98) via place_missing noop
+[118520 evals] best 2.89085e-34 (fails 98) via level_fix noop
+[118600 evals] best 2.89092e-34 (fails 98) via place_missing noop
+[119800 evals] best 2.891e-34 (fails 98) via core_undivide noop
+[122360 evals] best 2.89108e-34 (fails 98) via place_missing noop
+[123080 evals] best 2.89117e-34 (fails 98) via stair noop
+[124040 evals] best 2.89126e-34 (fails 98) via crossover lrrlr<->rrlrlrl
+[124440 evals] best 2.89135e-34 (fails 98) via stair noop
+[126120 evals] best 2.8914e-34 (fails 98) via remove_token noop
+[158440 evals] best 2.89143e-34 (fails 98) via level_compound_fix noop
+[159960 evals] best 2.89148e-34 (fails 98) via split_stair noop
+[250040 evals] connection guard (pieces) declined 403 children
+
+--- collapse (homemaker-py-94g): finish-time cell→room relabel ---
+[finish] collapse: 98 → 98 fails (applied)
+
+--- done ---
+elapsed      : 59726.0s
+evals        : 750040 across 8143 topologies
+best         : 2.89148e-34 (98 fails) via split_stair noop+collapse
+
+improvement history:
+  [    80] 7.41516e-41  (share:construct/0)
+  [  1600] 1.79331e-40  (share:merge_circulation noop)
+  [  3760] 2.12505e-40  (share:core_undivide noop)
+  [  3840] 1.17815e-39  (share:crossover rrrr<->rll)
+  [  4560] 1.28076e-39  (share:retype 1/lllr->q1)
+  [  4720] 8.20649e-39  (share:divide 2/llrr)
+  [  4880] 4.28648e-38  (share:level_compound_fix noop)
+  [  5760] 4.82427e-38  (share:remove_token noop)
+  [  5840] 1.89612e-36  (share:place_missing ut1 -> llrl)
+  [  7520] 1.10966e-35  (share:divide 2/rlrl)
+  [  8080] 4.51164e-36  (share:undivide 0/lllr aimed)
+  [  8400] 2.39496e-34  (share:place_missing py -> llll)
+  [  9520] 2.72403e-34  (share:level_compound_fix noop)
+  [  9680] 4.78608e-34  (share:core_undivide noop)
+  [  9760] 8.72312e-34  (share:place_missing n -> llllr)
+  [ 12400] 8.98649e-34  (share:remove_token noop)
+  [ 12960] 9.25061e-34  (share:level_retype 1/rrrr<->2/rrll)
+  [ 15120] 3.42673e-33  (share:core_divide noop)
+  [ 16640] 3.83827e-33  (share:retype 2/rrrlr->n)
+  [ 16880] 4.11141e-33  (share:core_undivide noop)
+  [ 17040] 4.16871e-33  (share:merge_circulation noop)
+  [ 18000] 6.2007e-33  (share:divide 1/lrlr)
+  [ 18400] 6.48894e-33  (share:remove_token noop)
+  [ 18480] 2.5643e-32  (share:merge_circulation noop)
+  [ 18800] 2.60785e-32  (share:level_compound_fix noop)
+  [ 19600] 2.63851e-32  (share:core_undivide noop)
+  [ 19760] 2.68353e-32  (share:core_divide noop)
+  [ 19840] 7.12963e-31  (share:place_missing py -> llllrr)
+  [ 20480] 7.29495e-31  (share:stair noop)
+  [ 20800] 7.4208e-31  (share:core_undivide noop)
+  [ 22800] 7.50927e-31  (share:remove_token noop)
+  [ 23520] 7.73946e-31  (share:level_compound_fix noop)
+  [ 24320] 1.56504e-30  (share:rotate 1/llllrr)
+  [ 25440] 1.58086e-30  (share:core_divide noop)
+  [ 27360] 1.59518e-30  (share:merge_circulation noop)
+  [ 29120] 1.39961e-30  (share:undivide 0/rrrr aimed)
+  [ 30800] 1.45981e-30  (share:level_fix noop)
+  [ 32080] 1.33932e-29  (share:crossover llrll<->rrrrr)
+  [ 35760] 1.39528e-29  (share:remove_token noop)
+  [ 36320] 1.45592e-29  (share:core_undivide noop)
+  [ 36640] 9.91735e-29  (share:crossover rrrr<->rrrl)
+  [ 42240] 1.03259e-28  (share:core_undivide noop)
+  [ 44400] 1.07694e-28  (share:swap 0/rrr)
+  [ 48960] 1.08746e-28  (share:stair noop)
+  [ 51600] 1.49279e-28  (share:undivide 1/llllrr aimed)
+  [ 51680] 1.5592e-28  (share:retype 2/lrrl->lr1)
+  [ 53680] 1.62959e-28  (share:stair noop)
+  [ 54080] 1.64592e-28  (share:crossover rlll<->lrlr)
+  [ 56400] 1.66092e-28  (share:level_fix noop)
+  [ 58560] 1.6742e-28  (share:remove_token noop)
+  [ 59200] 1.68101e-28  (share:remove_token noop)
+  [ 59280] 1.6922e-28  (share:core_divide noop)
+  [ 60560] 1.72324e-28  (share:level_compound_fix noop)
+  [ 61200] 1.72663e-28  (share:stair noop)
+  [ 69280] 1.72681e-28  (share:remove_token noop)
+  [ 72960] 1.72693e-28  (share:stair noop)
+  [ 81360] 2.42426e-28  (share:rotate 0/root)
+  [ 82000] 2.676e-28  (share:remove_token noop)
+  [ 87120] 2.69397e-28  (share:crossover lllrl<->rlll)
+  [ 92560] 5.47863e-28  (share:remove_token noop)
+  [ 93200] 5.64714e-28  (share:stair noop)
+  [ 93360] 5.91976e-28  (share:remove_token noop)
+  [ 95120] 6.04737e-28  (share:split_stair noop)
+  [ 95840] 6.12996e-28  (share:stair noop)
+  [ 97520] 6.1635e-28  (share:level_retype 0/rllr<->2/rrrlr)
+  [ 97760] 6.1703e-28  (share:retype 0/lrrlr->m)
+  [104800] 6.17651e-28  (share:split_stair noop)
+  [110720] 6.18647e-28  (share:swap 0/rrlr)
+  [111600] 6.19955e-28  (share:retype 1/rlll->la1)
+  [114320] 6.20619e-28  (share:core_divide noop)
+  [115520] 6.21223e-28  (share:level_compound_fix noop)
+  [116240] 6.2174e-28  (share:split_stair noop)
+  [119200] 6.22141e-28  (share:core_divide noop)
+  [120080] 6.22422e-28  (share:level_compound_fix noop)
+  [121440] 6.2255e-28  (share:remove_token noop)
+  [126160] 6.2262e-28  (share:crossover rlll<->rlll)
+  [130320] 6.22661e-28  (share:remove_token noop)
+  [138480] 5.22466e-27  (share:rotate 0/lrl)
+  [138560] 5.24655e-27  (share:retype 1/lrlrr->en1)
+  [142720] 5.25154e-27  (share:split_stair noop)
+  [143680] 5.25603e-27  (share:split_stair noop)
+  [146400] 5.25982e-27  (share:stair noop)
+  [146560] 5.26267e-27  (share:level_compound_fix noop)
+  [147200] 5.26453e-27  (share:crossover llrll<->rrrr)
+  [147440] 5.26509e-27  (share:crossover lrlr<->rllr)
+  [346400] 8.83973e-27  (share:crossover lllrr<->llrl)
+  [351440] 8.83973e-27  (share:retype 0/lrlr->ws1)
+  [425280] 2.1884e-26  (share:rotate 0/rll)
+  [480560] 2.18954e-26  (share:remove_token noop)
+  [500200] 1.39654e-40  (polish:seed)
+  [500280] 9.48692e-39  (polish:remove_token 1/lrrlr (n to tn))
+  [501080] 1.07376e-38  (polish:remove_token noop)
+  [502280] 1.07979e-38  (polish:level_compound_fix noop)
+  [503400] 1.09763e-38  (polish:place_missing noop)
+  [503720] 1.09983e-38  (polish:split_stair noop)
+  [504120] 1.09985e-38  (polish:merge_circulation noop)
+  [504280] 1.10213e-38  (polish:level_fix noop)
+  [504680] 1.10432e-38  (polish:place_missing noop)
+  [505000] 1.10657e-38  (polish:level_fix noop)
+  [506360] 1.10659e-38  (polish:level_retype 2/lrrrl<->1/rrrl)
+  [506760] 2.21645e-38  (polish:swap 2/lrrr)
+  [506920] 4.21143e-38  (polish:place_missing noop)
+  [507240] 8.43174e-38  (polish:core_divide noop)
+  [509240] 8.44889e-38  (polish:merge_circulation noop)
+  [509880] 8.44889e-38  (polish:rotate 0/llrlr)
+  [510120] 8.46523e-38  (polish:remove_token noop)
+  [510440] 8.48129e-38  (polish:retype 0/rrlrll->lr1)
+  [510760] 8.49615e-38  (polish:core_divide noop)
+  [511080] 8.50918e-38  (polish:place_missing noop)
+  [511160] 8.51916e-38  (polish:crossover rlrrrl<->rrlrlrr)
+  [513400] 8.52688e-38  (polish:level_compound_fix noop)
+  [514680] 8.53191e-38  (polish:level_fix noop)
+  [514840] 8.53635e-38  (polish:level_compound_fix noop)
+  [515000] 8.53679e-38  (polish:level_fix noop)
+  [516120] 8.53792e-38  (polish:merge_circulation noop)
+  [517320] 3.41377e-37  (polish:crossover rrlrlr<->llrlrr)
+  [518680] 3.41422e-37  (polish:retype 1/rrrl->t)
+  [519640] 3.41489e-37  (polish:level_retype 2/rrrllrl<->0/lllrl)
+  [519800] 3.41489e-37  (polish:place_missing noop)
+  [522760] 6.94349e-37  (polish:undivide 1/llllr)
+  [524360] 6.95065e-37  (polish:place_missing noop)
+  [524680] 6.95575e-37  (polish:level_fix noop)
+  [526200] 6.9592e-37  (polish:crossover lrrr<->rrr)
+  [526600] 6.96084e-37  (polish:stair noop)
+  [527800] 6.96117e-37  (polish:place_missing noop)
+  [529240] 6.96208e-37  (polish:split_stair noop)
+  [529800] 2.76225e-36  (polish:swap 2/rrrr)
+  [530680] 2.76463e-36  (polish:level_compound_fix noop)
+  [534440] 2.9428e-36  (polish:crossover lllr<->lrl)
+  [535320] 8.18074e-36  (polish:place_missing noop)
+  [535720] 8.81795e-36  (polish:level_fix noop)
+  [537720] 8.81837e-36  (polish:core_divide noop)
+  [538360] 8.81939e-36  (polish:stair noop)
+  [540680] 8.82117e-36  (polish:stair noop)
+  [542280] 8.82166e-36  (polish:level_compound_fix noop)
+  [544600] 8.82166e-36  (polish:swap 0/rlrrr)
+  [544920] 9.24457e-36  (polish:level_retype 1/lrrll<->0/rrlrlrl)
+  [546600] 9.24457e-36  (polish:level_fix noop)
+  [571960] 1.69471e-35  (polish:rotate 0/lllr)
+  [573720] 1.69487e-35  (polish:retype 2/rrrlll->q1)
+  [573960] 1.77768e-35  (polish:place_missing noop)
+  [575720] 1.77798e-35  (polish:level_compound_fix noop)
+  [576120] 1.77803e-35  (polish:remove_token noop)
+  [576200] 1.77803e-35  (polish:core_undivide noop)
+  [581960] 1.817e-35  (polish:rotate 0/rrlr)
+  [583800] 3.59264e-35  (polish:remove_token noop)
+  [586760] 3.59273e-35  (polish:retype 1/lrll->py)
+  [587640] 3.59282e-35  (polish:split_stair noop)
+  [588040] 3.59291e-35  (polish:core_divide noop)
+  [588520] 3.59301e-35  (polish:level_retype 2/lrrrlr<->0/rlrrrl)
+  [588760] 3.59312e-35  (polish:level_fix noop)
+  [590120] 3.59323e-35  (polish:place_missing noop)
+  [591240] 3.59335e-35  (polish:split_stair noop)
+  [591880] 3.59335e-35  (polish:split_stair noop)
+  [595000] 3.59338e-35  (polish:crossover lllrl<->lrlr)
+  [597000] 3.59338e-35  (polish:split_stair noop)
+  [615080] 8.66266e-35  (polish:divide 2/rrrlr)
+  [615960] 1.62272e-34  (polish:level_compound_fix noop)
+  [616040] 2.82314e-34  (polish:level_fix noop)
+  [617320] 2.88759e-34  (polish:retype 2/rlrr->ur3)
+  [618440] 2.89025e-34  (polish:place_missing noop)
+  [618520] 2.89085e-34  (polish:level_fix noop)
+  [618600] 2.89092e-34  (polish:place_missing noop)
+  [619800] 2.891e-34  (polish:core_undivide noop)
+  [622360] 2.89108e-34  (polish:place_missing noop)
+  [623080] 2.89117e-34  (polish:stair noop)
+  [624040] 2.89126e-34  (polish:crossover lrrlr<->rrlrlrl)
+  [624440] 2.89135e-34  (polish:stair noop)
+  [626120] 2.8914e-34  (polish:remove_token noop)
+  [658440] 2.89143e-34  (polish:level_compound_fix noop)
+  [659960] 2.89148e-34  (polish:split_stair noop)
+written      : /home/bruno/src/homemaker-layout/examples/maple-court/coldstart-a0a4a0b9+orth-500000-s1.dom
