@@ -417,7 +417,11 @@ Three consequences that bite:
   stopped a plausible-looking fix. **Prefer exact arithmetic to a monkeypatch where
   the rule only feeds `0.5 ** len(failures)`** — §39.80 patched one of the three
   producers of a failure cascade and mis-reported the effect by 4x until the
-  discrepancy was chased.
+  discrepancy was chased. **The script itself is historical**: it patches the pre-§39.125
+  stair walk, which nothing calls now, and refuses today's corpus rather than
+  report a false "none" (§39.283). Copy the pattern, and **check that the scorer
+  calls what you patch** -- a counter on the patched function is a one-line
+  control.
 - `experiments/diag_operator_invariants.py` — the census widened from one invariant
   to the structural ones (typeless leaves, half-divided nodes, stale `below`
   pointers, genome round-trip, scorer exceptions), with `--from-broken` and a

@@ -32,6 +32,15 @@ clause 3). The comparison here is strict-vs-permissive on one artefact at a time
 so it is valid across stamps in a way a score comparison would not be.
 
     python experiments/diag_m4d_stair_stack.py [--programme NAME]
+
+**Historical: this measures the rule as it stood before §39.125** (9ab8e121), when a
+stair was a stack of `C` cells and `_stack_levels_above` was the scorer's walk. Since
+then a stair is labelled `E`, the walk is `graph.stair_shaft` and its kin, and
+`_stack_levels_above` has no caller -- so on today's code census 1 would count
+corridors and census 2 would patch a dead function and report "none" on any corpus.
+It refuses both (homemaker-py-yqhn's audit, §39.283). Run it in a worktree at a commit
+before 9ab8e121, on the artefacts of that time. The PATTERN (re-score the corpus with
+one rule changed) is still the one to copy; this script's rule is not.
 """
 
 from __future__ import annotations
@@ -115,6 +124,11 @@ def main(argv=None) -> int:
             root = dom.load(str(path))
             geometry.clear_cache()
             lvls = dom.levels(root)
+            if any(lf.type == "E" for lv in lvls for lf in lv.leaves()):
+                raise SystemExit(
+                    f"{path.name} labels its stairs E (§39.125): this tool measures the "
+                    "pre-§39.125 rule, where a stair was a stack of C cells. See the "
+                    "module docstring.")
             if len(lvls) < 2:
                 n_single += 1
             else:
@@ -131,7 +145,12 @@ def main(argv=None) -> int:
                 continue
             strict_score, strict_fails = fitness.score_with_fails(root)
             saved = graph_mod._stack_levels_above
-            graph_mod._stack_levels_above = _permissive_stack
+            calls = [0]
+
+            def counted(leaf):
+                calls[0] += 1
+                return _permissive_stack(leaf)
+            graph_mod._stack_levels_above = counted
             try:
                 root2 = dom.load(str(path))
                 geometry.clear_cache()
@@ -139,6 +158,10 @@ def main(argv=None) -> int:
             finally:
                 graph_mod._stack_levels_above = saved
                 geometry.clear_cache()
+            if len(lvls) > 1 and not calls[0]:
+                # a patch the scorer never calls is a counterfactual that cannot fire
+                raise SystemExit("the scorer never called graph._stack_levels_above: "
+                                 "the rule this tool patches is not today's (§39.125)")
 
             if (len(loose_fails), loose_score) != (len(strict_fails), strict_score):
                 gone = sorted(set(strict_fails) - set(loose_fails))

@@ -24501,3 +24501,23 @@ see the defect. It now also pins `a0a4a0b9` s1, a programme-house design with th
 restored, that test fails, which is its negative control. The lesson is §39.125's own: a test for
 "is this circulation" written as `type == "C"` was a test for corridors, and it survived the
 relabelling because nothing checked it against a design without one.
+
+**The same test elsewhere: an audit of every `type == "C"` in `experiments/`.** Six scripts test
+for exactly `C`. Four mean "a corridor" and are right to. `seed_from_catalogue.py` writes its own
+corridor strips as `C` and its stairs as `E`. `questionnaire.py` and `diag_c0jw_bridge.py` choose a
+corridor cell to perturb, and a stair cell would break a shaft. `relabel_stairs.py` is the C-to-E
+upgrade itself. `report_card.py` counts `circ_pieces` over `C` and `E` as it should. Its
+`_circ_cut_vertex` looks for cut points among `C` cells only, but that only chooses a perturbation,
+and the control checks the result. Widening it to `C` and `E` broke the control (it picked a cell
+that removed a piece, 9 to 8), because the helper looks for cut points in the zero-door-width
+graph while `circ_pieces` counts on the door graph. It is left as it was.
+
+**One was a silent null in waiting.** `diag_m4d_stair_stack.py` (§39.72) monkeypatches
+`graph._stack_levels_above`, which since §39.125 has no caller: the scorer's stair walk is now
+`stair_shaft`, `is_stair_core` and two walks of their own in `graph.py`. On today's code its
+census 2 would report "none" on any corpus, and its census 1 would count corridors as candidate
+stairs. CLAUDE.md recommended the script as the counterfactual pattern. It now refuses an artefact
+with `E` stairs (all 426 committed designs since the relabelling), and census 2 fails if the
+patched function is never called. That second guard was shown to fire on a corpus with `E`
+turned back into `C`. `_stack_levels_above` itself is dead code in an objective source. It is left
+there, since removing it would move the stamp for nothing (§39.65).
