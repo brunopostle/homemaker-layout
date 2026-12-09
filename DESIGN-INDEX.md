@@ -237,7 +237,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (388 of them, 24523 lines)
+## Every section of DESIGN.md (389 of them, 24567 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -676,4 +676,5 @@ below are the most recent work.
 - §39.280 · 24350-24403 · The health-centre brief redone: an entrance lobby, a public usage, and four more rulings (owner, `homemaker-py-5fje.27`, `homemaker-py-r2a9`)
 - §39.281 · 24404-24424 · The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations
 - §39.282 · 24425-24470 · The `a0a4a0b9+orth` re-baseline, read against §39.281 (`homemaker-py-lte8`)
-- §39.283 · 24471-24523 · §39.85's ruling was never broken: the checking tool lost sight of the stairs (`homemaker-py-yqhn`)
+- §39.283 · 24471-24524 · §39.85's ruling was never broken: the checking tool lost sight of the stairs (`homemaker-py-yqhn`)
+- §39.284 · 24525-24567 · Health-centre's split ground floor is the least split it has been (`homemaker-py-bdxj`)

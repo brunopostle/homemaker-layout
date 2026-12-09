@@ -24521,3 +24521,47 @@ with `E` stairs (all 426 committed designs since the relabelling), and census 2 
 patched function is never called. That second guard was shown to fire on a corpus with `E`
 turned back into `C`. `_stack_levels_above` itself is dead code in an objective source. It is left
 there, since removing it would move the stamp for nothing (§39.65).
+
+### 39.284 Health-centre's split ground floor is the least split it has been (`homemaker-py-bdxj`)
+
+§39.282 said all three health-centre runs at `a0a4a0b9+orth` end with the ground floor in pieces,
+carrying 2.3 `level 0 not connected` a run against one a run in the earlier corpora. **That
+comparison was between two different rules.** Every earlier health-centre corpus was written
+before be1ec0e1 (2026-11-07, §39.215), when the fail was binary: at most one a storey, however
+many pieces. Since then the scorer writes one fail per piece beyond the first. So "one a run" was
+"split", not "split in two".
+
+Re-scored on the per-piece rule, the earlier designs were in far more pieces. These are counts of
+extra pieces, at today's code and, for the last three corpora, again at be1ec0e1 with that commit's
+brief, with identical results:
+
+| corpus | s0 | s1 | s2 |
+|---|---|---|---|
+| 1138ff1 | 5 | 5 | 5 |
+| c836457 | 6 | 6 | 4 |
+| 07b2058 | 6 | 5 | 7 |
+| 1a24b6a | 6 | 5 | 7 |
+| 4428262 | 8 | 6 | 5 |
+| 0d79403 | 5 | 6 | 6 |
+| **a0a4a0b9** | **2** | **1** | **4** |
+
+Health-centre is a single storey, so §39.125's stair relabelling does not enter into it. The first
+sweep scored with one fail per piece (§39.215), and run under the `pieces` guard (§39.277), cut
+the median from 6 extra pieces to 2. That is a description across objectives and search
+configs, not an A/B. But its direction is the opposite of what bdxj was filed on, and the bead
+closes.
+
+What the remaining pieces are (`a0a4a0b9`, door graph, ground floor):
+
+* **s0**, 3 pieces: a 30 m2 corridor off which open ten rooms, with no street door, and two
+  small street-side pieces (the lobby's and a 10.8 m2 one);
+* **s1**, 2 pieces: a 35 m2 corridor and a 4.8 m2 cell, joined through the waiting room `wa1`, which
+  opens off both;
+* **s2**, 5 pieces: a 43 m2 corridor and four single cells, three of them on the street.
+
+Two things recur. First, more than one piece meets the street. §39.280 makes each such piece an
+entrance, so the bead's unchecked guess holds as a description: a piece with its own front door
+costs only the connection fail. Second, the waiting room sits between pieces. A health centre
+whose rooms open off its waiting room is a recognisable plan, but the objective has no notion of a
+room acting as circulation. Neither is a defect on present evidence. If the owner thinks a waiting
+room should join circulation, that is a ruling to be asked for, not a fix.
