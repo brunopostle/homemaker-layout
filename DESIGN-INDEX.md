@@ -237,7 +237,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (386 of them, 24423 lines)
+## Every section of DESIGN.md (387 of them, 24469 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -674,4 +674,5 @@ below are the most recent work.
 - §39.278 · 24263-24298 · §39.277's defaults on harbor-house: expectations
 - §39.279 · 24299-24349 · §39.277's defaults on harbor-house: read (`homemaker-py-qezc`)
 - §39.280 · 24350-24403 · The health-centre brief redone: an entrance lobby, a public usage, and four more rulings (owner, `homemaker-py-5fje.27`, `homemaker-py-r2a9`)
-- §39.281 · 24404-24423 · The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations
+- §39.281 · 24404-24424 · The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations
+- §39.282 · 24425-24469 · The `a0a4a0b9+orth` re-baseline, read against §39.281 (`homemaker-py-lte8`)

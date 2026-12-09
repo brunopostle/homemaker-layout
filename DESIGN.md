@@ -24421,3 +24421,49 @@ today's objective under §39.277's search defaults. Written before it ran:
 5. **No run raises.** `verify_results_table.py` re-scores every new row to its recorded fails.
 6. **Makespan 17-24 h** at 8 slots. §39.82 measured 18.6 h, and health-centre has four more
    rooms.
+
+### 39.282 The `a0a4a0b9+orth` re-baseline, read against §39.281 (`homemaker-py-lte8`)
+
+The sweep §39.281 announced: objective `a0a4a0b9+orth`, search `54573fe9`, config `6d128d2fb2`
+(the cut bridge and the `pieces` guard, §39.277), on the owner's desktop at `--slots 8`.
+Started 2026-12-07 17:21, last row 2026-12-08 14:09. `verify_results_table.py`: 12 rows verified
+exactly, 0 mismatched.
+
+| programme | s0 | s1 | s2 |
+|---|---|---|---|
+| harbor-house | 53 (16/37) | 42 (11/31) | 48 (13/35) |
+| health-centre | 17 (12/5) | 16 (10/6) | 19 (15/4) |
+| maple-court | 83 (26/57) | 98 (26/72) | 72 (14/58) |
+| programme-house | 1 (0/1) | 0 (0/0) | 0 (0/0) |
+
+449 fails in all: crinkliness 33.2%, `not adjacent to c` 16.5%, access 15.8%, size 7.1%
+(`decompose_coldstart.py --objective a0a4a0b9+orth`, which reproduces the rows exactly).
+
+**The expectations, as written before the run:**
+
+1. **New rooms placed: held, 3 of 3.** Every health-centre design has exactly one `lb1`, one `nr1`
+   and one `t12`, and none reports a missing room.
+2. **The lobby finds the street: held, 3 of 3** (asked for 1). No run carries a `not adjacent to
+   street` fail, although neither the constructor nor CP-SAT can see the target, so the search
+   placed the lobby every time.
+3. **At least two `not adjacent to wa1` per run: held** (4, 3, 4). With `not adjacent to rc1`
+   (5 over 3 runs, `wa1`'s own and `lb1`'s) they are the largest block of health-centre fails,
+   as predicted.
+4. **Connection, median at most 1 over all 12: held**, median 0. Eight of the twelve designs are
+   fully connected. **The four that are not are all three health-centre runs and maple-court
+   s1**: health-centre carries 2, 1 and 4 `level 0 not connected`, 7 of the sweep's 8. It is a single
+   storey, so these are splits of the ground floor's circulation. The earlier health-centre
+   corpora (`4428262`, `0d79403`, `1a24b6a`, as their `.fails` were written) carried one per run;
+   this one carries 2.3. That is a description across objectives, not a measurement:
+   the brief changed, and with it the search's guard. A likely reading, not checked: §39.280 made
+   a street-side lobby a front door, so a ground floor in pieces can now have public access in
+   more than one piece and pay only the connection fail for it. `pieces` lets a child through
+   that keeps the number of pieces from growing, so it does not stop a split it inherits.
+5. **No run raised; every row verifies: held.**
+6. **Makespan 17-24 h: held**, 20.8 h. Maple-court s0 and s1 took 16.6 h each, health-centre s2
+   15 h.
+
+**What follows.** Health-centre's split ground floor is the one open question this sweep raises,
+and it is a search question (the guard and the bridge on a single storey) or an objective one (a
+front door per piece). It is filed as `homemaker-py-bdxj` and not acted on. `homemaker-py-yqhn` (§39.85's
+ordering) is untouched by this sweep and still open.
