@@ -15,9 +15,13 @@ scores both:
             instance of every room code, and the CHEAPEST omission is the one
             that counts -- the ruling has to hold for the room the objective
             minds least.
-  no-circ   every circulation cell (`C`) absorbed by its neighbouring room,
+  no-circ   every indoor circulation cell (`C` corridor or `E` stair,
+            `dom.GENERIC_INDOOR_CIRCULATION`) absorbed by its neighbouring room,
             repeated until none is left (a corridor between two corridor cells
-            is absorbed once its neighbours are), stair shaft included.
+            is absorbed once its neighbours are). Until homemaker-py-yqhn this
+            absorbed only `C`, so after §39.125 relabelled stairs `E` a design
+            whose circulation was all stair was left untouched and the ruling
+            read as violated.
 
 "Absorbed by its neighbouring room" means retyped to the most common
 programme-room type among its graph neighbours, so both buildings keep their
@@ -122,14 +126,15 @@ def no_circulation(root, door_width, rooms):
         changed = False
         for li, G in enumerate(_graphs(child, door_width)):
             for leaf in dom.levels(child)[li].leaves():
-                if leaf.type == "C":
+                if leaf.type in dom.GENERIC_INDOOR_CIRCULATION:
                     to = _absorber(leaf, G, rooms)
                     if to:
                         leaf.type, changed = to, True
         if not changed:
             break
     dom.link(child)
-    left = sum(1 for lv in dom.levels(child) for l in lv.leaves() if l.type == "C")
+    left = sum(1 for lv in dom.levels(child) for l in lv.leaves()
+               if l.type in dom.GENERIC_INDOOR_CIRCULATION)
     return child, left
 
 

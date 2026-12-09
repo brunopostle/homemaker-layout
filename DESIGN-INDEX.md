@@ -134,7 +134,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | Usable space: the internal-area rule is a CAP (1.2x); `adjacency: [o]` needs usable outside space, not a void; a void costs and earns nothing; an indoor\|outdoor wall is an external wall | §39.56, §39.58, §39.59 |
 | `support_outside` is default on -- and stays on while no harm is measured | §39.65, §39.112 |
 | A staircase exists only where the cell is identical on every storey | §39.72 |
-| The cheapest single-room omission must outscore "no circulation", on every programme | §39.84, §39.85 |
+| The cheapest single-room omission must outscore "no circulation", on every programme | §39.84, §39.85, §39.283 |
 | Outdoor width is a six-foot balcony (2.3 m), not three metres | §39.87 |
 | A cropped cell is scored by its fitted rectangle, not its vertex count | §39.90, §39.102 |
 | Daylight through a shared wall is counted once; stairs are fitted whichever way is best | §39.95 |
@@ -237,7 +237,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (387 of them, 24469 lines)
+## Every section of DESIGN.md (388 of them, 24503 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -675,4 +675,5 @@ below are the most recent work.
 - §39.279 · 24299-24349 · §39.277's defaults on harbor-house: read (`homemaker-py-qezc`)
 - §39.280 · 24350-24403 · The health-centre brief redone: an entrance lobby, a public usage, and four more rulings (owner, `homemaker-py-5fje.27`, `homemaker-py-r2a9`)
 - §39.281 · 24404-24424 · The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations
-- §39.282 · 24425-24469 · The `a0a4a0b9+orth` re-baseline, read against §39.281 (`homemaker-py-lte8`)
+- §39.282 · 24425-24470 · The `a0a4a0b9+orth` re-baseline, read against §39.281 (`homemaker-py-lte8`)
+- §39.283 · 24471-24503 · §39.85's ruling was never broken: the checking tool lost sight of the stairs (`homemaker-py-yqhn`)

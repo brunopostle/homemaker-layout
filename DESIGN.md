@@ -24467,3 +24467,37 @@ exactly, 0 mismatched.
 and it is a search question (the guard and the bridge on a single storey) or an objective one (a
 front door per piece). It is filed as `homemaker-py-bdxj` and not acted on. `homemaker-py-yqhn` (§39.85's
 ordering) is untouched by this sweep and still open.
+
+### 39.283 §39.85's ruling was never broken: the checking tool lost sight of the stairs (`homemaker-py-yqhn`)
+
+`yqhn` reported §39.85's ruling (omitting a room must outscore having no circulation) violated on
+14 of 72 artefacts, mostly programme-house, and asked for a bisect of the objective. There was
+nothing to bisect. **The fault was in the checking tool.** `diag_ruling_omit_vs_circulation.py`
+builds its "no circulation" building by absorbing every cell typed exactly `C`. That was every
+corridor and every stair until §39.125 relabelled stairs `E`. After the relabelling, a design whose
+whole circulation is a stair came back unchanged as its own "no circulation" building. On
+programme-house that is most designs, so the cheapest omission lost to the intact design and the
+tool read the ruling as violated. The tell is in its output: on every violator `no-circ` equalled
+`base`.
+
+The tool now absorbs `dom.GENERIC_INDOOR_CIRCULATION` (`C` and `E`; the courtyard `S` stays out, as
+before). At objective `a0a4a0b9+orth`, over all 84 `+orth` coldstart artefacts (seven corpora x four
+programmes x three seeds), the ruling holds on **84 of 84**:
+
+| programme | margin, min - max (fail-lines) |
+|---|---|
+| programme-house | +12.9 - +26.0 |
+| health-centre | +22.0 - +60.0 |
+| harbor-house | +47.2 - +91.0 |
+| maple-court | +53.4 - +118.6 |
+
+The programme-house floor, +12.9, is within a line of §39.85's +13.9. The larger programmes' floors
+are lower than §39.85's, though still positive. That is across objectives, so it is a description,
+not a measured change.
+
+`tests/test_ruling_omit_vs_circulation.py` pinned `07b2058` s0, which has corridors and so could not
+see the defect. It now also pins `a0a4a0b9` s1, a programme-house design with three `E` cells and no
+`C`, and asserts that the no-circulation building keeps no indoor circulation. With the old tool
+restored, that test fails, which is its negative control. The lesson is §39.125's own: a test for
+"is this circulation" written as `type == "C"` was a test for corridors, and it survived the
+relabelling because nothing checked it against a design without one.
