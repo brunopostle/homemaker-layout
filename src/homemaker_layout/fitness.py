@@ -1977,23 +1977,26 @@ class Fitness:
     def access(self, leaf: Node, G: nx.Graph) -> list[str]:
         """Useful circulation/access neighbour types; ``Urb::Dom::Access``."""
         types = self.neighbour_types(leaf, G)
+        usages = self.usages()
+        # a public room is circulation (§39.285): it serves its neighbours as a
+        # corridor does, and is served as a corridor is
+        circ = set(dom_mod.GENERIC_CIRCULATION) | {
+            c for c, u in usages.items() if u in _programme.CIRCULATION_USAGES}
         if self.usage_of(leaf) == "kitchen":
             # a kitchen is served by circulation OR by a living space (§39.7)
-            usages = self.usages()
             return [t for t in types
-                    if t in dom_mod.GENERIC_CIRCULATION
-                    or usages.get(t) in ("living", "workshop")]
-        if dom_mod.is_outside(leaf) or dom_mod.is_circulation(leaf):
+                    if t in circ or usages.get(t) in ("living", "workshop")]
+        if dom_mod.is_outside(leaf) or dom_mod.is_circulation(leaf) or (
+                self.usage_of(leaf) in _programme.CIRCULATION_USAGES):
             return types
         if self.usage_of(leaf) in _programme.SERVICE_USAGES:
             # circulation, outdoor space or any room but a bedroom (§39.138)
             from . import graph as graph_mod
 
-            usages = self.usages()
             return sorted(nb.type or "" for nb in G.neighbors(leaf)
                           if dom_mod.is_usable(nb)
                           and graph_mod.serves_utility(nb, usages))
-        return [t for t in types if t in dom_mod.GENERIC_CIRCULATION]
+        return [t for t in types if t in circ]
 
     # ------------------------------------------------------------------ #
     # Leaf evaluation (Leaf.pm::evaluate_leaf)
@@ -2778,7 +2781,7 @@ class Fitness:
             # fail for each piece beyond the first, so that each join a search
             # makes clears one (owner's ruling, §39.215). A storey with no
             # circulation is one fail, as before.
-            pieces = graph_mod.circulation_pieces(graph_circ, level_id)
+            pieces = graph_mod.circulation_pieces(graph_circ, level_id, self.usages())
             for _ in range(max(1, pieces - 1) if pieces != 1 else 0):
                 fail(f"level {level_id} not connected")
 
@@ -2819,6 +2822,13 @@ class Fitness:
         circ = [n for n in G.nodes() if n.type in dom_mod.GENERIC_INDOOR_CIRCULATION]
         if len(circ) < 2:
             return []
+        # the pieces are counted as `level N not connected` counts them, a
+        # public room joining them (§39.285); only a `C` cell is ever spare
+        from . import graph as graph_mod
+
+        usages = self.usages()
+        circ += [n for n in G.nodes() if n.type not in dom_mod.GENERIC_INDOOR_CIRCULATION
+                 and graph_mod.circulates(n, usages)]
         lobby = self._lobby(G) if not level_id else None
         H = G.subgraph(circ)
         pieces = nx.number_connected_components(H)
@@ -3119,7 +3129,7 @@ class Fitness:
         # Secondary comparator key only; score and fail count are untouched.
         if want_grade and self._conn_grade:
             for gc in graph_circ:
-                grade += graph_mod.circulation_connectivity(gc)
+                grade += graph_mod.circulation_connectivity(gc, self.usages())
 
         cost += self.envelope_cost(lvls)
         building_factor = self.evaluate_building(root, tracking)

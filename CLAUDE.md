@@ -534,8 +534,9 @@ Leaf types share a first character across three namespaces:
 - **`usage:`** — every space declares its access-requirement class
   (`living`/`kitchen`/`bedroom`/`toilet`/`utility`/`workshop`/`public`/`none`;
   `programme.USAGES` is the list), mandatory, no fallback (DESIGN.md §39.7).
-  `public` is `none` except that no store or plant room is reached through it
-  (§39.280). An `adjacency:` entry is a room code, a generic `c`/`o`/`s`, or
+  `public` is a room that is also general circulation (§39.285: it joins
+  circulation, gives access and meets `adjacency: c`; `graph.circulates`),
+  except that no store or plant room is reached through it (§39.280). An `adjacency:` entry is a room code, a generic `c`/`o`/`s`, or
   `street` -- a door to the street, met by geometry, and a ground room that
   meets it is a front door (§39.280). A code's spelling decides nothing to the SCORER:
   `name:` is free text, `usage:` drives behaviour, and

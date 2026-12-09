@@ -305,7 +305,11 @@ def has_circulation(G: nx.Graph, usages: dict[str, str]) -> bool:
     for v in list(G.nodes()):
         if _usage(v) not in _pr.PRIVATE_USAGES + ("toilet",) + _pr.SOCIABLE_USAGES:
             continue
-        circ_nbs = [nb for nb in list(G.neighbors(v)) if dom.is_circulation(nb)]
+        # a public room is circulation (§39.285), except to a utility room
+        # or a workshop, which is not reached through one (§39.280)
+        circ_nbs = [nb for nb in list(G.neighbors(v))
+                    if (dom.is_circulation(nb) if _usage(v) in _pr.SERVICE_USAGES
+                        else circulates(nb, usages))]
         if len(circ_nbs) <= 1:
             continue
         circ_nbs.sort(key=central)
@@ -329,7 +333,7 @@ def has_circulation(G: nx.Graph, usages: dict[str, str]) -> bool:
     for v in list(G.nodes()):
         # terminal rooms, sociable rooms, and generic circulation
         if not (_usage(v) in _pr.PRIVATE_USAGES + _pr.SOCIABLE_USAGES
-                or dom.is_circulation(v)):
+                or circulates(v, usages)):
             continue
         out_nbs = [
             nb for nb in list(G.neighbors(v))
@@ -376,7 +380,7 @@ def has_circulation(G: nx.Graph, usages: dict[str, str]) -> bool:
     bad = 0
     any_circ = False
     for piece in nx.connected_components(core):
-        if any(dom.is_circulation(v) for v in piece):
+        if any(circulates(v, usages) for v in piece):
             any_circ = True
             continue
         if (all(_usage(v) in _pr.SERVICE_USAGES for v in piece)
@@ -405,7 +409,8 @@ def _connected_outside_inplace(G: nx.Graph) -> None:
     G.remove_nodes_from(to_remove)
 
 
-def circulation_connectivity(G: nx.Graph) -> float:
+def circulation_connectivity(G: nx.Graph,
+                             usages: "dict[str, str] | None" = None) -> float:
     """Fraction of circulation cells in the largest connected circulation
     component — a continuous [0,1] proximity to a single connected circulation
     spine (1.0 = fully connected, lower = more fragmented, 0.0 = no circulation).
@@ -422,7 +427,7 @@ def circulation_connectivity(G: nx.Graph) -> float:
     """
     gc = G.copy()
     gc.remove_nodes_from(
-        [v for v in list(gc.nodes()) if not dom.is_circulation(v)]
+        [v for v in list(gc.nodes()) if not circulates(v, usages)]
     )
     n = gc.number_of_nodes()
     if n == 0:
@@ -724,7 +729,8 @@ def _joined(graphs: "list[nx.Graph]") -> "list[bool]":
     return out
 
 
-def circulation_pieces(graph_circ: "list[nx.Graph]", level: int) -> int:
+def circulation_pieces(graph_circ: "list[nx.Graph]", level: int,
+                       usages: "dict[str, str] | None" = None) -> int:
     """How many pieces storey ``level``'s circulation is in, a stair shaft
     counting as a link between the storeys it serves (§39.125): the number of
     pieces of the whole building's circulation that the storey's circulation
@@ -737,7 +743,7 @@ def circulation_pieces(graph_circ: "list[nx.Graph]", level: int) -> int:
     only = []
     for g in graph_circ:
         c = g.copy()
-        c.remove_nodes_from([v for v in list(c.nodes()) if not dom.is_circulation(v)])
+        c.remove_nodes_from([v for v in list(c.nodes()) if not circulates(v, usages)])
         only.append(c)
     if level >= len(only) or len(only[level]) == 0:
         return 0
@@ -762,14 +768,15 @@ def circulation_pieces(graph_circ: "list[nx.Graph]", level: int) -> int:
     return pieces
 
 
-def circulation_joined(graph_circ: "list[nx.Graph]", level: int) -> bool:
+def circulation_joined(graph_circ: "list[nx.Graph]", level: int,
+                       usages: "dict[str, str] | None" = None) -> bool:
     """Is storey ``level``'s circulation one piece, stairs counted? What
     ``level N not connected`` asks. An empty storey is not connected, as in
     Urb (:func:`connected_circulation`)."""
     only = []
     for g in graph_circ:
         c = g.copy()
-        c.remove_nodes_from([v for v in list(c.nodes()) if not dom.is_circulation(v)])
+        c.remove_nodes_from([v for v in list(c.nodes()) if not circulates(v, usages)])
         only.append(c)
     if level >= len(only):
         return False
@@ -898,6 +905,23 @@ def _adjacency_target(target_code: str):
     if tc == "s":
         return frozenset(("S",))
     return tc
+
+
+def circulates(v: Node, usages: "dict[str, str] | None" = None) -> bool:
+    """Is ``v`` circulation for joining a building up: a generic circulation
+    cell, or a usable room whose usage is in ``programme.CIRCULATION_USAGES``?
+
+    Owner's ruling, 2026-12-09 (DESIGN.md §39.285): "a waiting room in a
+    health centre is general circulation" -- every ``public`` room, the
+    entrance lobby too. Asked by the pieces of a storey's circulation, by the
+    access a room gets from a neighbour and by ``adjacency: c``. Not by the
+    corridor-only rules, and not by :func:`serves_utility`: no store or plant
+    room is reached through a public room (§39.280). Without ``usages`` it is
+    :func:`dom.is_circulation`."""
+    if dom.is_circulation(v):
+        return True
+    return (bool(usages) and dom.is_usable(v)
+            and usages.get(v.type or "") in _pr.CIRCULATION_USAGES)
 
 
 def serves_utility(nb: Node, usages: dict[str, str]) -> bool:
@@ -1230,6 +1254,9 @@ def check_adjacency(
                     serves = None
                     if req.usage in _pr.SERVICE_USAGES and adj_code.lower() == "c":
                         serves = lambda nb: serves_utility(nb, usages)  # noqa: E731
+                    elif adj_code.lower() == "c":
+                        # a public room is circulation (§39.285)
+                        serves = lambda nb: circulates(nb, usages)  # noqa: E731
                     meets = None
                     if street is not None:
                         meets = lambda lf, G=G: street(lf, G)  # noqa: E731

@@ -24565,3 +24565,65 @@ costs only the connection fail. Second, the waiting room sits between pieces. A 
 whose rooms open off its waiting room is a recognisable plan, but the objective has no notion of a
 room acting as circulation. Neither is a defect on present evidence. If the owner thinks a waiting
 room should join circulation, that is a ruling to be asked for, not a fix.
+
+### 39.285 Owner's ruling: a public room is general circulation
+
+§39.284 found the health-centre ground floor's pieces often met across the waiting room. Asked
+whether a room that rooms open off should join circulation, the owner ruled (2026-12-09):
+
+> Yes a waiting room in a health centre is general circulation
+
+and, choosing between the options offered, that it holds for **every `public` room** (`wa1` and
+the entrance lobby `lb1`, the only two), and with this scope:
+
+- **as circulation**: the pieces of a storey's circulation (`level N not connected`,
+  `inaccessible usable space`), the access a room gets from a neighbour, and `adjacency: c`;
+- **as a room** everywhere else: its own size, width, proportion, adjacency and crinkliness
+  targets. None of the corridor-only rules (dead end, superfluous circulation, corridor too
+  wide, the lobby width) judges it;
+- **§39.280 stands**: no utility room or workshop is reached through it.
+
+**How it is built.** It is one predicate, `graph.circulates(v, usages)`: generic circulation, or a
+usable room whose usage is in `programme.CIRCULATION_USAGES` (`("public",)`). Without `usages` it is
+`dom.is_circulation`. It is asked in these places:
+
+- `has_circulation`: a room keeps one circulation door, the outdoor trim, and §39.249's
+  per-piece test. A service room's doors still count only generic circulation, for §39.280;
+- `circulation_pieces` / `circulation_joined` / `circulation_connectivity`;
+- `Fitness.access`: a public neighbour serves a room as a corridor does, and a public room is
+  served as a corridor is;
+- `check_adjacency`: for `adjacency: c` on any room but a service room;
+- the PIECES test inside `superfluous circulation`. This is the one place that goes beyond the
+  letter of the scope, and it was my call, not the owner's. A `C` cell is spare if removing it
+  splits no circulation, and "circulation" there now means what `level N not connected` means. A
+  public room is still never a candidate, since only `C` cells are. Without this the rule would
+  call a corridor needed for joining two corridor pieces that the waiting room already joins.
+
+**Priced before landing** (`diag_8b2u_score_cost.py --snapshot/--diff`, 456 entries, quad and
+native). Harbor-house, maple-court and programme-house have no `public` room and are bit for bit
+unchanged. 16 of 24 health-centre designs move, and the moves agree on the quad and native trees.
+Fails cleared: `access` 4, `not adjacent to c` 4, `level 0 not connected` 2. Fails added:
+`superfluous circulation` 19 and `inaccessible usable space` 1. 4 of the 19 come from the access
+change alone (corridors whose rooms now open off the waiting room) and 15 from the pieces test
+above. Every flagged cell examined is a real corridor that the waiting room duplicates, such as
+`c836457` s0's 11.8 m2 stub touching only `wa1` and outdoors. The single
+`inaccessible usable space` (`0d79403` s1) is a corridor piece with two WCs that had been reached
+only THROUGH the minor-surgery room, which also opens off the waiting room. While `wa1` was a room,
+the surgery kept both doors and served as a passage. As circulation, `wa1` brings the
+one-circulation-door rule for terminal rooms into play, and the passage is gone. That is a defect
+the old reading hid, not one the ruling makes. On the one corpus evolved against the current brief,
+`a0a4a0b9`: s1 16 to 14, s2 19 to 18, s0 unchanged.
+
+`tests/test_public_circulation.py` pins access, `adjacency: c`, the join, the end of the
+through-room, and §39.280's exception. Each has a control that sets the public rooms back to
+`none` and must bring the fails back.
+
+**The search does not know yet.** CP-SAT's labelling and the constructor match `adjacency: c` with
+`graph.code_matches_requirement`, which sees generic codes only. So they will not place a
+consulting room off the waiting room on purpose, and only the search will find it. This is the
+same position `street` was left in by §39.280. It is filed as `homemaker-py-28nc`.
+
+**Expected at the next health-centre sweep**, written before it runs, against `a0a4a0b9`'s 17/16/19:
+fewer `access` and `not adjacent to c` on clinical rooms, at most one `level 0 not connected` a run,
+and `superfluous circulation` appearing at first and then pruned by the search, ending at most 2 a run.
+The median fail count should not rise above `a0a4a0b9`'s 17.

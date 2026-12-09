@@ -124,11 +124,18 @@ RESERVED_CODES = ("C", "O", "S", "E")
 # invent them. What a room is CALLED stays free text in ``name:``.
 USAGES = ("living", "kitchen", "bedroom", "toilet", "utility", "workshop", "public", "none")
 
-# ``public`` is ``none`` in everything but one thing: a utility room or a
-# workshop cannot be reached THROUGH it. A health centre's waiting room and
-# entrance lobby are rooms patients pass through, but its plant room and stores
-# are not reached through them (owner's ruling, 2026-12-07, DESIGN.md §39.280;
-# ``graph.serves_utility``).
+# ``public`` is a room that is also GENERAL CIRCULATION (owner's ruling,
+# 2026-12-09, DESIGN.md §39.285: "a waiting room in a health centre is general
+# circulation"; the entrance lobby with it). Where the scorer asks "is this
+# circulation" about joining it up, a public room counts: the pieces of a
+# storey's circulation (``level N not connected``), the access a room gets from
+# a neighbour, and an ``adjacency: c`` entry (``graph.circulates``). It is
+# still a room everywhere else -- its own size, width, proportion, adjacency
+# and daylight targets -- and none of the corridor-only rules (dead ends,
+# superfluous circulation, corridor width, the lobby) reads it. And one
+# exception from 2026-12-07 (§39.280) stands: a utility room or a workshop
+# cannot be reached THROUGH it (``graph.serves_utility``).
+CIRCULATION_USAGES = ("public",)
 
 # Terminal rooms: reachable from circulation or outside, never a route through.
 # ``utility`` differs from ``bedroom`` in one thing: with neither beside it, it

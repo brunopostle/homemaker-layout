@@ -187,6 +187,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | No aggregation switch yet (2026-11-15): A0 stays the default while shape and token rooms are worked; the question returns with fresh Phase 3 arms | §39.227 |
 | Choose the search configuration that gives the better ultimate result: `--guard-connection=pieces` with the cut bridge (`--bridge-circulation --bridge-cut --bridge-outside-cost 6`) are the defaults, on §39.276's two-by-two (2026-12-05) | §39.277 |
 | Health-centre brief redone: an entrance lobby room `lb1` with `street`, `c` and `rc1` adjacency (a ground room that meets `street` is a front door); reception a staff workspace; clinical rooms beside waiting; a nurse room and an accessible WC; no store reached through a public room (new usage `public`); `ao1`-`rc1`, `mo1`-`ao1` (2026-12-07) | §39.280 |
+| A public room (waiting room, entrance lobby) is general circulation: it joins pieces, gives access and meets `adjacency: c`, and is scored as a room otherwise; still no store reached through it (2026-12-09) | §39.285 |
 | "We want to do the right thing; chasing scores is of no value if they depend on flawed logic" | `CLAUDE.md`, applied throughout §39 |
 
 ## Measured and negative: read before proposing again
@@ -237,7 +238,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (389 of them, 24567 lines)
+## Every section of DESIGN.md (390 of them, 24629 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -677,4 +678,5 @@ below are the most recent work.
 - §39.281 · 24404-24424 · The all-programme re-baseline at §39.277's search and §39.280's health-centre brief: expectations
 - §39.282 · 24425-24470 · The `a0a4a0b9+orth` re-baseline, read against §39.281 (`homemaker-py-lte8`)
 - §39.283 · 24471-24524 · §39.85's ruling was never broken: the checking tool lost sight of the stairs (`homemaker-py-yqhn`)
-- §39.284 · 24525-24567 · Health-centre's split ground floor is the least split it has been (`homemaker-py-bdxj`)
+- §39.284 · 24525-24568 · Health-centre's split ground floor is the least split it has been (`homemaker-py-bdxj`)
+- §39.285 · 24569-24629 · Owner's ruling: a public room is general circulation

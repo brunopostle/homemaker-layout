@@ -55,7 +55,7 @@ def test_cutting_a_corridor_costs_exactly_one_more(rc, monkeypatch):
     # control: the rule this replaced, one fail per disconnected storey, cannot
     # tell the cut from the design as found -- the storey was already split
     monkeypatch.setattr(graph_mod, "circulation_pieces",
-                        lambda gc, lv: 1 if graph_mod.circulation_joined(gc, lv) else 2)
+                        lambda gc, lv, usages=None: 1 if graph_mod.circulation_joined(gc, lv, usages) else 2)
     assert len(_not_connected(rc, rc.corridor_cut)) == len(_not_connected(rc)) == 3
 
 
