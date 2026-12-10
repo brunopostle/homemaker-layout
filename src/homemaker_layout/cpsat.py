@@ -47,6 +47,7 @@ def solve_room_labels(
     context_types: dict[Hashable, set[str]],
     time_limit_s: float = 30.0,
     deterministic_limit: float = 4.0,
+    usages: "dict[str, str] | None" = None,
 ) -> dict[Hashable, str] | None:
     """Assign each of ``codes`` to one of ``slots``, maximising satisfied
     secondary adjacency requirements.
@@ -63,6 +64,11 @@ def solve_room_labels(
     neighbour outside ``slots`` (e.g. circulation ``"C"``, outside ``"O"``,
     or — for :func:`operators.mutate_reassign`'s scoped re-solve — room
     codes just outside the re-solved wing).
+
+    ``usages`` (code -> usage, homemaker-py-28nc): when given, ``c`` is met as
+    the scorer meets it, by a public room for most rooms and by any room but a
+    bedroom or a public room for a service room
+    (:func:`graph.code_matches_requirement`). ``None`` reads codes alone.
 
     Returns ``{slot: code}`` (covering ``min(len(slots), len(codes))``
     slots) or ``None`` if OR-Tools is unavailable, the model is infeasible,
@@ -90,13 +96,21 @@ def solve_room_labels(
     for s in range(n):
         model.Add(sum(x[i, s] for i in range(k)) <= 1)
 
-    def _matches(code: str, prefix: str) -> bool:
+    def _matches(code: str, prefix: str, asker: "str | None" = None) -> bool:
         # §39.4: shared with graph.has_adjacency so the exact solve optimises
         # exactly what the scorer checks. A generic requirement ("c"/"o"/"s" —
         # how programmes name circulation/outside) matches only the generic
         # types, not every programme code that starts with that letter.
         from .graph import code_matches_requirement
-        return code_matches_requirement(code, prefix)
+        return code_matches_requirement(code, prefix, usages, asker)
+
+    # Under `usages` who ASKS for `c` decides what meets it, but only through
+    # whether the asker is a service room: one representative code per class
+    # keys the model's shared "neighbour meets it" variables.
+    from .programme import SERVICE_USAGES
+
+    def _asker_class(code: str) -> str:
+        return "service" if usages and usages.get(code) in SERVICE_USAGES else "room"
 
     # Symmetry breaking (homemaker-py-2g7.5, measured necessary on
     # harbor-house: several unrelated same-requirement codes, e.g. four "t"
@@ -109,11 +123,11 @@ def solve_room_labels(
     # each other) — group those and force a canonical slot-index ordering
     # within each group; this never removes an achievable objective value,
     # only the redundant permutations of it.
-    referenced = {a.lower() for c in codes for a in (reqs.get(c).adjacency if reqs.get(c) else [])}
+    referenced = {(a.lower(), c) for c in codes
+                  for a in (reqs.get(c).adjacency if reqs.get(c) else [])}
 
     def _is_referenced(code: str) -> bool:
-        from .graph import code_matches_requirement
-        return any(code_matches_requirement(code, r) for r in referenced)
+        return any(_matches(code, r, asker) for r, asker in referenced)
 
     groups: dict[tuple, list[int]] = {}
     for i, code in enumerate(codes):
@@ -135,13 +149,13 @@ def solve_room_labels(
 
     neighbor_ok_cache: dict[tuple[int, str], Any] = {}
 
-    def _neighbor_ok(s: int, adj_lower: str):
-        key = (s, adj_lower)
+    def _neighbor_ok(s: int, adj_lower: str, asker: str):
+        key = (s, adj_lower, _asker_class(asker))
         if key in neighbor_ok_cache:
             return neighbor_ok_cache[key]
         slot = slots[s]
         fixed = context_types.get(slot, ())
-        if any(_matches(t, adj_lower) for t in fixed):
+        if any(_matches(t, adj_lower, asker) for t in fixed):
             neighbor_ok_cache[key] = 1
             return 1
         # sorted(): ``neighbors[slot]`` is a SET, and its members are usually
@@ -155,11 +169,11 @@ def solve_room_labels(
         # ever timing out). Sorting the integer indices makes the model canonical.
         nbr_idxs = sorted(idx[nb] for nb in neighbors.get(slot, ()) if nb in idx)
         matches = [x[j, ns] for ns in nbr_idxs
-                   for j, code in enumerate(codes) if _matches(code, adj_lower)]
+                   for j, code in enumerate(codes) if _matches(code, adj_lower, asker)]
         if not matches:
             neighbor_ok_cache[key] = 0
             return 0
-        var = model.NewBoolVar(f"nbr_ok_{s}_{adj_lower}")
+        var = model.NewBoolVar(f"nbr_ok_{s}_{adj_lower}_{key[2]}")
         model.AddMaxEquality(var, matches)
         neighbor_ok_cache[key] = var
         return var
@@ -176,7 +190,7 @@ def solve_room_labels(
                 continue
             seen_adj.add(adj_lower)
             for s in range(n):
-                ok = _neighbor_ok(s, adj_lower)
+                ok = _neighbor_ok(s, adj_lower, code)
                 if isinstance(ok, int) and ok == 0:
                     continue  # provably unsatisfiable here — no var needed
                 sat = model.NewBoolVar(f"sat_{i}_{s}_{adj_lower}")

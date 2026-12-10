@@ -24670,3 +24670,58 @@ which is `homemaker-py-28nc`. The expectation was wrong, not the ruling.
 
 The bead closes. The next health-centre sweep after `28nc` lands is the one to read for
 `level 0 not connected`.
+
+### 39.287 The search credits adjacency as the scorer does: `--adjacency-as-scored` (`homemaker-py-28nc`)
+
+§39.286 left `level 0 not connected` on health-centre held up by small corridor stubs, each serving
+two to four rooms that the waiting room could have served, and named `28nc` as the lever. Looking at
+what the search actually runs changed what that lever is. The bead named the constructor and CP-SAT.
+But the default search seeds with the greedy constructor, whose connected dominating set puts
+every room next to a `C` cell by construction and which leaves `c` out of its placement score, so a
+public room has nothing to add there. CP-SAT runs only behind `seed_solver` and `reassign`, both
+off. The labelling that matters is **the collapse** (`collapse_insearch`, on by default), which
+relabels every room cell inside every evaluation. It asked `graph.has_adjacency` with codes alone,
+and so credited three things differently from the scorer:
+
+- **`c` met by a public room** (§39.285): never credited;
+- **a store's or plant room's `c`** (§39.138, §39.280), met by the scorer through any room but a
+  bedroom or a public room: credited only through generic circulation;
+- **`street`** (§39.280): never credited.
+
+On the six designs evolved on today's brief (`a0a4a0b9`, `05efa03a`), codes alone disagree with the
+scorer on 39 cell requirements: 18 service rooms' `c` (`zt1`, `re1`, `dp1`, `me1`), the lobby's
+`street` on all six, and 15 rooms meeting `c` only through the waiting room (`pt1`, `rc1`, `gp1`,
+`ph1`, `t9`, `nr1`, `qr1`, `ms1`).
+
+**What changed.** `graph.adjacency_serves(asker_usage, entry, usages)` is now the one function that
+says what meets `c` beyond its code. `check_adjacency` calls it (a refactor: 0 of 462 quad and
+native scores moved, `diag_8b2u_score_cost.py --diff`), and so does the collapse
+(`Fitness._collapse_meets`, which also passes `meets_street`) under the conf key
+`collapse_adjacency_as_scored`. `graph.code_matches_requirement` takes optional `usages` and the
+asking code, and reads the same two rules on codes for CP-SAT. All of it is behind one search switch,
+`homemaker-evolve --adjacency-as-scored` (`HOMEMAKER_ADJACENCY_AS_SCORED`, a search knob,
+**default off**), which `driver._overrides_for` passes to every Fitness the search builds. The
+greedy and beam constructors are unchanged, for the reason above. `graph.py` and `fitness.py` are
+objective sources, so the stamp moves, although no score that `homemaker-fitness` writes does: the
+collapse runs only inside a search.
+
+`tests/test_adjacency_as_scored.py` holds the collapse to the scorer on every cell of both corpora,
+with codes alone as the negative control (it must disagree, and does on 39), and checks
+CP-SAT places a room off the waiting room and a store off the kitchenette.
+
+**Priced on converged designs** (collapse inside the score, as the search runs it, all 24
+health-centre artefacts): 895 fails with codes alone, 888 as scored. But the two `05efa03a` designs
+get worse, s0 12 to 20 and s1 17 to 20. A design converged under one collapse is that collapse's
+fixed point, and is not the other's. Off, s0 moves no label. On, 15 labels move, and the collapse's
+own objective cannot see what that costs: it prices shape and adjacency, not access, circulation
+pieces or the lobby becoming a narrow room. This is a warning about the collapse's objective, not a
+prediction of the search, which only keeps a child the scorer prefers.
+
+**The A/B**: `flag_ab.py asscored --programme health-centre --seeds 8 --slots 8`, 500k a run, as
+§39.171. **Expected, written before it runs**: no resolved difference in total fails at N=8, since
+§39.171 resolved nothing at this N. The families to read are `level 0 not connected` (fewer, if the
+collapse now places rooms off the waiting room and the stubs become prunable),
+`not adjacent to c` and `access` on the service rooms and WCs (fewer), and `superfluous circulation`
+(more early, so read the end). If `narrow room`, `size` or `proportion` rise by more than
+`level 0 not connected` falls, the collapse is trading shape for credits the scorer never pays out,
+which is the hazard the pricing showed.

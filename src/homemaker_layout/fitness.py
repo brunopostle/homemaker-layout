@@ -842,6 +842,13 @@ class Fitness:
         # Fewer Jacobi passes than the finish-time default (6): a per-eval cost,
         # not a one-shot polish — profile before raising.
         self._collapse_insearch_iters = int(self.conf("collapse_insearch_iters") or 3)
+        # homemaker-py-28nc: the collapse credits an adjacency as the scorer
+        # does. Off, it reads codes alone, so a public room never counts as
+        # `c` (§39.285), a store's `c` is met by circulation only (§39.138)
+        # and `street` is never met (§39.280). A SEARCH switch: it moves no
+        # score that `homemaker-fitness` writes, because only a search sets
+        # `collapse_insearch`. Default OFF until its A/B.
+        self._collapse_as_scored = bool(self.conf("collapse_adjacency_as_scored"))
         # homemaker-py-1s3 §26 path b: multi-use leaves as a PERMANENT design
         # goal (no per-eval collapse, unlike superpose above). Default OFF.
         # When on, a leaf carrying a live, valid co_type counts toward BOTH
@@ -1228,6 +1235,7 @@ class Fitness:
         forbid: float,
         fail_w: float,
         max_passes: int = 20,
+        meets=None,
     ) -> None:
         """homemaker-py-9wi: a local-search pass beyond collapse_global's Jacobi
         adjacency relaxation. Jacobi re-solves a LINEAR assignment each round
@@ -1260,7 +1268,9 @@ class Fitness:
             if val <= forbid:
                 return val
             G = graphs[levels_of[idx]]
-            sat = sum(1 for ac in code_adj.get(code, ()) if graph_mod.has_adjacency(lf, ac, G))
+            sat = sum(1 for ac in code_adj.get(code, ())
+                      if (meets(lf, code, ac, G) if meets is not None
+                          else graph_mod.has_adjacency(lf, ac, G)))
             return val + fail_w * sat
 
         def affected(i: int, j: int) -> set[int]:
@@ -1449,6 +1459,7 @@ class Fitness:
         # geometry). A satisfied adjacency is worth fail_w — one avoided fail,
         # the same unit as a passing factor — so both are minimised jointly.
         code_adj = {code: prog[code].adjacency for code in set(slots)}
+        meets = self._collapse_meets(root, prog)
 
         prev_labels: list[str | None] = None  # type: ignore[assignment]
         for _ in range(max(1, iters)):
@@ -1458,11 +1469,7 @@ class Fitness:
                 for j, code in enumerate(slots):
                     if quality[i][j] <= forbid:
                         continue
-                    sat = sum(
-                        1
-                        for ac in code_adj[code]
-                        if graph_mod.has_adjacency(lf, ac, G)
-                    )
+                    sat = sum(1 for ac in code_adj[code] if meets(lf, code, ac, G))
                     quality[i][j] += fail_w * sat
             assign = self._best_assignment(quality)
             new_labels: list[str | None] = [lf.type for lf in supply]
@@ -1487,7 +1494,29 @@ class Fitness:
                 forbid,
                 fail_w,
                 max_passes=local_search_passes,
+                meets=meets,
             )
+
+    def _collapse_meets(self, root: Node, prog: dict):
+        """``meets(leaf, code, adj_code, G)``: does ``leaf``, labelled ``code``,
+        meet that adjacency entry, as the collapse credits it? Codes alone by
+        default; the scorer's own test under ``collapse_adjacency_as_scored``
+        (homemaker-py-28nc), through :func:`graph.adjacency_serves` and
+        :meth:`meets_street`, the two things :func:`graph.check_adjacency`
+        passes to :func:`graph.has_adjacency`."""
+        from . import graph as graph_mod
+
+        if not self._collapse_as_scored:
+            return lambda lf, code, ac, G: graph_mod.has_adjacency(lf, ac, G)
+        usages = self.usages()
+
+        def meets(lf, code, ac, G):
+            req = prog.get(code)
+            return graph_mod.has_adjacency(
+                lf, ac, G,
+                serves=graph_mod.adjacency_serves(req.usage if req else None, ac, usages),
+                street=lambda x: self.meets_street(x, G, root))
+        return meets
 
     def _public_access_pins(
         self, root: Node, graphs: list, lvls: list, room_codes: set

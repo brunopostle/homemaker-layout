@@ -866,14 +866,51 @@ def _codes_match_prefix(codes: list[str], tc) -> bool:
     return any(c.lower().startswith(tc) for c in codes)
 
 
-def code_matches_requirement(code: str, target_code: str) -> bool:
+def code_matches_requirement(code: str, target_code: str,
+                             usages: "dict[str, str] | None" = None,
+                             asker: "str | None" = None) -> bool:
     """True if one room ``code`` satisfies an ``adjacency:`` requirement.
 
     The single place that answers "does this leaf count as the thing the
     programme asked to be next to". Shared with :mod:`homemaker_layout.cpsat`
     so the exact solver optimises the same relation the scorer checks.
+
+    Without ``usages`` it reads codes alone: ``c`` is met by the generic
+    circulation types and nothing else. With ``usages`` (code -> usage) and the
+    ``asker`` (the code of the room whose requirement it is), ``c`` is met as
+    :func:`check_adjacency` meets it (homemaker-py-28nc), through
+    :func:`adjacency_serves`'s two rules read on codes: for a store, plant room
+    or workshop, by any neighbour :func:`serves_utility` allows (an outdoor
+    code is taken as usable, since the callers filter unusable outdoor
+    neighbours with :func:`satisfies_as_outside` first); for every other room,
+    by a public room as well (§39.285).
     """
-    return _codes_match_prefix([code], _adjacency_target(target_code))
+    if _codes_match_prefix([code], _adjacency_target(target_code)):
+        return True
+    if usages is None or target_code.lower() != "c":
+        return False
+    if usages.get(asker or "") in _pr.SERVICE_USAGES:
+        return code in dom.GENERIC_OUTSIDE or _usage_serves_utility(usages.get(code, ""))
+    return usages.get(code) in _pr.CIRCULATION_USAGES
+
+
+def adjacency_serves(asker_usage: "str | None", target_code: str,
+                     usages: "dict[str, str]"):
+    """The neighbour test that meets one ``adjacency:`` entry beyond its code,
+    for a room of ``asker_usage``: the ``serves`` argument of
+    :func:`has_adjacency`, or None when the code alone decides.
+
+    Only ``c`` has one. A utility room or a workshop is met by whatever
+    :func:`serves_utility` allows (§39.138, §39.280); every other room by
+    whatever :func:`circulates`, a public room included (§39.285). The scorer
+    (:func:`check_adjacency`) and the search's collapse ask this one function,
+    so the collapse cannot optimise a relation the scorer does not check
+    (homemaker-py-28nc)."""
+    if target_code.lower() != "c":
+        return None
+    if asker_usage in _pr.SERVICE_USAGES:
+        return lambda nb: serves_utility(nb, usages)
+    return lambda nb: circulates(nb, usages)
 
 
 # The ``adjacency:`` entry that asks for a door to the street (owner's ruling,
@@ -943,8 +980,12 @@ def serves_utility(nb: Node, usages: dict[str, str]) -> bool:
         return True
     if dom.is_outside(nb):
         return dom.is_usable(nb) and satisfies_as_outside(nb)
-    usage = usages.get(nb.type or "", "")
-    # not through a bedroom, nor through a public room (§39.280)
+    return _usage_serves_utility(usages.get(nb.type or "", ""))
+
+
+def _usage_serves_utility(usage: str) -> bool:
+    """Can a room of ``usage`` be passed through to a utility room or a
+    workshop? Any room but a bedroom (§39.138) or a public room (§39.280)."""
     return bool(usage) and usage not in ("bedroom", "public")
 
 
@@ -1251,12 +1292,9 @@ def check_adjacency(
                     if key in seen:
                         continue
                     seen.add(key)
-                    serves = None
-                    if req.usage in _pr.SERVICE_USAGES and adj_code.lower() == "c":
-                        serves = lambda nb: serves_utility(nb, usages)  # noqa: E731
-                    elif adj_code.lower() == "c":
-                        # a public room is circulation (§39.285)
-                        serves = lambda nb: circulates(nb, usages)  # noqa: E731
+                    # a public room is circulation (§39.285); a service room
+                    # is reached through more than circulation (§39.138)
+                    serves = adjacency_serves(req.usage, adj_code, usages)
                     meets = None
                     if street is not None:
                         meets = lambda lf, G=G: street(lf, G)  # noqa: E731

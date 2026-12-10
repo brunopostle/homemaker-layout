@@ -96,6 +96,11 @@ PROGRAMMES = ("programme-house", "health-centre", "harbor-house", "maple-court")
 NATIVE_SUFFIX = "+native"
 # name -> (control arm, flagged arm), the flag, the bead and what it is
 EXPERIMENTS = {
+    "asscored": dict(arms=("bycode", "asscored"), flag="--adjacency-as-scored",
+                     env="HOMEMAKER_ADJACENCY_AS_SCORED",
+                     bead="homemaker-py-28nc, DESIGN.md §39.287",
+                     what="the collapse and CP-SAT crediting adjacency as the scorer does "
+                          "(a public room meets c) against reading codes alone"),
     "native": dict(arms=("quad", "native"), flag="--native", env="HOMEMAKER_NATIVE",
                    bead="homemaker-py-8b2u.8, DESIGN.md §39.104",
                    what="homemaker-evolve --native against the default search"),

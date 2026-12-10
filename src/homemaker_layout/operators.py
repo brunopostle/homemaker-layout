@@ -892,6 +892,22 @@ def mutate_bridge_circulation(root: dom.Node, rng: np.random.Generator,
 # bridge roofed a courtyard (149 of 158 cells were `O`) and cost a median +8
 # fails, almost all crinkliness. A strip leaves the rest of the cell what it was.
 BRIDGE_CUT = __import__("os").environ.get("HOMEMAKER_BRIDGE_CUT", "0") == "1"
+
+# homemaker-py-28nc: the search credits `adjacency:` as the scorer does --
+# a public room meets `c` (§39.285), a store's `c` is met through any room
+# but a bedroom or a public room (§39.138, §39.280) and the collapse credits
+# `street` (§39.280). Off, the labellers read codes alone, which is what every
+# search before this one did. It reaches the CP-SAT labellings here and, through
+# `driver._overrides_for`, the collapse. Default OFF until its A/B.
+ADJACENCY_AS_SCORED = __import__("os").environ.get("HOMEMAKER_ADJACENCY_AS_SCORED", "0") == "1"
+
+
+def _usages_as_scored(reqs) -> "dict[str, str] | None":
+    """The code -> usage map the CP-SAT labellings match `c` with, or None to
+    read codes alone (homemaker-py-28nc)."""
+    if not ADJACENCY_AS_SCORED or not reqs:
+        return None
+    return {c: r.usage for c, r in reqs.items()}
 # `width_circulation` targets 2.4 m and fails below about 1.97 m.
 _BRIDGE_STRIP_M = 2.4
 
@@ -2120,7 +2136,8 @@ def _assign_adjacency_aware(lvl: dom.Node, room_codes: list[str], reqs,
         _lim = {} if cpsat_limits is None else dict(
             zip(("time_limit_s", "deterministic_limit"), cpsat_limits))
         placed = cpsat.solve_room_labels(room_slots, codes, reqs, neighbors,
-                                         context_types, **_lim)
+                                         context_types, **_lim,
+                                         usages=_usages_as_scored(reqs))
 
     if placed is not None:
         for leaf, code in placed.items():
@@ -2264,7 +2281,8 @@ def _cpsat_relabel_settled(lvl: dom.Node, reqs) -> None:
                          if nb.type and nb not in room_set
                          and graph_mod.satisfies_as_outside(nb)}  # q4t, §39.64
                      for L in room_slots if G.has_node(L)}
-    result = cpsat.solve_room_labels(room_slots, codes, reqs, neighbors, context_types)
+    result = cpsat.solve_room_labels(room_slots, codes, reqs, neighbors, context_types,
+                                     usages=_usages_as_scored(reqs))
     if result:
         for leaf, code in result.items():
             leaf.type = code
@@ -2670,7 +2688,8 @@ def mutate_reassign(root: dom.Node, rng: np.random.Generator,
                          if nb.type and nb not in room_set
                          and graph_mod.satisfies_as_outside(nb)}  # q4t, §39.64
                      for L in room_slots if G.has_node(L)}
-    result = cpsat.solve_room_labels(room_slots, codes, reqs, neighbors, context_types)
+    result = cpsat.solve_room_labels(room_slots, codes, reqs, neighbors, context_types,
+                                     usages=_usages_as_scored(reqs))
     if not result or all(leaf.type == code for leaf, code in result.items()):
         return _finalise(child), "reassign noop"
 

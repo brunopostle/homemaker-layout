@@ -294,6 +294,14 @@ def _parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--no-guard-connection", dest="guard_connection",
                    action="store_const", const="off",
                    help="the same as --guard-connection=off")
+    p.add_argument("--adjacency-as-scored", dest="adjacency_as_scored",
+                   action=argparse.BooleanOptionalAction,
+                   default=_env_bool("HOMEMAKER_ADJACENCY_AS_SCORED", False),
+                   help="the collapse and the CP-SAT labellings credit an "
+                        "adjacency as the scorer does: a public room meets 'c' "
+                        "(§39.285), a store's 'c' is met through any room but a "
+                        "bedroom or a public room, and the collapse credits "
+                        "'street' (homemaker-py-28nc; default: off)")
     p.add_argument("--guard-double-loaded", dest="guard_double_loaded",
                    action=argparse.BooleanOptionalAction,
                    default=_env_bool("HOMEMAKER_GUARD_DOUBLE_LOADED", True),
@@ -558,6 +566,8 @@ def main(argv=None) -> int:
     os.environ["HOMEMAKER_BRIDGE_CUT"] = "1" if args.bridge_cut else "0"
     driver.operators.BRIDGE_CUT = bool(args.bridge_cut)
     os.environ["HOMEMAKER_GUARD_DOUBLE_LOADED"] = "1" if args.guard_double_loaded else "0"
+    os.environ["HOMEMAKER_ADJACENCY_AS_SCORED"] = "1" if args.adjacency_as_scored else "0"
+    driver.operators.ADJACENCY_AS_SCORED = bool(args.adjacency_as_scored)
     driver.GUARD_DOUBLE_LOADED = bool(args.guard_double_loaded)
     os.environ["HOMEMAKER_SEED_SOLVER"] = "1" if args.seed_solver else "0"
     driver.SEED_SOLVER = bool(args.seed_solver)
@@ -676,6 +686,7 @@ def main(argv=None) -> int:
     print(f"remove token       : {args.remove_token}", file=sys.stderr)
     print(f"guard connection   : {args.guard_connection}", file=sys.stderr)
     print(f"guard double-loaded: {args.guard_double_loaded}", file=sys.stderr)
+    print(f"adjacency as scored: {args.adjacency_as_scored}", file=sys.stderr)
     print(f"tune storey heights: {args.tune_heights}", file=sys.stderr)
     print(f"core_undivide repaired : {args.core_undivide_repaired}", file=sys.stderr)
     print(f"seed solver        : {args.seed_solver}", file=sys.stderr)

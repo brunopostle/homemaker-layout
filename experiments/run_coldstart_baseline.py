@@ -169,7 +169,7 @@ SEARCH_KNOBS = ("bridge_circulation", "child_budget", "collapse",
                 "tune_heights", "light_well", "label_writeback", "aim_undivide",
                 "retype_kind", "pivot", "pivot3", "swap_cells", "split_stair", "guard_connection", "rank",
                 "guard_double_loaded", "merge_circulation", "remove_token",
-                "bridge_outside_cost", "bridge_cut")
+                "bridge_outside_cost", "bridge_cut", "adjacency_as_scored")
 # evolve's options that are the RUN, not the search: what to read, where to
 # write, how long, how parallel. `native` is a different representation, and
 # flag_ab passes it explicitly. Every other option is a knob, and

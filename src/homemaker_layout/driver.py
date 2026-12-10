@@ -68,6 +68,8 @@ def _overrides_for(leaf_sharing: bool, superpose: bool,
         ov["collapse_insearch"] = True
     if multi_use:
         ov["multi_use"] = True
+    if operators.ADJACENCY_AS_SCORED:   # homemaker-py-28nc
+        ov["collapse_adjacency_as_scored"] = True
     return ov or None
 
 
