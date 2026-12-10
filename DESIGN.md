@@ -24627,3 +24627,46 @@ same position `street` was left in by §39.280. It is filed as `homemaker-py-28n
 fewer `access` and `not adjacent to c` on clinical rooms, at most one `level 0 not connected` a run,
 and `superfluous circulation` appearing at first and then pruned by the search, ending at most 2 a run.
 The median fail count should not rise above `a0a4a0b9`'s 17.
+
+### 39.286 The `05efa03a+orth` health-centre sweep, read against §39.285 (`homemaker-py-tdh9`)
+
+Three runs at 500k, search `54573fe9` / config `6d128d2fb2`, the same search as `a0a4a0b9`'s, so
+only the objective moved: §39.285 made the public rooms circulation. `verify_results_table.py`
+verifies all three rows exactly. Fails: s0 **12**, s1 17, s2 17. The 12 is the best health-centre
+result on the brief that §39.280 rewrote (score 7.9e-5, against `a0a4a0b9`'s best of 2.2e-5 when
+re-scored).
+
+The control is `a0a4a0b9` **re-scored at today's code**, which gives 17/14/18 and not the 17/16/19 it
+was written at (§39.285 priced the move). Fail families, totals over three runs:
+
+| family | `a0a4a0b9` re-scored | `05efa03a` | §39.285 expected |
+|---|---|---|---|
+| total (median) | 49 (17) | 46 (17) | median no worse than 17: **met, a tie** |
+| `access` | 3 (ms1, t11, de1) | 3 (ao1, t12, t11) | fewer on clinical rooms: 2 to 0 |
+| `not adjacent to c` | 2 (ms1, de1) | 4 (kt1, ao1, t12, lb1) | fewer on clinical rooms: 2 to 0 |
+| `level 0 not connected` | 5 (2/0/3) | 7 (2/2/3) | at most 1 a run: **missed on every run** |
+| `superfluous circulation` | 4 | 1 (0/0/1) | at most 2 a run: **met** |
+| `not adjacent to wa1` | 11 | 7 | (no expectation) |
+| `dead end` | 2 | 0 | (no expectation) |
+
+Paired by seed through `ab_report.py`: 2W/1L for the new objective, mean difference 1.0 fail, and a
+minimum detectable difference of **9.9 fails at N=3**. Nothing in the table is resolvable. The
+clinical-room access row reads as met, but in absolute terms `access` + `not adjacent to c` went from
+5 to 7. The fails moved off the consulting rooms and onto the admin office, the WCs, the kitchenette
+and the lobby. That direction fits the ruling, and three seeds cannot show it.
+
+**Why `level 0 not connected` did not fall.** The expectation was based on §39.284, which found
+pieces meeting across the waiting room. The ruling does join those pieces. In all three designs the
+waiting room and the lobby sit inside the main piece, except s2, where `wa1` shares a piece with
+only one corridor cell and `lb1` stands alone between `ms1` and `pt1`. The extra pieces are a kind
+§39.284 did not list, **small interior stubs that serve two rooms**: s0 a 2.8 m2 cell between `t9`
+and `ms1`, and a 10.4 m2 one serving `br1`/`kt1`/`qr1`/`ph1`; s1 a 5.8 m2 cell serving
+`tr1`/`me1`/`ms1`/`t11`; s2 a 2.5 m2 cell between `t9` and `t10`. None of these meets the street. The one other extra piece, s1's two cells (15.6 m2) by
+`mo1`, `t12`, `t9` and `br1`, opens to outdoor space, which is §39.284's street-side kind.
+Each gives its rooms a circulation door at the price of one piece fail, which is cheaper than an
+`access` fail per room. This is the trade §39.215's per-piece rule was meant to make incremental,
+and no defect. The lever is a constructor that puts rooms off the circulation that already exists,
+which is `homemaker-py-28nc`. The expectation was wrong, not the ruling.
+
+The bead closes. The next health-centre sweep after `28nc` lands is the one to read for
+`level 0 not connected`.
