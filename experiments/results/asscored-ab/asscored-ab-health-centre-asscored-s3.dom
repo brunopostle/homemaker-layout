@@ -1,0 +1,332 @@
+node:
+- - -2.499098
+  - 3.896165
+- - 16.284033
+  - 8.678435
+- - 11.155808
+  - 29.106947
+- - -8.073955
+  - 25.262724
+perimeter:
+  a: private
+  b: null
+  c: null
+  d: null
+rotation: 1
+division:
+- 0.5057198933407268
+- 0.5057198933407268
+height: 3.0
+elevation: 0.0
+wall_inner: 0.08
+wall_outer: 0.25
+l:
+  rotation: 1
+  division:
+  - 0.5614753734127557
+  - 0.5614753734127557
+  l:
+    rotation: 1
+    division:
+    - 0.6283393692169255
+    - 0.6283393692169255
+    l:
+      rotation: 1
+      division:
+      - 0.660418137008006
+      - 0.660418137008006
+      l:
+        rotation: 0
+        division:
+        - 0.5938462941623098
+        - 0.5938462941623098
+        l:
+          type: O
+          rotation: 1
+        r:
+          type: pt1
+          rotation: 1
+      r:
+        rotation: 1
+        division:
+        - 0.8146473323248016
+        - 0.8146473323248016
+        l:
+          type: O
+          rotation: 0
+        r:
+          type: C
+          rotation: 0
+    r:
+      rotation: 1
+      division:
+      - 0.5210443711774111
+      - 0.5210443711774111
+      l:
+        rotation: 3
+        division:
+        - 0.6737308212449931
+        - 0.6737308212449931
+        l:
+          type: O
+          rotation: 0
+        r:
+          type: C
+          rotation: 0
+      r:
+        type: ms1
+        rotation: 0
+  r:
+    rotation: 1
+    division:
+    - 0.5485616972578904
+    - 0.5485616972578904
+    l:
+      rotation: 1
+      division:
+      - 0.6676829729758189
+      - 0.6676829729758189
+      l:
+        rotation: 0
+        division:
+        - 0.49398020128929465
+        - 0.49398020128929465
+        l:
+          rotation: 1
+          division:
+          - 0.5284223646975222
+          - 0.5284223646975222
+          l:
+            type: kt1
+            rotation: 0
+          r:
+            type: C
+            rotation: 0
+        r:
+          type: C
+          rotation: 0
+      r:
+        rotation: 1
+        division:
+        - 0.6794236957786433
+        - 0.6794236957786433
+        l:
+          type: mo1
+          rotation: 0
+        r:
+          type: C
+          rotation: 0
+    r:
+      rotation: 1
+      division:
+      - 0.9019530479688361
+      - 0.9019530479688361
+      l:
+        rotation: 0
+        division:
+        - 0.5310989118765705
+        - 0.5310989118765705
+        l:
+          type: br1
+          rotation: 0
+        r:
+          rotation: 1
+          division:
+          - 0.41145307539355563
+          - 0.41145307539355563
+          l:
+            type: re1
+            rotation: 0
+          r:
+            type: ao1
+            rotation: 0
+      r:
+        type: t9
+        rotation: 0
+r:
+  rotation: 1
+  division:
+  - 0.3993697966750331
+  - 0.3993697966750331
+  l:
+    rotation: 1
+    division:
+    - 0.5606173995897513
+    - 0.5606173995897513
+    l:
+      rotation: 1
+      division:
+      - 0.6485096375621486
+      - 0.6485096375621486
+      l:
+        rotation: 1
+        division:
+        - 0.45224855767646854
+        - 0.45224855767646854
+        l:
+          type: ph1
+          rotation: 0
+        r:
+          type: tr1
+          rotation: 0
+      r:
+        rotation: 1
+        division:
+        - 0.5499599427703394
+        - 0.5499599427703394
+        l:
+          type: C
+          rotation: 0
+        r:
+          rotation: 1
+          division:
+          - 0.5415072308590174
+          - 0.5415072308590174
+          l:
+            type: t9
+            rotation: 0
+          r:
+            type: t11
+            rotation: 0
+    r:
+      rotation: 1
+      division:
+      - 0.6753358628035862
+      - 0.6753358628035862
+      l:
+        rotation: 0
+        division:
+        - 0.5514962807762949
+        - 0.5514962807762949
+        l:
+          rotation: 1
+          division:
+          - 0.5125
+          - 0.5125
+          l:
+            type: dp1
+            rotation: 0
+          r:
+            type: O
+            rotation: 0
+        r:
+          rotation: 1
+          division:
+          - 0.43972860384721946
+          - 0.43972860384721946
+          l:
+            type: t12
+            rotation: 0
+          r:
+            type: O
+            rotation: 0
+      r:
+        rotation: 1
+        division:
+        - 0.7656471096370989
+        - 0.7656471096370989
+        l:
+          type: rc1
+          rotation: 0
+        r:
+          type: lb1
+          rotation: 0
+  r:
+    rotation: 0
+    division:
+    - 0.7523486786212814
+    - 0.7523486786212814
+    l:
+      rotation: 1
+      division:
+      - 0.7014167472137067
+      - 0.7014167472137067
+      l:
+        rotation: 1
+        division:
+        - 0.36110532140748075
+        - 0.36110532140748075
+        l:
+          rotation: 3
+          division:
+          - 0.5939893117675781
+          - 0.5939893117675781
+          l:
+            type: gp1
+            rotation: 0
+          r:
+            type: nr1
+            rotation: 0
+        r:
+          rotation: 1
+          division:
+          - 0.7111733908896118
+          - 0.7111733908896118
+          l:
+            type: wa1
+            rotation: 0
+          r:
+            rotation: 1
+            division:
+            - 0.591605856540722
+            - 0.591605856540722
+            l:
+              type: qr1
+              rotation: 0
+            r:
+              type: O
+              rotation: 0
+      r:
+        rotation: 3
+        division:
+        - 0.4882742522847137
+        - 0.4882742522847137
+        l:
+          type: O
+          rotation: 0
+        r:
+          rotation: 0
+          division:
+          - 0.49196545034004296
+          - 0.49196545034004296
+          l:
+            type: C
+            rotation: 0
+          r:
+            rotation: 3
+            division:
+            - 0.32539528846441007
+            - 0.32539528846441007
+            l:
+              type: t10
+              rotation: 0
+            r:
+              type: O
+              rotation: 0
+    r:
+      rotation: 1
+      division:
+      - 0.45050397420989763
+      - 0.45050397420989763
+      l:
+        rotation: 0
+        division:
+        - 0.5407563476435282
+        - 0.5407563476435282
+        l:
+          type: O
+          rotation: 0
+        r:
+          type: me1
+          rotation: 0
+      r:
+        rotation: 0
+        division:
+        - 0.34199893594240294
+        - 0.34199893594240294
+        l:
+          type: zt1
+          rotation: 0
+        r:
+          type: de1
+          rotation: 0
