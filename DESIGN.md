@@ -24725,3 +24725,46 @@ collapse now places rooms off the waiting room and the stubs become prunable),
 (more early, so read the end). If `narrow room`, `size` or `proportion` rise by more than
 `level 0 not connected` falls, the collapse is trading shape for credits the scorer never pays out,
 which is the hazard the pricing showed.
+
+### 39.288 The `--adjacency-as-scored` A/B on health-centre: fewer fails, resolved (`homemaker-py-28nc`)
+
+`flag_ab.py asscored --programme health-centre --seeds 8 --slots 8`, objective `5e995639+orth`,
+search `5e995639`, 500k a run, two waves of eight runs, 2026-12-10 to 2026-12-12. Rows in
+`experiments/results/asscored_ab.tsv`. **A check first**: the control's seeds 0-2 (12/17/17) are the
+`05efa03a` sweep's (§39.286) to the fail, so the switch off is the search as it was, and the
+objective stamp moved without moving a score (§39.287).
+
+| seed | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| fails, by code | 12 | 17 | 17 | 11 | 15 | 17 | 19 | 16 | 15.50 |
+| fails, as scored | 17 | 8 | 10 | 9 | 12 | 12 | 16 | 9 | 11.62 |
+
+Fails: 7W/1L, mean difference 3.9 (95% CI 0.3 to 7.5), t p=0.039, Wilcoxon p=0.063, MDD 3.6.
+Hard fails: 10.0 to 7.25, 6W/0L/2T, p=0.014 / 0.031, MDD 2.0. The score is higher in 7 of 8 pairs,
+but `ab_report` calls that margin underpowered. Runs take 15% longer (47,300 s to 54,200 s mean): the
+collapse now builds a predicate per requirement.
+
+**Against the expectations written in §39.287**, which predicted no resolved difference at N=8:
+
+| family, totals over 8 runs | by code | as scored | expected |
+|---|---|---|---|
+| `not adjacent to` a room | 39 | 30 | (none) |
+| `level 0 not connected` | 20 | 17 | fewer: **barely** |
+| `not adjacent to c` | 10 | 4 | fewer: **yes** |
+| `access` | 10 | 9 | fewer: no change |
+| `not adjacent to street` | 3 | 0 | (none) |
+| width + proportion + size + narrow | 17 | 13 | the hazard: shape must not rise by more than the joins fall. **It fell** |
+| `superfluous circulation` | 1 | 1 | at most a few at the end: **yes** |
+
+So the total moved for reasons other than the one predicted. The stubs that hold `level 0 not
+connected` up (§39.286) are still there: 17 against 20, inside the noise. What changed is that the
+collapse now places rooms against everything the scorer pays for. A store goes where it can be
+reached, the lobby keeps its street door, and a consulting room counts the waiting room. Room-to-room
+adjacency (39 to 30) and `not adjacent to c` (10 to 4) carry most of the margin. The pricing in §39.287
+showed the collapse's own objective could trade shape away. In the search it did not: shape fails
+fell too, since the scorer, not the collapse, decides what survives.
+
+**What this does not settle.** One programme only, and the only one with public rooms. On the
+other three programmes the switch still changes the collapse, through a service room's `c` and
+through `street`, unmeasured. And `level 0 not connected` on health-centre still wants a move that
+retires a stub once the waiting room serves its rooms. That is not this switch.
