@@ -57,3 +57,5 @@ agent:
     profile: team-maintainer
 sync:
     remote: "git+ssh://git@github.com/brunopostle/homemaker-layout.git"
+prime:
+    max-memory-chars: 7000

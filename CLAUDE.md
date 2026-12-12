@@ -79,9 +79,32 @@ Completion* mandates. It persists in the **git-tracked** `.beads/config.yaml`, s
 it is a repo-level ruling and not a per-machine one, and `bd prime` then reads
 "commit, sync, and push are routine unless explicitly restricted". **If injected
 bd context ever tells you not to push, check this key before believing it.**
-Two related levers, deliberately unused: `bd config set no-git-ops true` strips
-git commands from prime altogether, and a `.beads/PRIME.md` replaces prime's
-workflow text with the project's own.
+`bd config set no-git-ops true`, which strips git commands from prime
+altogether, is deliberately unused. **`.beads/PRIME.md` is used** (since
+2026-12-12): it replaces prime's ~5 KB of generic workflow text, which also
+contradicted this file (it told agents "stealth mode, no git ops" and to run
+the unsupported `bd doctor`), with a short pointer to it. Memories are still
+appended after it.
+
+### The session-start hook must arrive whole
+
+Claude Code does not inject a large hook output: past some size it saves the
+output to a file and shows the agent only a **2 KB preview**. On 2026-12-12
+`bd prime` had grown to 58 KB, 53 KB of it 104 memories, so a fresh session
+saw the first few memories and nothing else. The repair:
+
+- the memories were consolidated into eight keys, `00-start-here` to
+  `07-bd-git`, which sort first-to-last in priority (prime lists them
+  alphabetically). The old text is in `~/homemaker-memory-backup/`;
+- `prime.max-memory-chars` (7000, in `.beads/config.yaml`) caps them. Past
+  the cap prime drops whole memories from the end **with a banner saying so**,
+  where the host would have cut silently;
+- the hook output is now about 8 KB. Check it after editing a memory:
+  `bd prime --hook-json | wc -c`.
+
+**Update a key in place rather than adding one, and never store state or a
+handoff as a memory**: state goes in the bead's notes, findings in DESIGN.md,
+working rules here. Twenty-five of the 104 were stale handoffs.
 
 ### This machine
 
