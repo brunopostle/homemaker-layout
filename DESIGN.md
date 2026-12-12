@@ -24742,7 +24742,7 @@ objective stamp moved without moving a score (§39.287).
 Fails: 7W/1L, mean difference 3.9 (95% CI 0.3 to 7.5), t p=0.039, Wilcoxon p=0.063, MDD 3.6.
 Hard fails: 10.0 to 7.25, 6W/0L/2T, p=0.014 / 0.031, MDD 2.0. The score is higher in 7 of 8 pairs,
 but `ab_report` calls that margin underpowered. Runs take 15% longer (47,300 s to 54,200 s mean): the
-collapse now builds a predicate per requirement.
+collapse now asks `meets_street` and a `serves` predicate for every requirement it credits, the likeliest cost, but this has not been profiled.
 
 **Against the expectations written in §39.287**, which predicted no resolved difference at N=8:
 
