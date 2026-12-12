@@ -238,7 +238,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (393 of them, 24770 lines)
+## Every section of DESIGN.md (393 of them, 24780 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -682,4 +682,4 @@ below are the most recent work.
 - §39.285 · 24569-24630 · Owner's ruling: a public room is general circulation
 - §39.286 · 24631-24673 · The `05efa03a+orth` health-centre sweep, read against §39.285 (`homemaker-py-tdh9`)
 - §39.287 · 24674-24728 · The search credits adjacency as the scorer does: `--adjacency-as-scored` (`homemaker-py-28nc`)
-- §39.288 · 24729-24770 · The `--adjacency-as-scored` A/B on health-centre: fewer fails, resolved (`homemaker-py-28nc`)
+- §39.288 · 24729-24780 · The `--adjacency-as-scored` A/B on health-centre: fewer fails, resolved (`homemaker-py-28nc`)

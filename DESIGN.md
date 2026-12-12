@@ -24768,3 +24768,13 @@ fell too, since the scorer, not the collapse, decides what survives.
 other three programmes the switch still changes the collapse, through a service room's `c` and
 through `street`, unmeasured. And `level 0 not connected` on health-centre still wants a move that
 retires a stub once the waiting room serves its rooms. That is not this switch.
+
+**The second A/B, on harbor-house** (owner's choice, 2026-12-12). programme-house was proposed and
+dropped: it has no public room, no service room asking for `c` and no `street` entry, so the switch
+changes nothing there, and its two arms would be identical by construction. harbor-house has six
+service rooms asking for `c` (`ws1`, `la1`, `st1`, `me1`, `st2`, `ut1`), and no public room or
+street. `flag_ab.py asscored --programme harbor-house --seeds 8 --slots 8`, 500k, two waves.
+**Expected, written before it runs**: no resolved difference in total fails. The mechanism that
+carried health-centre (public rooms, the street door) is absent. What remains is a store's `c` met
+through a kitchen or living room, which is a looser credit. So fewer `not adjacent to c` on the six
+service rooms, and nothing else that N=8 can see. A resolved loss would keep the default off.
