@@ -232,6 +232,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | Retire a stranded `C` stub and re-home its rooms' doors (also: retire alone, today's cut bridge) | §39.290 | census on 22 split designs, harbor-house and health-centre: 0 of 311 children joined a piece and were no worse than the re-tuned parent; best per design +6 (harbor), +3 to +10 (health) |
 | Re-cut the subtree round a stranded stub as a corridor spine plus room banks, or regrow it with the constructor | §39.291 | census on the same designs: 0 of 78 children joined a piece and were no worse; best per design +27 / +11 to +27; most stubs have no wing within 14 leaves, harbor's wings are divided upstairs |
 | Route corridors through a finished design (Lee router, Steiner heuristic, carved as guillotine strips), as a repair or from erased circulation | §39.292 | census on 31 designs, harbor-house and health-centre: the router clears 90 of 105 harbor `access` fails and 26 of 39 health pieces, but the corridor (+58 to +65 m2) comes out of rooms: hard fails +9 / +23 median, 1 of 30 children scores higher (harbor bycode-s2, x290). Route before sizing, not after |
+| Route corridors at seed construction: route, wall-hugging route, route + re-size rooms from slack, erase the seeder's corridors and route | §39.293 | 16 seeds x 4 programmes, paired with the default bootstrap seed, after its 80-evaluation polish: access and pieces cleared, but fails +2 to +45.5 median on every arm and programme; `hug` cut crinkliness ~12% and moved no total; `resize` worse (width). Routing-as-carving closed |
 
 ## Where the current state is
 
@@ -242,7 +243,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (397 of them, 25037 lines)
+## Every section of DESIGN.md (398 of them, 25093 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -690,4 +691,5 @@ below are the most recent work.
 - §39.289 · 24782-24863 · The `--adjacency-as-scored` A/B on harbor-house: no difference, and the predicted mechanism had nothing to act on (`homemaker-py-28nc`)
 - §39.290 · 24864-24912 · A move that retires a stranded circulation stub: the census, a null (`homemaker-py-prfb`)
 - §39.291 · 24913-24970 · Re-cutting the rooms round a stranded stub: the census, a second null (`homemaker-py-prfb`)
-- §39.292 · 24971-25037 · Routed circulation on finished designs: the router joins, the rooms pay (`homemaker-py-8b2u.17`)
+- §39.292 · 24971-25038 · Routed circulation on finished designs: the router joins, the rooms pay (`homemaker-py-8b2u.17`)
+- §39.293 · 25039-25093 · Routed circulation at construction: seeds, four arms, no gain (`homemaker-py-8b2u.17`)

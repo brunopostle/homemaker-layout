@@ -73,6 +73,10 @@ DOOR = 1.2                  # graph.DOOR_WIDTH
 SNAP = 1.0                  # a gap to a wall narrower than this joins the corridor
 BEND = 4.0                  # cost of a turn, in raster steps through a room
 COST = {"circ": 0.0, "room": 1.0, "O": 3.0}
+# Wall-hugging (§39.293): a room cell further than a brush width plus SNAP from every wall of
+# its cell can only be reached by a corridor that SPLITS the room in two, burying the half away
+# from the outside wall. Such cells cost HUG times a room's. 1.0 is §39.292's router.
+HUG = 1.0
 EPS = 1e-6
 
 
@@ -219,6 +223,16 @@ class Storey:
             else:
                 cost_of[i] = COST["room"]
         self.cost = np.where(self.owner >= 0, cost_of[np.maximum(self.owner, 0)], np.inf)
+        if HUG != 1.0:
+            far = np.full(self.owner.shape, np.inf)
+            for i, n in enumerate(self.leaves):
+                if n.type in dom.GENERIC_OUTSIDE or dom.is_circulation(n):
+                    continue
+                r = self.rect[n.id]
+                m = self.owner == i
+                d = np.minimum(np.minimum(CU - r[0], r[1] - CU), np.minimum(CV - r[2], r[3] - CV))
+                far[m] = d[m]
+            self.cost = np.where(far >= WIDTH + SNAP, self.cost * HUG, self.cost)
         self.k = int(round(WIDTH / PITCH))
         self.d = int(math.ceil(DOOR / PITCH)) + 1   # a cell spare for walls off the grid
         self._positions()

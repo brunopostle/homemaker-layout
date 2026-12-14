@@ -25035,3 +25035,59 @@ to targets with the corridor in place (`_size_divisions_from_targets`, the seede
 at zero budget against today's seeds, as `8b2u.18` proposes for min-cut. That is a seeding
 question and container work. Nothing goes into `operators.py` from this census, and no A/B.
 Results: `experiments/results/route-8b2u17/*.json`; logs `~/homemaker-route3-*.log`.
+
+### 39.293 Routed circulation at construction: seeds, four arms, no gain (`homemaker-py-8b2u.17`)
+
+Re-scoped by the owner after §39.292: route the corridor on a SEED, where the rooms have not
+been fought for and the slack cells can give area back. `experiments/diag_8b2u17_seed.py` builds
+the default search's bootstrap seed (`constructive_topology`, adjacency-aware, sized to targets,
+leaf sharing x3, the default knobs), makes it native, and derives paired arms from it:
+
+- `route`: §39.292's router in repair mode (every `C`/`E` piece and every room failing `access`).
+- `hug`: the same with mid-room cells (further than 2.4 m + 1 m from every wall of their cell,
+  so reachable only by a corridor that splits the room) four times dearer: shave, don't split.
+- `resize`: route, then every ratio re-solved bottom-up with cut directions kept, so each carved
+  room gets back its pre-carve area, the strips keep theirs and the generic cells (`O`, the
+  seeder's `C`) absorb the difference; then route again to mend broken joins.
+- `erase`: the seeder's non-stair `C` cells retyped away and left to the slack, then route,
+  resize and mend: the router lays the only circulation.
+
+Each is scored as built and after the bootstrap's own polish (80 evaluations, cold, the default
+evaluator), 16 seeds per programme, all four programmes, objective `5e995639+orth`.
+
+| polished, vs `today` | programme-house | harbor-house | maple-court | health-centre |
+|---|---|---|---|---|
+| `today` median fails / hard | 18 / 10 | 78.5 / 44 | 129.5 / 66 | 47.5 / 27.5 |
+| `route` fails, median (fewer in) | +2 (4/16) | +12 (4/16) | +8.5 (3/16) | +16 (0/16) |
+| `hug` | +2 (4/16) | +11.5 (4/16) | +8.5 (4/16) | +19.5 (0/16) |
+| `resize` | +7.5 (0/16) | +32 (0/16) | +8 (5/16) | +41.5 (0/16) |
+| `erase` | +11.5 (0/16) | +38 (0/16) | +43.5 (0/16) | +45.5 (0/16) |
+| `route` hard, median | +1 | +2.5 | +1 | +9.5 |
+
+The router does its job on seeds too: median `access` falls to 0-1 and the storeys to one piece
+on every programme, clearing 21-71 `access` and 8-50 `level N not connected` per programme. What
+it adds is, in order, `crinkliness` (127-156 per programme for `route`/`hug`), `superfluous
+circulation` (the seeder's own corridors, made spare by the routed one), `size`, `dead end`,
+`width` and `missing required space` for the rooms it cut under their checks. Hard fails fall
+only where `resize`/`erase` take them from the `missing` cascade on maple-court (`resize` -6,
+11/16 seeds; `erase` -11.5) -- and total fails still rise there. Nothing scores higher than
+`today` in a majority of seeds on any programme.
+
+Two of the fixes tried for a named mechanism did not act on it. **`hug`** was aimed at the
+largest family, on the reading that a corridor splitting a room buries the half away from the
+facade: it took `crinkliness` from 143 to 127 on harbor and 156 to 132 on health, and changed
+the totals by nothing. So most of that family is not split rooms; it is the corridor strips
+themselves, interior cells with no outside wall, and the rooms they narrow. **`resize`** gave
+the rooms their area back and made everything worse: re-solving ratios moves every strip's walls,
+so strips come out too narrow or too wide (`width` +41 to +208) and the mending pass adds more.
+
+**Reading.** A routed corridor is additional floor that the scorer charges for wherever it is
+laid -- as buried circulation, as spare circulation beside the seeder's, and as rooms squeezed to
+make way -- and on seeds those charges outweigh the joins by about the same margin as on
+finished designs (§39.292). The search's own circulation, evolved as leaves, costs less than
+routing it, because it is what the objective was shaped around. This closes routing-as-carving:
+the router is sound and reaches what it aims at, but neither as a repair (§39.292) nor at
+construction does adding a corridor pay. The question left is not where to put a corridor but
+why the converged designs end with a split one (§39.291's "the comparator's handling of the
+hard fail early in a run"), and that is a search-dynamics question for the box.
+Results: `experiments/results/route-8b2u17/{seed,hug}-*.json`.

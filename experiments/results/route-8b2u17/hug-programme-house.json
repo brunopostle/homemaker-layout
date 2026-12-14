@@ -1,0 +1,1085 @@
+[
+ {
+  "seed": 0,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 22,
+    "raw_hard": 11,
+    "raw_pieces": 1,
+    "raw_access": 2,
+    "raw_fitness": 3.234483418392656e-09,
+    "fails": 21,
+    "hard": 10,
+    "pieces": 1,
+    "access": 2,
+    "fitness": 7.181324082876644e-09,
+    "circ": 40.91969520956778,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "access": 2,
+     "not adjacent to c": 1,
+     "width": 4,
+     "crinkliness": 1,
+     "proportion": 2,
+     "corridor too wide": 1,
+     "level N not connected": 1,
+     "level N no outside space": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 2 rooms; 3 runs, 4/4 reached"
+    ],
+    "raw_fails": 25,
+    "raw_hard": 16,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 2.848666762938151e-10,
+    "fails": 17,
+    "hard": 11,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 1.0874267611968622e-07,
+    "circ": 62.4181895050322,
+    "fam": {
+     "superfluous circulation": 3,
+     "width": 1,
+     "crinkliness": 2,
+     "proportion": 1,
+     "corridor too wide": 1,
+     "level N no outside space": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.566492085
+ },
+ {
+  "seed": 1,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 26,
+    "raw_hard": 16,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 2.707767341393857e-10,
+    "fails": 9,
+    "hard": 5,
+    "pieces": 1,
+    "access": 1,
+    "fitness": 4.595963364347127e-05,
+    "circ": 22.407499134012347,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 2,
+     "not adjacent to c": 1,
+     "access": 1,
+     "not adjacent to bN": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 1 rooms; 3 runs, 3/3 reached"
+    ],
+    "raw_fails": 27,
+    "raw_hard": 16,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 1.1405312727434312e-10,
+    "fails": 11,
+    "hard": 5,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 1.1051597720910334e-05,
+    "circ": 35.12607638252969,
+    "fam": {
+     "width": 2,
+     "crinkliness": 2,
+     "superfluous circulation": 3,
+     "not adjacent to bN": 1,
+     "size": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.692896272
+ },
+ {
+  "seed": 2,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 13,
+    "raw_hard": 5,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 1.4133785235220385e-06,
+    "fails": 10,
+    "hard": 4,
+    "pieces": 1,
+    "access": 1,
+    "fitness": 2.0101106558785537e-05,
+    "circ": 13.617186284836233,
+    "fam": {
+     "N inaccessible usable space": 2,
+     "width": 2,
+     "crinkliness": 1,
+     "access": 1,
+     "size": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 0 rooms; 2 runs, 2/2 reached",
+     "1: 1 pieces, 1 rooms; 0 runs, 0/2 reached, unreachable ['ll', 'piece0']"
+    ],
+    "raw_fails": 21,
+    "raw_hard": 11,
+    "raw_pieces": 0,
+    "raw_access": 1,
+    "raw_fitness": 4.3309592330328285e-09,
+    "fails": 19,
+    "hard": 10,
+    "pieces": 0,
+    "access": 1,
+    "fitness": 3.112778434828982e-08,
+    "circ": 28.955351438125387,
+    "fam": {
+     "superfluous circulation": 2,
+     "size": 2,
+     "crinkliness": 3,
+     "width": 2,
+     "N inaccessible usable space": 1,
+     "access": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.3946144719999998
+ },
+ {
+  "seed": 3,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 22,
+    "raw_hard": 10,
+    "raw_pieces": 0,
+    "raw_access": 2,
+    "raw_fitness": 2.2281847970664763e-09,
+    "fails": 17,
+    "hard": 10,
+    "pieces": 0,
+    "access": 2,
+    "fitness": 1.2257040251817645e-07,
+    "circ": 39.849655730825695,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 1,
+     "access": 2,
+     "not adjacent to bN": 1,
+     "proportion": 1,
+     "width": 2,
+     "superfluous circulation": 1,
+     "corridor too wide": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to bN": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 1 pieces, 2 rooms; 2 runs, 3/3 reached"
+    ],
+    "raw_fails": 23,
+    "raw_hard": 8,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 9.748104035934624e-10,
+    "fails": 19,
+    "hard": 8,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 2.589100851517624e-08,
+    "circ": 58.25025691186866,
+    "fam": {
+     "not adjacent to bN": 1,
+     "proportion": 3,
+     "size": 1,
+     "width": 3,
+     "crinkliness": 2,
+     "corridor too wide": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.4389257159999995
+ },
+ {
+  "seed": 4,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 30,
+    "raw_hard": 15,
+    "raw_pieces": 0,
+    "raw_access": 2,
+    "raw_fitness": 9.121056659110345e-12,
+    "fails": 26,
+    "hard": 14,
+    "pieces": 0,
+    "access": 2,
+    "fitness": 2.4411648163781913e-10,
+    "circ": 41.98456857694693,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 3,
+     "not adjacent to c": 1,
+     "access": 2,
+     "proportion": 2,
+     "crinkliness": 2,
+     "not adjacent to bN": 1,
+     "corridor too wide": 1,
+     "size": 1,
+     "missing bN: would need adjacency to c": 1,
+     "missing bN: would need proportion check": 1,
+     "missing bN: would need size check": 1,
+     "missing required space: bN": 2,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 1 pieces, 2 rooms; 2 runs, 3/3 reached"
+    ],
+    "raw_fails": 37,
+    "raw_hard": 16,
+    "raw_pieces": 0,
+    "raw_access": 2,
+    "raw_fitness": 8.413848737837283e-14,
+    "fails": 35,
+    "hard": 16,
+    "pieces": 0,
+    "access": 2,
+    "fitness": 5.130776656321073e-13,
+    "circ": 49.600001044304506,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 6,
+     "crinkliness": 6,
+     "not adjacent to c": 1,
+     "access": 2,
+     "size": 1,
+     "superfluous circulation": 1,
+     "proportion": 2,
+     "corridor too wide": 1,
+     "not adjacent to bN": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to bN": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.594703184
+ },
+ {
+  "seed": 5,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 20,
+    "raw_hard": 10,
+    "raw_pieces": 0,
+    "raw_access": 2,
+    "raw_fitness": 1.0028580709882519e-08,
+    "fails": 18,
+    "hard": 10,
+    "pieces": 0,
+    "access": 2,
+    "fitness": 6.713723352762381e-08,
+    "circ": 34.936759270788144,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 2,
+     "not adjacent to c": 1,
+     "access": 2,
+     "not adjacent to bN": 1,
+     "proportion": 1,
+     "crinkliness": 1,
+     "superfluous circulation": 1,
+     "corridor too wide": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to bN": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 1 pieces, 2 rooms; 2 runs, 3/3 reached"
+    ],
+    "raw_fails": 22,
+    "raw_hard": 10,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 2.012841034976078e-09,
+    "fails": 19,
+    "hard": 9,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 2.5912308243972716e-08,
+    "circ": 50.37855082664329,
+    "fam": {
+     "width": 2,
+     "proportion": 2,
+     "size": 1,
+     "crinkliness": 3,
+     "superfluous circulation": 1,
+     "not adjacent to bN": 1,
+     "corridor too wide": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.5816199529999997
+ },
+ {
+  "seed": 6,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 15,
+    "raw_hard": 6,
+    "raw_pieces": 1,
+    "raw_access": 2,
+    "raw_fitness": 5.840010610347795e-07,
+    "fails": 15,
+    "hard": 6,
+    "pieces": 1,
+    "access": 2,
+    "fitness": 7.597989710201556e-07,
+    "circ": 21.511176168231273,
+    "fam": {
+     "N inaccessible usable space": 2,
+     "crinkliness": 2,
+     "width": 3,
+     "not adjacent to c": 2,
+     "access": 2,
+     "proportion": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 1 rooms; 2 runs, 3/3 reached",
+     "1: 1 pieces, 1 rooms; 0 runs, 1/2 reached, unreachable ['lr']"
+    ],
+    "raw_fails": 23,
+    "raw_hard": 14,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 2.2484286116548613e-09,
+    "fails": 19,
+    "hard": 11,
+    "pieces": 0,
+    "access": 1,
+    "fitness": 4.1442087672230036e-08,
+    "circ": 31.440540156714214,
+    "fam": {
+     "crinkliness": 3,
+     "width": 1,
+     "size": 1,
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 1,
+     "access": 1,
+     "proportion": 1,
+     "level N no outside space": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1,
+     "too many spaces: bN (found N, expected N)": 1
+    }
+   }
+  },
+  "cpu": 2.4654252959999994
+ },
+ {
+  "seed": 7,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 11,
+    "raw_hard": 3,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 8.194978380125478e-06,
+    "fails": 11,
+    "hard": 3,
+    "pieces": 1,
+    "access": 1,
+    "fitness": 8.47814229115199e-06,
+    "circ": 34.59571471589379,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "access": 1,
+     "width": 3,
+     "crinkliness": 1,
+     "proportion": 1,
+     "corridor too wide": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 1 rooms; 3 runs, 3/3 reached"
+    ],
+    "raw_fails": 20,
+    "raw_hard": 9,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 1.2850210434340369e-08,
+    "fails": 18,
+    "hard": 9,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 6.704797713527773e-08,
+    "circ": 44.41045726806419,
+    "fam": {
+     "size": 1,
+     "crinkliness": 3,
+     "width": 2,
+     "superfluous circulation": 1,
+     "proportion": 1,
+     "corridor too wide": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1,
+     "too many spaces: tN (found N, expected N)": 1
+    }
+   }
+  },
+  "cpu": 2.488936174
+ },
+ {
+  "seed": 8,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 20,
+    "raw_hard": 10,
+    "raw_pieces": 0,
+    "raw_access": 2,
+    "raw_fitness": 2.0665808327746078e-08,
+    "fails": 20,
+    "hard": 10,
+    "pieces": 0,
+    "access": 2,
+    "fitness": 2.3314163053737936e-08,
+    "circ": 16.858895831461933,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 3,
+     "superfluous circulation": 1,
+     "not adjacent to bN": 1,
+     "access": 2,
+     "crinkliness": 2,
+     "proportion": 2,
+     "not adjacent to c": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to bN": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 1 pieces, 2 rooms; 2 runs, 3/3 reached"
+    ],
+    "raw_fails": 24,
+    "raw_hard": 13,
+    "raw_pieces": 1,
+    "raw_access": 0,
+    "raw_fitness": 1.04375991963557e-09,
+    "fails": 23,
+    "hard": 12,
+    "pieces": 1,
+    "access": 0,
+    "fitness": 2.464165848311944e-09,
+    "circ": 25.627791726332518,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 3,
+     "crinkliness": 4,
+     "superfluous circulation": 1,
+     "proportion": 2,
+     "size": 1,
+     "not adjacent to bN": 1,
+     "level N not connected": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1,
+     "too many spaces: bN (found N, expected N)": 1
+    }
+   }
+  },
+  "cpu": 2.442175443
+ },
+ {
+  "seed": 9,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 20,
+    "raw_hard": 10,
+    "raw_pieces": 1,
+    "raw_access": 2,
+    "raw_fitness": 1.2903427172538797e-08,
+    "fails": 18,
+    "hard": 10,
+    "pieces": 1,
+    "access": 2,
+    "fitness": 5.66605013114863e-08,
+    "circ": 18.632994550489258,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 2,
+     "not adjacent to bN": 1,
+     "access": 2,
+     "proportion": 2,
+     "not adjacent to c": 1,
+     "crinkliness": 1,
+     "level N not connected": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to bN": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 2 rooms; 3 runs, 4/4 reached"
+    ],
+    "raw_fails": 31,
+    "raw_hard": 15,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 4.907109389901738e-12,
+    "fails": 29,
+    "hard": 15,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 2.1795892663025585e-11,
+    "circ": 43.340388816257416,
+    "fam": {
+     "superfluous circulation": 2,
+     "width": 5,
+     "crinkliness": 5,
+     "size": 1,
+     "proportion": 2,
+     "not adjacent to bN": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.513947582
+ },
+ {
+  "seed": 10,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 24,
+    "raw_hard": 13,
+    "raw_pieces": 0,
+    "raw_access": 3,
+    "raw_fitness": 4.683533537476726e-10,
+    "fails": 24,
+    "hard": 13,
+    "pieces": 0,
+    "access": 3,
+    "fitness": 5.338811181677304e-10,
+    "circ": 35.85477109421641,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 3,
+     "access": 3,
+     "width": 3,
+     "crinkliness": 1,
+     "proportion": 2,
+     "superfluous circulation": 1,
+     "corridor too wide": 1,
+     "not adjacent to bN": 1,
+     "level N no outside space": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 1 pieces, 3 rooms; 3 runs, 4/4 reached"
+    ],
+    "raw_fails": 37,
+    "raw_hard": 21,
+    "raw_pieces": 2,
+    "raw_access": 2,
+    "raw_fitness": 7.701604270118929e-14,
+    "fails": 19,
+    "hard": 10,
+    "pieces": 1,
+    "access": 0,
+    "fitness": 3.253101196385928e-08,
+    "circ": 48.33702278088137,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "not adjacent to bN": 2,
+     "crinkliness": 3,
+     "superfluous circulation": 3,
+     "width": 2,
+     "size": 1,
+     "proportion": 1,
+     "corridor too wide": 1,
+     "level N no outside space": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1,
+     "too many spaces: tN (found N, expected N)": 1
+    }
+   }
+  },
+  "cpu": 2.429596019
+ },
+ {
+  "seed": 11,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 21,
+    "raw_hard": 11,
+    "raw_pieces": 0,
+    "raw_access": 2,
+    "raw_fitness": 6.5820618093821055e-09,
+    "fails": 19,
+    "hard": 11,
+    "pieces": 0,
+    "access": 2,
+    "fitness": 3.728802853738964e-08,
+    "circ": 33.046997294357645,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 2,
+     "not adjacent to c": 2,
+     "access": 2,
+     "crinkliness": 1,
+     "proportion": 1,
+     "superfluous circulation": 1,
+     "not adjacent to bN": 1,
+     "corridor too wide": 1,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 1 pieces, 2 rooms; 2 runs, 3/3 reached"
+    ],
+    "raw_fails": 15,
+    "raw_hard": 5,
+    "raw_pieces": 1,
+    "raw_access": 0,
+    "raw_fitness": 4.4242984533544944e-07,
+    "fails": 13,
+    "hard": 5,
+    "pieces": 1,
+    "access": 0,
+    "fitness": 2.598242290604803e-06,
+    "circ": 38.70255188149772,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 2,
+     "crinkliness": 2,
+     "size": 1,
+     "proportion": 1,
+     "superfluous circulation": 1,
+     "corridor too wide": 1,
+     "not adjacent to bN": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.3973886029999996
+ },
+ {
+  "seed": 12,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 37,
+    "raw_hard": 20,
+    "raw_pieces": 1,
+    "raw_access": 2,
+    "raw_fitness": 1.3035478224894424e-13,
+    "fails": 30,
+    "hard": 14,
+    "pieces": 1,
+    "access": 2,
+    "fitness": 1.6554411272060518e-11,
+    "circ": 41.98052261153413,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 1,
+     "access": 2,
+     "proportion": 3,
+     "size": 1,
+     "width": 5,
+     "crinkliness": 3,
+     "corridor too wide": 1,
+     "level N not connected": 1,
+     "missing bN: would need adjacency to c": 1,
+     "missing bN: would need proportion check": 1,
+     "missing bN: would need size check": 1,
+     "missing required space: bN": 2,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 2 rooms; 5 runs, 4/4 reached"
+    ],
+    "raw_fails": 36,
+    "raw_hard": 19,
+    "raw_pieces": 0,
+    "raw_access": 1,
+    "raw_fitness": 2.0416364226232793e-13,
+    "fails": 29,
+    "hard": 14,
+    "pieces": 0,
+    "access": 1,
+    "fitness": 3.024958309563853e-11,
+    "circ": 49.40782660429699,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 1,
+     "access": 1,
+     "proportion": 3,
+     "size": 1,
+     "width": 4,
+     "crinkliness": 4,
+     "corridor too wide": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.287779366999999
+ },
+ {
+  "seed": 13,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 26,
+    "raw_hard": 15,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 2.420475473831747e-10,
+    "fails": 25,
+    "hard": 15,
+    "pieces": 1,
+    "access": 1,
+    "fitness": 5.19316304887216e-10,
+    "circ": 42.35650748228639,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "width": 4,
+     "not adjacent to bN": 1,
+     "access": 1,
+     "proportion": 2,
+     "crinkliness": 1,
+     "corridor too wide": 1,
+     "level N not connected": 1,
+     "level N no outside space": 1,
+     "missing required space: tN": 4,
+     "missing tN: would need adjacency to bN": 1,
+     "missing tN: would need proportion check": 2,
+     "missing tN: would need size check": 2,
+     "missing tN: would need adjacency to c": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 1 rooms; 2 runs, 3/3 reached"
+    ],
+    "raw_fails": 29,
+    "raw_hard": 14,
+    "raw_pieces": 0,
+    "raw_access": 0,
+    "raw_fitness": 1.5770541462016735e-11,
+    "fails": 27,
+    "hard": 13,
+    "pieces": 0,
+    "access": 0,
+    "fitness": 8.023122053512838e-11,
+    "circ": 60.77331812724915,
+    "fam": {
+     "width": 5,
+     "crinkliness": 3,
+     "proportion": 3,
+     "size": 1,
+     "corridor too wide": 1,
+     "level N no outside space": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "missing required space: tN": 2,
+     "missing tN: would need adjacency to c": 1,
+     "missing tN: would need proportion check": 1,
+     "missing tN: would need size check": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.2648846120000012
+ },
+ {
+  "seed": 14,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 21,
+    "raw_hard": 10,
+    "raw_pieces": 1,
+    "raw_access": 2,
+    "raw_fitness": 4.723513643252954e-09,
+    "fails": 12,
+    "hard": 4,
+    "pieces": 1,
+    "access": 2,
+    "fitness": 3.4663283412527067e-06,
+    "circ": 35.61168838422975,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 1,
+     "access": 2,
+     "size": 2,
+     "proportion": 1,
+     "crinkliness": 1,
+     "corridor too wide": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 2 rooms; 4 runs, 4/4 reached"
+    ],
+    "raw_fails": 28,
+    "raw_hard": 12,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 3.439812491818515e-11,
+    "fails": 28,
+    "hard": 12,
+    "pieces": 1,
+    "access": 1,
+    "fitness": 4.78531834469026e-11,
+    "circ": 48.906121825168455,
+    "fam": {
+     "N inaccessible usable space": 1,
+     "crinkliness": 5,
+     "size": 2,
+     "width": 5,
+     "not adjacent to c": 1,
+     "access": 1,
+     "superfluous circulation": 1,
+     "corridor too wide": 1,
+     "proportion": 1,
+     "level N no outside space": 1,
+     "level N not connected": 1,
+     "missing lN: would need adjacency to c": 1,
+     "missing lN: would need proportion check": 1,
+     "missing lN: would need size check": 1,
+     "missing lN: would need to be on level N": 1,
+     "missing required space: lN": 2,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.562766934999999
+ },
+ {
+  "seed": 15,
+  "arms": {
+   "today": {
+    "notes": [],
+    "raw_fails": 12,
+    "raw_hard": 5,
+    "raw_pieces": 1,
+    "raw_access": 1,
+    "raw_fitness": 3.744095679065152e-06,
+    "fails": 9,
+    "hard": 4,
+    "pieces": 1,
+    "access": 1,
+    "fitness": 4.0026047419833325e-05,
+    "circ": 13.525732688212592,
+    "fam": {
+     "N inaccessible usable space": 2,
+     "width": 1,
+     "crinkliness": 1,
+     "access": 1,
+     "size": 1,
+     "level N not connected": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   },
+   "hug": {
+    "notes": [
+     "0: 2 pieces, 0 rooms; 1 runs, 2/2 reached",
+     "1: 1 pieces, 1 rooms; 0 runs, 0/2 reached, unreachable ['ll', 'piece0']"
+    ],
+    "raw_fails": 13,
+    "raw_hard": 5,
+    "raw_pieces": 0,
+    "raw_access": 1,
+    "raw_fitness": 2.089288231001891e-06,
+    "fails": 10,
+    "hard": 5,
+    "pieces": 0,
+    "access": 1,
+    "fitness": 2.1026785362294202e-05,
+    "circ": 18.84704014126005,
+    "fam": {
+     "superfluous circulation": 1,
+     "crinkliness": 2,
+     "not adjacent to bN": 1,
+     "width": 1,
+     "N inaccessible usable space": 1,
+     "not adjacent to c": 1,
+     "access": 1,
+     "staircase volume": 1,
+     "too few stairs (N, min N)": 1
+    }
+   }
+  },
+  "cpu": 2.318032604999999
+ }
+]
