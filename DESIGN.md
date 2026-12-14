@@ -24967,3 +24967,71 @@ rooms than the hard fail is worth. That points away from repairing a finished de
 the search never settling there: construction that seeds one connected corridor (`8b2u.17` routed
 circulation, `8b2u.18` min-cut seeds) or the comparator's handling of the hard fail early in a run.
 Nothing here is worth building into `operators.py`, and no A/B is warranted.
+
+### 39.292 Routed circulation on finished designs: the router joins, the rooms pay (`homemaker-py-8b2u.17`)
+
+§39.291 pointed away from repairing a stub locally and towards routing. `8b2u.17` asks the
+circuit-layout question: with the rooms where they are, can a router lay a corridor that reaches
+every one, and what does it cost? `experiments/diag_8b2u17_route.py` answers it on the same 32
+`--adjacency-as-scored` A/B designs as §39.290-§39.291 (one harbor design, `asscored-s7`, has a
+non-axial cut and cannot be made native; 31 measured), objective `5e995639+orth`.
+
+**The router.** Each storey of the design as a NATIVE tree (`dom_v2.to_native`) is rasterised in
+its frame at 0.3 m. A 2.4 m square brush is routed by Dijkstra with a bend penalty (Lee's maze
+router, weighted: existing `C`/`E` 0, a room 1, `O` 3, a stair or anything off the plot
+impassable, as is a cell whose cut the next storey would inherit or that inherits one). The
+terminals are joined nearest first to a growing tree (Takahashi-Matsuyama Steiner heuristic).
+Each straight run is a frame rectangle, carved into every cell it crosses by guillotine cuts (a
+gap under 1 m to a wall joins the corridor, an overhang under 1 m is dropped). An upper-storey
+cell whose cut axis the storey below fixes cannot always take the strip; the router then routes
+round it. Children are re-tuned 80 evaluations against the parent re-tuned the same, as before.
+
+- `repair`: circulation kept; terminals are every `C`/`E` piece and every room failing `access`.
+- `erase`: every non-stair `C` retyped to its widest-walled room neighbour (the entrance cell
+  kept), then routed. `erased` is that tree before routing.
+
+Three defects in the first version, each found by comparing the router's own claim ("5/5
+reached") with the scorer's count, are worth recording because each made the router look worse
+than it is: the "serves" test counted cells of overlap (a 2 x 2 corner, a 0.6 m wall, passed for
+a door) where a door needs 1.2 m along one line; runs overhanging a wall by 0.1-0.4 m carved
+slivers of 0.1-1.3 m2; and a join made through a PUBLIC room (circulation to the scorer, §39.285)
+vanished when the scorer's collapse moved that room's label to another cell. Routing now treats
+only `C`/`E` as circulation. `--self-test` (split a connected design with a `C` -> `O`, require
+the router to rejoin it) passed before and after; it could not catch any of the three, which
+all needed a real stub.
+
+| programme | arm | children | fails vs re-tuned parent, median | hard, median | pieces | access | corridor m2, median | scores higher |
+|---|---|---|---|---|---|---|---|---|
+| harbor-house (15) | repair | 15 | +12 (min -8) | +9 | 7 -> 3 | 105 -> 15 | +64.5 | 1 |
+| | erased | 15 | +35 | +20 | +2 | +227 | -169 | 0 |
+| | erase | 15 | +35 | +14 | +2 | -11 | -54 | 0 |
+| health-centre (16) | repair | 15 | +33 (min +18) | +23 | 39 -> 13 | 22 -> 13 | +58.5 | 0 |
+| | erased | 16 | +16.5 | +11 | -4 | +89 | -21 | 0 |
+| | erase | 16 | +36 | +20 | -19 | -5 | +62 | 0 |
+
+**The router does what it was built to do.** `repair` clears 90 of harbor-house's 105 `access`
+fails, 92 `not adjacent to c` and 17 `inaccessible usable space`; on health-centre it takes the
+storeys from 39 extra pieces to 13. `erase` recovers a circulation from rooms alone: harbor
+access is back to within 11 of the search's, with 54 m2 LESS corridor than the search laid.
+
+**And the rooms pay for it.** A finished design has no slack: the corridor comes out of rooms
+sized to their targets. The added hard fails are the same on both programmes -- `missing
+required space` (a room pushed under its size or proportion check, with its whole cascade of
+`missing X: would need ...`), `superfluous circulation` (36 harbor, 47 health: a run carved
+through several cells leaves `C` pieces the scorer judges spare), `dead end`, `narrow room` and
+the adjacencies of the rooms that went missing. On health-centre the corridor area triples (35
+-> 105 m2 median), so every child scores 1e-6 to 1e-16 of its parent.
+
+**One child of 30 is better outright**: harbor `bycode-s2`, 48 -> 40 fails, 13 -> 8 hard, all
+9 access fails cleared, score x290. It is the design whose rooms had the room: 54 m2 of new
+corridor and no room lost.
+
+**Reading.** The routing half of `8b2u.17` works; the "as a repair operator" half does not, for
+the reason §39.291 found for re-cutting: a corridor added to a converged design is paid in rooms,
+and 80 evaluations of ratio tuning cannot move the area back. What the router has that the
+re-cut did not is reach -- it joins pieces across the building and reaches orphans 15 m away --
+so the place for it is BEFORE the sizing: route on a constructed topology, then size the rooms
+to targets with the corridor in place (`_size_divisions_from_targets`, the seeders), and measure
+at zero budget against today's seeds, as `8b2u.18` proposes for min-cut. That is a seeding
+question and container work. Nothing goes into `operators.py` from this census, and no A/B.
+Results: `experiments/results/route-8b2u17/*.json`; logs `~/homemaker-route3-*.log`.
