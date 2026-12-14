@@ -24860,3 +24860,52 @@ with or without the switch.
 `HOMEMAKER_ADJACENCY_AS_SCORED` now defaults to `1`, and `--no-adjacency-as-scored` is the old
 search. It is a search knob, so the objective stamp does not move. The search config hash does.
 `flag_ab.py asscored`'s `bycode` arm is no longer the default search.
+
+### 39.290 A move that retires a stranded circulation stub: the census, a null (`homemaker-py-prfb`)
+
+§39.289 found every harbor-house design failing `level 0 not connected` holding one stranded `C`
+stub beside the main piece, and named a compound move as the lever: retire the stub and, in the
+same step, re-home the doors of the rooms it served. Before writing that move into `operators.py`,
+`experiments/diag_prfb_stub.py` priced it on the A/B's 32 artefacts. A stub is every non-stair
+circulation piece but the largest on a storey. Four arms, each child re-tuned as the search re-tunes
+one (`driver._evaluate`, 80 evaluations, parent ratios carried, leaf sharing, in-search collapse,
+adjacency as scored), against the parent re-tuned on the same budget:
+
+- `bridge`: today's joining move (`mutate_bridge_circulation`, cut strips, `O` cost 6, §39.277),
+  3 draws;
+- `retire`: every cell of one stub retyped to one neighbouring room code, each code tried;
+- `rehome`: `retire`, then each room that GAINED an `access` fail is joined to the main piece by
+  the bridge's own cheapest path and strip cut (the room treated as circulation while the path is
+  planned, then given its type back; whole cells retyped where no cut joins).
+
+Its `--self-test` splits a stub off a connected design and requires the census to find it and
+`retire` to clear it.
+
+| programme | arm | children | cleared a piece | fails vs re-tuned parent, median | best per design, median | joined and no worse |
+|---|---|---|---|---|---|---|
+| harbor-house (7 split) | bridge | 21 | 21 | +13 | +13 | 0 |
+| | retire | 22 | 22 | +6 | +6 | 0 |
+| | rehome | 22 | 19 | +8 | +6 | 0 |
+| health-centre (15 split) | bridge | 45 | 36 | +10 | +10 | 0 |
+| | retire | 110 | 62 | +7.5 | +3 | 0 |
+| | rehome | 91 | 79 | +22 | +10 | 0 |
+
+**No arm, on either programme, produced one child that joined a piece and was no worse**: 0 of 65
+on harbor-house, 0 of 246 on health-centre. Re-homing helps on three harbor-house designs (s1: +2
+against `retire`'s +6; s2: +2 against +4; s6: +4 against +11), and harbor's best-per-design median
+is the same +6 either way. On health-centre it is much worse than retiring alone: designs there
+hold two to four stubs, each orphan needs its own path, and the paths cross required rooms, so a
+child loses rooms (`missing required space` is most of its +22). On both programmes the stub's
+replacement costs crinkliness, `dead end` and `size` that the 80-evaluation re-tune does not win
+back.
+
+**Reading.** The stub is not a local optimum one compound move can step out of. It is the cheapest
+way the design has found to give a few rooms a door, and every alternative tried costs more fails
+than the hard fail it clears. That matches §39.267's bridge census (+3 at best on maple-court) and
+the retype table in §39.289. A move that pays would have to re-cut the rooms around the stub so a
+corridor reaches them, which is a topology change of several cuts, not a relabelling plus a strip.
+The census does not price that, and nothing here suggests building the move the bead describes.
+
+What it does not say: whether a search holding `rehome` as a move would keep the rare child that
+pays later in a run. With 0 of 311 children no worse at the moment of the move, the case for an A/B
+on the box is weak.

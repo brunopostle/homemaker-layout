@@ -229,6 +229,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | Divide and conquer: a wing solved on its own, or searched inside the frozen rest of the building | §39.165, §39.166 | loses exactly the relations across the cut; frozen search lost to whole-building search on 3 of 3 seeds at equal budget -- a repair tool for a finished design, not a route to one. Untested: frozen passes as a polish after a whole search |
 | A child budget that depends on the move; supporting a terrace without shrinking a room | §39.122 | both SET ASIDE unbuilt, not measured negative; the section says what would bring each back |
 | P1-fails' hard-fail lead over A0-fails | §39.220, §39.226 | resolved once (−1.25, MDD 1.09), did not reproduce at the sliver objective (68 vs 67 hard over 12 runs); read as noise |
+| Retire a stranded `C` stub and re-home its rooms' doors (also: retire alone, today's cut bridge) | §39.290 | census on 22 split designs, harbor-house and health-centre: 0 of 311 children joined a piece and were no worse than the re-tuned parent; best per design +6 (harbor), +3 to +10 (health) |
 
 ## Where the current state is
 
@@ -239,7 +240,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (394 of them, 24862 lines)
+## Every section of DESIGN.md (395 of them, 24911 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -684,4 +685,5 @@ below are the most recent work.
 - §39.286 · 24631-24673 · The `05efa03a+orth` health-centre sweep, read against §39.285 (`homemaker-py-tdh9`)
 - §39.287 · 24674-24728 · The search credits adjacency as the scorer does: `--adjacency-as-scored` (`homemaker-py-28nc`)
 - §39.288 · 24729-24781 · The `--adjacency-as-scored` A/B on health-centre: fewer fails, resolved (`homemaker-py-28nc`)
-- §39.289 · 24782-24862 · The `--adjacency-as-scored` A/B on harbor-house: no difference, and the predicted mechanism had nothing to act on (`homemaker-py-28nc`)
+- §39.289 · 24782-24863 · The `--adjacency-as-scored` A/B on harbor-house: no difference, and the predicted mechanism had nothing to act on (`homemaker-py-28nc`)
+- §39.290 · 24864-24911 · A move that retires a stranded circulation stub: the census, a null (`homemaker-py-prfb`)
