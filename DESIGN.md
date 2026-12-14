@@ -24778,3 +24778,54 @@ street. `flag_ab.py asscored --programme harbor-house --seeds 8 --slots 8`, 500k
 carried health-centre (public rooms, the street door) is absent. What remains is a store's `c` met
 through a kitchen or living room, which is a looser credit. So fewer `not adjacent to c` on the six
 service rooms, and nothing else that N=8 can see. A resolved loss would keep the default off.
+
+### 39.289 The `--adjacency-as-scored` A/B on harbor-house: no difference, and the predicted mechanism had nothing to act on (`homemaker-py-28nc`)
+
+`flag_ab.py asscored --programme harbor-house --seeds 8 --slots 8`, objective `5e995639+orth`,
+search `5e995639`, 500k a run, two waves, 2026-12-12 to 2026-12-13 20:02. Rows in
+`experiments/results/asscored_ab.tsv`, report at the end of `~/homemaker-asscored-harbor-ab.log`.
+
+| seed | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| fails, by code | 53 | 42 | 48 | 50 | 45 | 46 | 50 | 41 | 46.88 |
+| fails, as scored | 51 | 48 | 45 | 52 | 49 | 33 | 48 | 49 | 46.88 |
+| hard, by code | 16 | 11 | 13 | 11 | 14 | 10 | 14 | 10 | 12.38 |
+| hard, as scored | 18 | 11 | 13 | 14 | 16 | 8 | 12 | 17 | 13.62 |
+
+Fails: 4W/4L, mean difference 0.0, MDD 5.5, so nothing resolved. Hard fails: 2W/4L/2T, p=0.27.
+Score: higher as scored in 5 of 8, p=0.35. (`ab_report` prints the score's W/L from the by-code
+side, since lower is better there. Read "3W/5L (for asscored)" as as-scored higher in 5.) Runs take
+10% longer (46,200 s to 51,100 s mean, 0W/8L, p=0.005), the same cost §39.288 found.
+
+**Against the expectation written in §39.288** (no resolved difference in total, and fewer
+`not adjacent to c` on the six service rooms): the total held. The mechanism had nothing to act on.
+`ws1`, `la1`, `st1`, `me1`, `st2` and `ut1` fail `not adjacent to c` **in no run of either arm**.
+The search already meets them by code. The 63 against 60 `not adjacent to c` are all on rooms the
+switch does not touch (`r` 15/19, `t` 15/15, `m` 11/5, `n` 6/9, `wc` 5/7, `k1` 5/1, and four
+others). Family totals over the 8 runs, by code against as scored:
+
+| family | by code | as scored |
+|---|---|---|
+| crinkliness | 129 | 119 |
+| `not adjacent to c` | 63 | 60 |
+| `access` | 58 | 59 |
+| size + proportion + width | 67 | 69 |
+| `not adjacent to` a room | 7 | 17 |
+| `level 0 not connected` | 1 | 6 |
+| `inaccessible usable space` | 13 | 15 |
+| `not adjacent to o` | 3 | 0 |
+| stairs (`too few`, `staircase volume`) | 13 | 12 |
+
+**The one signal worth naming is `level 0 not connected`**, a hard fail: it appears in 6 as-scored
+runs against 1 by code. The pairs are 5 discordant, all against the switch (seeds 0, 1, 2, 4, 6).
+A two-sided sign test on that gives p=0.0625, and `ab_report` would mark 5 pairs as unable to reach
+0.05. So it is not a resolved loss by the rule set in §39.288, but it is a consistent direction on a
+hard fail. `not adjacent to` a room (7 to 17, mostly `n`/`t` pairs, the en-suites) leans the same
+way. No mechanism has been found: harbor-house has no public room and no `street`, so the switch
+reaches it only through a service room's `c`, and those were already met. The likeliest reading is
+noise from a collapse that now moves labels the old one left alone. That is a guess, not a
+measurement.
+
+**Verdict**: no resolved loss, so by the rule written before the run the default may go on. The
+`level 0 not connected` lean and the 10-15% time cost are the two things that decision trades
+against health-centre's resolved 3.9-fail gain.
