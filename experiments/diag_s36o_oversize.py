@@ -148,7 +148,7 @@ def one(args) -> dict:
         area = geometry.area(lf)
         req = (fit._programme or {}).get(lf.type)
         rooms.append({"fail": f, "type": lf.type, "area": round(area, 2),
-                      "target": round(tgt, 2), "ratio": round(area / tgt, 3),
+                      "target": round(tgt, 2), "ratio": area / tgt,
                       "usage": getattr(req, "usage", None)})
     return {"path": str(p.relative_to(REPO)), "prog": prog, "score": score,
             "n_fails": len(fails), "rooms": rooms}

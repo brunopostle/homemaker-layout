@@ -25151,3 +25151,53 @@ yard, and above it a void. That is a race question, and the owner's to rule on f
    rooms mean, which the owner has ruled against for search structure.
 3. How hard: one more fail at 2x (`over2`) or one per extra target (`per-target`)? The
    second is steep: up to 126 extra fails on one old harbor design.
+
+### 39.295 Owner's ruling: a room at twice its size target fails `oversized` (`homemaker-py-s36o`)
+
+The owner, 2026-12-14, on §39.294's questions: **yes, one more fail at 2x, for every room.**
+Built as:
+
+- `Fitness.size_target(leaf)` is the `(target, sigma)` `quality_size` scores against (k x
+  target for a shared leaf, the sum for a fused one), split out so the two cannot drift;
+- `Fitness.is_oversized(leaf)`: a programme room whose area is at least
+  `size_oversize_ratio` (new conf key, default 2.0, `false` turns it off) times its target;
+- `evaluate_leaf` adds `L/id oversized` **only inside the `size` fail branch**. A programme
+  that declares a tolerance wide enough to pass 2x keeps it, and the shape-curve pre-filter,
+  which reads the size window, stays exact (an oversized room is already outside it);
+- the fail is SOFT (a ratio move cures it), in `_SOFT_FAIL_MARKERS`;
+- under the `P` aggregations, which credit no room fail through the building's power, it
+  halves the room's vote, as a missed adjacency does.
+
+Circulation and outside space are never asked. The in-search collapse still ranks labels by the
+size factor alone; that ranking is unchanged by a rule that only fires when size has already
+failed. `tests/test_oversized.py` pins the winner's two fails, with three controls: the rule
+off (two fewer fails, score x4), the ratio as threshold (none at 8x, `st2` alone at 6x), and no
+fail where `size` passes.
+
+**Priced on every committed design, then verified.** `diag_s36o_oversize.py` was run again with
+the rule landed (`census-ruled.json`). Every one of the 1,968 designs gains exactly the fails the
+census predicted, and its score moves by exactly 0.5 per fail. The first pass showed three
+mismatches. All three were the census tool rounding a 1.9996x room to 2.000, not the scorer. So
+§39.294's maple-court figure is 2,607 fails added, not 2,610.
+
+| programme | designs hit | fails added | most on one | best committed design |
+|---|---|---|---|---|
+| harbor-house | 302 / 381 | 1060 | 14 | unchanged, 13 fails |
+| maple-court | 491 / 543 | 2607 | 15 | unchanged, 16 -> 17 |
+| health-centre | 96 / 268 | 162 | 5 | unchanged, 8 |
+| programme-house | 26 / 776 | 31 | 3 | unchanged, 0 |
+
+The §39.257 harbor-house winner goes from 16 fails to 18.
+
+One test moved: `test_the_narrowing_reaches_a_real_corpus_seed` compares total fails on four
+unsized maple-court seeds with and without the outside-adjacency narrowing (q4t). Before the
+rule both arms had 816 fails. After it the narrowed arm holds one more room past 2x (51 against
+50), and the total check failed, 867 > 866. The narrowing moves rooms, which changes which ones
+swell in a seed nobody has sized. The test now leaves `oversized` out of its total; its
+adjacency direction (9 -> 3) is unchanged.
+
+**What the next harbor-house race should show** (written before one runs; none is launched):
+the winner holds no room at 2x its target; the north strip's 100 m^2 surplus becomes another
+room's area, yard, or circulation, and is not hidden in one service room; the winner's fail
+count is within two of §39.257's 16. If instead the plant room shrinks only to just under 2x
+(50 m^2), the rule has bought a cosmetic change and the excess-area question is open again.

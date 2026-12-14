@@ -130,6 +130,7 @@ _SOFT_FAIL_MARKERS = (
     " perpendicular",
     " proportion",
     " size",
+    " oversized",       # §39.295 -- a room at 2x its size target or more
     " width",
     " crinkliness",
     " access",
@@ -449,6 +450,10 @@ CONF_DEFAULTS: dict = {
     # `sliver_width`, does not count as the room: it is scored as missing, and
     # `operators.mutate_remove_token` gives its cell away. `false` turns it off.
     "token_fraction": 0.25,
+    # Owner's ruling, 2026-12-14 (DESIGN.md §39.295): a room at this multiple
+    # of its size target or more fails `oversized` on top of `size`. `false`
+    # turns it off.
+    "size_oversize_ratio": 2.0,
     # §39.37 (homemaker-py-2f1): `None` means rooms have NO width requirement.
     # A leaf's area, narrowest width and aspect satisfy A = w^2 * r, so any two
     # fix the third: over 532 corpus leaves w^2*aspect/area has median 0.9929
@@ -1713,14 +1718,17 @@ class Fitness:
         aspect = geometry.usable_aspect(leaf)
         return _clipped_gaussian(aspect, params[0], params[1], "below")
 
-    def quality_size(self, leaf: Node) -> float:
+    def size_target(self, leaf: Node) -> "tuple[float, float] | None":
+        """The ``(target, sigma)`` a leaf's size is scored against, or ``None``
+        where size is not asked (outside space; circulation unless
+        ``size_circulation`` is set)."""
         t0 = _generic_class(leaf)
         if t0 in ("o", "s"):
-            return 1.0
+            return None
         if t0 == "c":
             params = self.conf("size_circulation")
             if params is None:
-                return 1.0          # no size requirement -- §39.23
+                return None         # no size requirement -- §39.23
         else:
             params = self.get_space_params(leaf.type, "size")
         target, sigma = params[0], params[1]
@@ -1746,7 +1754,28 @@ class Fitness:
                 # and a live co_type (construction never stamps both).
                 co_params = self.get_space_params(co_type, "size")
                 target, sigma = target + co_params[0], sigma + co_params[1]
-        return gaussian(geometry.area(leaf), 1.0, target, sigma)
+        return target, sigma
+
+    def quality_size(self, leaf: Node) -> float:
+        ts = self.size_target(leaf)
+        if ts is None:
+            return 1.0
+        return gaussian(geometry.area(leaf), 1.0, ts[0], ts[1])
+
+    def is_oversized(self, leaf: Node) -> bool:
+        """Owner's ruling, 2026-12-14 (DESIGN.md §39.295): a programme room at
+        ``size_oversize_ratio`` times its size target or more fails
+        ``oversized`` as well as ``size`` -- only where it fails ``size``, so a
+        programme that declares a tolerance wide enough to pass 2x keeps it,
+        and the shape-curve pre-filter (which reads the size window) stays
+        exact. Before it, a plant room of 125.6 m^2
+        (target 25) carried the same one fail as one of 34 m^2. Every room,
+        whatever its usage; circulation and outside space are not asked."""
+        ratio = self.conf("size_oversize_ratio")
+        if not ratio or _generic_class(leaf) in ("c", "o", "s"):
+            return False
+        ts = self.size_target(leaf)
+        return ts is not None and ts[0] > 0 and geometry.area(leaf) >= ratio * ts[0]
 
     def _lobby(self, G: nx.Graph) -> "Node | None":
         """The ground storey's lobby: the circulation cell that meets the
@@ -2059,6 +2088,8 @@ class Fitness:
         f = self.quality_size(leaf)
         if f < FAIL_THRESHOLD:
             fail(f"{level_id}/{lid} size")
+            if self.is_oversized(leaf):
+                fail(f"{level_id}/{lid} oversized")
         factors["size"] = f
         quality *= f
 
@@ -3228,6 +3259,8 @@ class Fitness:
                 continue
             m = self._CELL_FAIL.match(f)
             if m and (int(m[1]), m[2]) in by_cell and by_cell[int(m[1]), m[2]].type in rooms:
+                if m[3] == "oversized":   # no factor carries it: x0.5 on the vote
+                    adj_miss[int(m[1]), m[2]] = adj_miss.get((int(m[1]), m[2]), 0) + 1
                 continue
             if f.startswith("missing"):
                 continue

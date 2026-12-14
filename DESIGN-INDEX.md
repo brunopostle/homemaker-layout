@@ -189,6 +189,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | Choose the search configuration that gives the better ultimate result: `--guard-connection=pieces` with the cut bridge (`--bridge-circulation --bridge-cut --bridge-outside-cost 6`) are the defaults, on §39.276's two-by-two (2026-12-05) | §39.277 |
 | Health-centre brief redone: an entrance lobby room `lb1` with `street`, `c` and `rc1` adjacency (a ground room that meets `street` is a front door); reception a staff workspace; clinical rooms beside waiting; a nurse room and an accessible WC; no store reached through a public room (new usage `public`); `ao1`-`rc1`, `mo1`-`ao1` (2026-12-07) | §39.280 |
 | A public room (waiting room, entrance lobby) is general circulation: it joins pieces, gives access and meets `adjacency: c`, and is scored as a room otherwise; still no store reached through it (2026-12-09) | §39.285 |
+| A room at twice its size target or more fails `oversized` on top of `size`, every room whatever its usage, only where `size` already fails (2026-12-14) | §39.295 |
 | "We want to do the right thing; chasing scores is of no value if they depend on flawed logic" | `CLAUDE.md`, applied throughout §39 |
 
 ## Measured and negative: read before proposing again
@@ -243,7 +244,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (399 of them, 25153 lines)
+## Every section of DESIGN.md (400 of them, 25203 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -693,4 +694,5 @@ below are the most recent work.
 - §39.291 · 24913-24970 · Re-cutting the rooms round a stranded stub: the census, a second null (`homemaker-py-prfb`)
 - §39.292 · 24971-25038 · Routed circulation on finished designs: the router joins, the rooms pay (`homemaker-py-8b2u.17`)
 - §39.293 · 25039-25094 · Routed circulation at construction: seeds, four arms, no gain (`homemaker-py-8b2u.17`)
-- §39.294 · 25095-25153 · Oversized rooms: the census, and what a rule against them would cost (`homemaker-py-s36o`)
+- §39.294 · 25095-25154 · Oversized rooms: the census, and what a rule against them would cost (`homemaker-py-s36o`)
+- §39.295 · 25155-25203 · Owner's ruling: a room at twice its size target fails `oversized` (`homemaker-py-s36o`)
