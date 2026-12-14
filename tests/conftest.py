@@ -23,6 +23,7 @@ _GLOBALS = [
     (driver, "SEED_SOLVER"),
     (driver, "LABEL_WRITEBACK"),
     (driver, "AIM_UNDIVIDE"),
+    (operators, "ADJACENCY_AS_SCORED"),
 ]
 
 

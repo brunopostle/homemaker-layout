@@ -599,9 +599,10 @@ def test_polish_finish_unfolds_and_stitches_rescore(fake_inner):
         "share:construct/0", "share:core_divide noop"]
     assert r.history[-1][2].startswith("polish:")
     # the rescore ran with leaf_sharing off (no sharing override reaches the
-    # inner) but collapse_insearch defaults on (homemaker-py-1ph), so that's
-    # the only override present
-    assert fake_inner[-1]["kw"].get("conf_overrides") == {"collapse_insearch": True}
+    # inner) but collapse_insearch (homemaker-py-1ph) and adjacency-as-scored
+    # (homemaker-py-28nc, §39.289) default on, so those are the overrides present
+    assert fake_inner[-1]["kw"].get("conf_overrides") == {
+        "collapse_insearch": True, "collapse_adjacency_as_scored": True}
 
 
 def test_polish_finish_runs_polish_search(fake_inner):

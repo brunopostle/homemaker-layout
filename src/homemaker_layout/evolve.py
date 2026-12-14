@@ -296,12 +296,13 @@ def _parse_args(argv=None) -> argparse.Namespace:
                    help="the same as --guard-connection=off")
     p.add_argument("--adjacency-as-scored", dest="adjacency_as_scored",
                    action=argparse.BooleanOptionalAction,
-                   default=_env_bool("HOMEMAKER_ADJACENCY_AS_SCORED", False),
+                   default=_env_bool("HOMEMAKER_ADJACENCY_AS_SCORED", True),
                    help="the collapse and the CP-SAT labellings credit an "
                         "adjacency as the scorer does: a public room meets 'c' "
                         "(§39.285), a store's 'c' is met through any room but a "
                         "bedroom or a public room, and the collapse credits "
-                        "'street' (homemaker-py-28nc; default: off)")
+                        "'street' (homemaker-py-28nc; on since §39.289; "
+                        "default: on)")
     p.add_argument("--guard-double-loaded", dest="guard_double_loaded",
                    action=argparse.BooleanOptionalAction,
                    default=_env_bool("HOMEMAKER_GUARD_DOUBLE_LOADED", True),

@@ -898,8 +898,9 @@ BRIDGE_CUT = __import__("os").environ.get("HOMEMAKER_BRIDGE_CUT", "0") == "1"
 # but a bedroom or a public room (§39.138, §39.280) and the collapse credits
 # `street` (§39.280). Off, the labellers read codes alone, which is what every
 # search before this one did. It reaches the CP-SAT labellings here and, through
-# `driver._overrides_for`, the collapse. Default OFF until its A/B.
-ADJACENCY_AS_SCORED = __import__("os").environ.get("HOMEMAKER_ADJACENCY_AS_SCORED", "0") == "1"
+# `driver._overrides_for`, the collapse. Default ON since 2026-12-14 (owner, on
+# §39.288-§39.289); read from the environment for the workers' sake.
+ADJACENCY_AS_SCORED = __import__("os").environ.get("HOMEMAKER_ADJACENCY_AS_SCORED", "1") != "0"
 
 
 def _usages_as_scored(reqs) -> "dict[str, str] | None":

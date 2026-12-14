@@ -24829,3 +24829,34 @@ measurement.
 **Verdict**: no resolved loss, so by the rule written before the run the default may go on. The
 `level 0 not connected` lean and the 10-15% time cost are the two things that decision trades
 against health-centre's resolved 3.9-fail gain.
+
+**The `level 0 not connected` lean, looked into before the default went on** (owner, 2026-12-14).
+Every failing design, in either arm, splits its ground-floor circulation the same way: one main
+piece and one stranded `C` stub of 5 to 21 m² beside `da1`, `n`, `t` or `k1` (by code s3's stub is
+the exception at 73 m² in two cells). No stub holds a stair. The question was whether the
+as-scored collapse makes such a stub worth keeping. Each stub was retyped to each neighbouring room
+code and the design re-scored under both in-search collapses:
+
+| design | stub | fails, as is (by code / as scored) | best retype, score multiplier (by code / as scored) |
+|---|---|---|---|
+| by code s3 | `lllr`, `rlrr` | 50 / 55 | x4.7e-7 / x1.3e-4 |
+| as scored s0 | `lllrr` | 51 / 51 | x9.0e-4 / x9.0e-4 |
+| as scored s1 | `lrrlr` | 59 / 48 | x0.016 / x0.016 |
+| as scored s2 | `llrrr` | 49 / 45 | x0.063 / x0.063 |
+| as scored s3 | `rllrr` | 55 / 52 | x0.015 / x0.015 |
+| as scored s4 | `lrrr` | 57 / 49 | x0.0033 / x0.0135 |
+| as scored s6 | `rrlr` | 53 / 48 | x0.0036 / x4.6e-4 |
+
+Retiring the stub clears the hard fail every time, and costs 4 to 21 fails under **either**
+collapse, by the same multiplier in five of seven designs. The stub is what gives its neighbours
+`access` and their `c`. So the switch does not make a stub worth keeping. The stub is the
+dead-end local optimum already named on health-centre (§39.286, §39.288), which no single retype
+escapes. The 5-to-0 split is then most likely the search path, and nothing in the switch's pricing
+explains it (sign test p=0.0625). The decision went ahead on that reading. A move that
+retires a stub while re-homing its rooms' doors is the lever on this family for both programmes,
+with or without the switch.
+
+**`--adjacency-as-scored` is the default since 2026-12-14** (owner, on §39.288-§39.289):
+`HOMEMAKER_ADJACENCY_AS_SCORED` now defaults to `1`, and `--no-adjacency-as-scored` is the old
+search. It is a search knob, so the objective stamp does not move. The search config hash does.
+`flag_ab.py asscored`'s `bycode` arm is no longer the default search.

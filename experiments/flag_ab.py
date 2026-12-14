@@ -96,6 +96,10 @@ PROGRAMMES = ("programme-house", "health-centre", "harbor-house", "maple-court")
 NATIVE_SUFFIX = "+native"
 # name -> (control arm, flagged arm), the flag, the bead and what it is
 EXPERIMENTS = {
+    # RUN AND JUDGED (§39.288 health-centre resolved, §39.289 harbor-house
+    # nothing resolved) and the default since 2026-12-14, so this entry's
+    # `bycode` arm is no longer the default search: to run it again its control
+    # needs --no-adjacency-as-scored.
     "asscored": dict(arms=("bycode", "asscored"), flag="--adjacency-as-scored",
                      env="HOMEMAKER_ADJACENCY_AS_SCORED",
                      bead="homemaker-py-28nc, DESIGN.md §39.287",
