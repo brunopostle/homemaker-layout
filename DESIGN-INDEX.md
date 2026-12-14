@@ -243,7 +243,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (398 of them, 25093 lines)
+## Every section of DESIGN.md (399 of them, 25153 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -692,4 +692,5 @@ below are the most recent work.
 - §39.290 · 24864-24912 · A move that retires a stranded circulation stub: the census, a null (`homemaker-py-prfb`)
 - §39.291 · 24913-24970 · Re-cutting the rooms round a stranded stub: the census, a second null (`homemaker-py-prfb`)
 - §39.292 · 24971-25038 · Routed circulation on finished designs: the router joins, the rooms pay (`homemaker-py-8b2u.17`)
-- §39.293 · 25039-25093 · Routed circulation at construction: seeds, four arms, no gain (`homemaker-py-8b2u.17`)
+- §39.293 · 25039-25094 · Routed circulation at construction: seeds, four arms, no gain (`homemaker-py-8b2u.17`)
+- §39.294 · 25095-25153 · Oversized rooms: the census, and what a rule against them would cost (`homemaker-py-s36o`)

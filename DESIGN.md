@@ -25091,3 +25091,63 @@ construction does adding a corridor pay. The question left is not where to put a
 why the converged designs end with a split one (§39.291's "the comparator's handling of the
 hard fail early in a run"), and that is a search-dynamics question for the box.
 Results: `experiments/results/route-8b2u17/{seed,hug}-*.json`.
+
+### 39.294 Oversized rooms: the census, and what a rule against them would cost (`homemaker-py-s36o`)
+
+§39.257's harbor-house winner fills its north strip with plant room `me1` at 125.6 m^2
+(target 25) on the ground and store `st2` at 125.6 m^2 (target 18) above it. The bead asked
+for a rule to be priced by counterfactual re-score before anything goes to the owner.
+`experiments/diag_s36o_oversize.py` re-scores every committed design at today's objective
+(1,968 after de-duplication, skipping the two non-orthogonal corpora), reads each `size` fail's
+cell, and computes its area against the target `quality_size` centres on (k x target for a
+shared leaf, the sum for a fused one). `--self-test` requires it to see `me1` and `st2` at 5.0x
+and 7.0x on the winner and no rule to fire on an under-size room. Results:
+`experiments/results/oversize-s36o/census.json`.
+
+**What the objective does today.** Under A0 an oversized room is already charged for its
+excess: its size factor is ~0, so its value term (`quality * rate * area`) is ~0 while its
+cost is paid on every square metre. The "excess counts as unallocated" option in the bead is
+therefore what A0 already does. What it does NOT do is grade the fail: `me1` at 34 m^2 (just
+past the fail point, target + 2.15 sigma) and at 125.6 m^2 carry the same single `size` fail.
+The swollen plant room wins because the alternatives for a buried 100 m^2 cost more fails
+(crinkliness on a habitable room; `me1` and `st2` declare `crinkliness: none`).
+
+**How common it is.** Rooms at 2x their target or more, by `usage:`:
+
+| programme | designs | with a room >= 2x | by usage |
+|---|---|---|---|
+| harbor-house | 381 | 302 | toilet 556, bedroom 426, utility 39, living 26 |
+| maple-court | 543 | 491 | bedroom 1299, toilet 1212, utility 56, living 40 |
+| health-centre | 268 | 96 | toilet 103, utility 47, bedroom 7, kitchen 5 |
+| programme-house | 776 | 26 | toilet 28 |
+
+So swelling is not a service-room habit. Most of it is in seeds and older corpora, where
+bedrooms `r` (target 10) and toilets `t`/`tn`/`tt` run to 20x. It is still present in recent
+fields: 64 of 65 `halving-maple-single-rooms` seeds and 25 of 40 `halving-health-corridors`
+designs. Of the race WINNERS at today's objective, only harbor-house's has one: `me1` and
+`st2`.
+
+**What the rules would cost**, as exact arithmetic on A0 (a rule only adds fails, x0.5
+each):
+
+| rule | harbor designs hit / fails added | maple | health | programme-house | best design moves? |
+|---|---|---|---|---|---|
+| `over2`: +1 fail at >= 2x | 302 / 1060 | 491 / 2610 | 96 / 162 | 26 / 31 | no (maple's best +1) |
+| `per-target`: +1 per whole target past the first, at >= 2x | 302 / 3761 | 491 / 5555 | 96 / 400 | 26 / 72 | maple only (best +5, overtaken) |
+| `over2`, `usage: utility` only | 31 / 39 | 54 / 56 | 42 / 47 | 0 / 0 | no |
+| `per-target`, `utility` only | 31 / 91 | 54 / 69 | 42 / 69 | 0 / 0 | no |
+
+No rule changes the best committed design of harbor-house, health-centre or programme-house.
+The harbor winner would go from 16 fails to 18 (`over2`) or 26 (`per-target`). Nothing here
+says what the search would build instead: on the ground the cheapest replacement may be
+yard, and above it a void. That is a race question, and the owner's to rule on first.
+
+**For the owner.** Three questions, with these numbers beside them:
+
+1. Should an oversized room fail harder than one just past its size limit? Today both carry
+   one fail.
+2. If so, which rooms: every room, or only those that declare `crinkliness: none` (where
+   swelling is cheapest)? Restricting it by `usage:` would derive objective structure from what
+   rooms mean, which the owner has ruled against for search structure.
+3. How hard: one more fail at 2x (`over2`) or one per extra target (`per-target`)? The
+   second is steep: up to 126 extra fails on one old harbor design.
