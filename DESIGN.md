@@ -24909,3 +24909,61 @@ The census does not price that, and nothing here suggests building the move the 
 What it does not say: whether a search holding `rehome` as a move would keep the rare child that
 pays later in a run. With 0 of 311 children no worse at the moment of the move, the case for an A/B
 on the box is weak.
+
+### 39.291 Re-cutting the rooms round a stranded stub: the census, a second null (`homemaker-py-prfb`)
+
+The owner re-scoped `prfb` after §39.290: not a relabelling plus a strip, but a TOPOLOGY move that
+removes the stub and re-cuts the small subtree holding it and the rooms it serves, so that a
+corridor reaches every one of them. `experiments/diag_prfb_stub.py --arms recut,lns` prices two
+forms of it on the same 32 artefacts, against the same control (the parent re-tuned 80
+evaluations, the default search's evaluator).
+
+The **wing** is the subtree to re-cut: the lowest common ancestor of the stub's cells and its
+orphans (rooms beside the stub that touch no other circulation), climbed until it borders or holds
+a cell of another circulation piece, and every ancestor of that up to 14 leaves. A wing holding a
+stair cell ends the climb; one the storey below divides is passed over (its cuts would be dead
+fields, CLAUDE.md on inherited cuts).
+
+- `recut`: the wing becomes a 2.4 m `C` spine (the bridge's strip width) with every other cell in
+  one or two banks beside it, each bank cut across the spine with the cells in their old order
+  along it and areas in their old proportion. Four rotations, the spine at either edge and at
+  interior fractions 0.2-0.8 of the wing's depth; a layout is kept only if the storey's own leaf
+  graph shows fewer circulation pieces. The best three by raw score per stub are re-tuned.
+- `lns`: `mutate_ruin_recreate` aimed at the wing: regrown with the seeders' adjacency-aware
+  constructor, anchored on the other pieces' cells beside it, sized from targets. Two draws on
+  the smallest wing and on the largest.
+
+| programme | stubs | with a wing | arm | children | cleared a piece | fails vs re-tuned parent, median | best per design, median | joined and no worse |
+|---|---|---|---|---|---|---|---|---|
+| harbor-house (7 split) | 7 | 4 | recut | 3 | 0 | +27 | +27 | 0 |
+| | | | lns | 10 | 6 | +32.5 | +24.5 | 0 |
+| health-centre (15 split) | 35 | 16 | recut | 29 | 21 | +38 | +27 | 0 |
+| | | | lns | 36 | 13 | +14 | +11 | 0 |
+
+**0 of 78 children joined a piece and were no worse**, and every arm is far worse than §39.290's
+`retire` (best per design +6 harbor, +3 health). The re-cut does what it was built to do -- on
+health-centre 21 of 29 re-tuned children have a piece fewer -- and what it costs is the rooms:
+banks of five or six cells along one spine come out as 1-3 m slivers, so `width`, `size`,
+`proportion` and `narrow room` lead the added fails, and a room that falls below its size check
+drops out as `missing required space`. `lns` costs less on health-centre (+11) and loses the join
+more often: its constructor puts circulation where adjacency asks, not where the other piece is.
+
+Three structural findings matter more than the medians:
+
+- **The wing is usually not small.** 19 of health-centre's 35 stubs and 2 of harbor-house's 7
+  reach no other piece within 14 leaves: the stub's orphans sit across the building from the main
+  corridor, so the subtree that joins them is a third of the storey or more.
+- **Harbor-house's stubs sit beside the stair.** 3 of 7 climbs end on a stair cell, and every
+  harbor wing found is divided on the storey above (`^` in the log), which inherits the re-cut's
+  walls: on s1 the ground floor joins and `level 1 not connected` appears in its place. A re-cut on
+  a multi-storey building is a re-cut of every storey above it.
+- **25 of 35 health-centre wings, and 6 of 7 harbor ones, give no joining layout at all** under a
+  single spine: the other piece touches the wing where no strip through it can reach.
+
+**Reading.** The stub is not repaired by any local move tried -- relabel (§39.289), strip bridge
+(§39.267, §39.290), retire and re-home (§39.290), re-cut and regrow (here). It is how a converged
+design gives a few rooms a door when the main corridor cannot reach them without costing more
+rooms than the hard fail is worth. That points away from repairing a finished design and towards
+the search never settling there: construction that seeds one connected corridor (`8b2u.17` routed
+circulation, `8b2u.18` min-cut seeds) or the comparator's handling of the hard fail early in a run.
+Nothing here is worth building into `operators.py`, and no A/B is warranted.

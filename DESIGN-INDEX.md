@@ -230,6 +230,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | A child budget that depends on the move; supporting a terrace without shrinking a room | §39.122 | both SET ASIDE unbuilt, not measured negative; the section says what would bring each back |
 | P1-fails' hard-fail lead over A0-fails | §39.220, §39.226 | resolved once (−1.25, MDD 1.09), did not reproduce at the sliver objective (68 vs 67 hard over 12 runs); read as noise |
 | Retire a stranded `C` stub and re-home its rooms' doors (also: retire alone, today's cut bridge) | §39.290 | census on 22 split designs, harbor-house and health-centre: 0 of 311 children joined a piece and were no worse than the re-tuned parent; best per design +6 (harbor), +3 to +10 (health) |
+| Re-cut the subtree round a stranded stub as a corridor spine plus room banks, or regrow it with the constructor | §39.291 | census on the same designs: 0 of 78 children joined a piece and were no worse; best per design +27 / +11 to +27; most stubs have no wing within 14 leaves, harbor's wings are divided upstairs |
 
 ## Where the current state is
 
@@ -240,7 +241,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (395 of them, 24911 lines)
+## Every section of DESIGN.md (396 of them, 24969 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -686,4 +687,5 @@ below are the most recent work.
 - §39.287 · 24674-24728 · The search credits adjacency as the scorer does: `--adjacency-as-scored` (`homemaker-py-28nc`)
 - §39.288 · 24729-24781 · The `--adjacency-as-scored` A/B on health-centre: fewer fails, resolved (`homemaker-py-28nc`)
 - §39.289 · 24782-24863 · The `--adjacency-as-scored` A/B on harbor-house: no difference, and the predicted mechanism had nothing to act on (`homemaker-py-28nc`)
-- §39.290 · 24864-24911 · A move that retires a stranded circulation stub: the census, a null (`homemaker-py-prfb`)
+- §39.290 · 24864-24912 · A move that retires a stranded circulation stub: the census, a null (`homemaker-py-prfb`)
+- §39.291 · 24913-24969 · Re-cutting the rooms round a stranded stub: the census, a second null (`homemaker-py-prfb`)
