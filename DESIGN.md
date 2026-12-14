@@ -25201,3 +25201,24 @@ the winner holds no room at 2x its target; the north strip's 100 m^2 surplus bec
 room's area, yard, or circulation, and is not hidden in one service room; the winner's fail
 count is within two of §39.257's 16. If instead the plant room shrinks only to just under 2x
 (50 m^2), the rule has bought a cosmetic change and the excess-area question is open again.
+
+### 39.296 The harbor-house race at the `oversized` ruling: expectations (`homemaker-py-s36o`)
+
+`experiments/run_halving_harbor_oversize.sh`, launched 2026-12-14 on the owner's yes, at
+`6d016f17+orth 2ad7e0ce d8a3008d6c`. The field is §39.257's exactly: its 28 committed seeds and
+3 copies of `init.dom`, with the same file names and so the same rng stream for each candidate.
+The race settings are the same too: 4k -> 128k, eta 2, ranked on total fails, `pivot3`, 7
+slots. Two things differ, the objective (the `oversized` rule) and the search commit
+(`6191a33` -> `2ad7e0ce`). A difference cannot be put on the rule alone. Stage 0 pairs with
+§39.257's through `pair_halving_stages.py`. §39.257's harbor race took 6.1 h. Results:
+`experiments/results/halving-harbor-oversize/`.
+
+Expected, written before it runs:
+
+1. **No room at 2x its target in the winner**, so no `oversized` fail in it.
+2. **The north strip's surplus goes somewhere other than one service room**: another room's
+   area, yard or circulation. If `me1` or `st2` only shrinks to just under 2x (under 50 m^2 or
+   36 m^2) and keeps the rest of the strip, the rule bought a cosmetic change.
+3. **The winner is within two fails of §39.257's 16** (14-18 by the old count, which has no
+   `oversized`).
+4. **A seed wins**, as in every catalogue race.
