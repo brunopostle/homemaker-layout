@@ -25205,7 +25205,8 @@ count is within two of §39.257's 16. If instead the plant room shrinks only to 
 ### 39.296 The harbor-house race at the `oversized` ruling: expectations (`homemaker-py-s36o`)
 
 `experiments/run_halving_harbor_oversize.sh`, launched 2026-12-14 on the owner's yes, at
-`6d016f17+orth 2ad7e0ce d8a3008d6c`. The field is §39.257's exactly: its 28 committed seeds and
+`6d016f17+orth 2ad7e0ce bd9c9b2dda` (the config hash reads the environment, and the race
+sets `pivot3`). The field is §39.257's exactly: its 28 committed seeds and
 3 copies of `init.dom`, with the same file names and so the same rng stream for each candidate.
 The race settings are the same too: 4k -> 128k, eta 2, ranked on total fails, `pivot3`, 7
 slots. Two things differ, the objective (the `oversized` rule) and the search commit
