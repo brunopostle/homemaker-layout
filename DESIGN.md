@@ -25223,3 +25223,36 @@ Expected, written before it runs:
 3. **The winner is within two fails of §39.257's 16** (14-18 by the old count, which has no
    `oversized`).
 4. **A seed wins**, as in every catalogue race.
+
+### 39.297 The harbor-house race at the `oversized` ruling: read (`homemaker-py-s36o`)
+
+`run_halving_harbor_oversize.sh`, 2026-12-14 21:53 to 12-15 05:06 (7.2 h), at `6d016f17+orth
+2ad7e0ce bd9c9b2dda`, over §39.257's field. **Winner `seed-16`, 20 fails, score 3.75e-07**,
+on two storeys: 12 crinkliness, 4 size, 1 width, 1 proportion, 1 adjacency (`t`) and
+`too many spaces: st2`. No `level` fail and no `oversized` fail. §39.257's winner (`seed-20`,
+three storeys), re-scored at today's objective, has 18: its 16 plus the two `oversized`. This
+time `seed-20` was at 63 fails after stage 0, against 50 then, and was out at stage 1.
+
+Against §39.296:
+
+1. **No room at 2x its target -- held.** The largest room against its target is `st2` at 1.3x.
+2. **The surplus did not stay in one service room -- held, and not cosmetically.** `me1` is
+   23.6 m^2 (target 25), and the two `st2` cells are 23.6 and 21.2 (target 18). The second
+   `st2` is the `too many spaces` fail. The plan is a different seed's, so the old north strip
+   does not exist to be refilled.
+3. **Within two fails of 16 -- failed.** 20 fails, or 20 by the old count too, since none is
+   `oversized`. That is also two more than the old winner scores today. The new fails are
+   crinkliness, 12 against 2: the new plan buries rooms where the old one buried plant.
+4. **A seed wins -- held.** `seed-16` carries 0.847 of its seed (field median 0.675).
+
+**Stage 0, paired with §39.257's** (`pair_halving_stages.py`, 31 candidates): fails 63.58
+against 62.94 for the ruled race, a margin of +0.65 with 95% CI [-2.5, +3.8]. That is
+underpowered and not a difference. Structural fails 18.74 against 18.52, the same. The rule
+does not make the start of a race harder.
+
+**What it says.** The rule does what it was ruled to do: nothing in the winner is swollen,
+and `me1` is at its target. The race's best design is two fails worse than the old winner
+re-scored, because the plan that won here buries habitable rooms. It is not the old plan
+squeezed. Which seed wins a 31-candidate race moves with the search commit and with stage
+0's noise as well as with the objective (seed-20 went 50 -> 63 at stage 0), so the 18-vs-20
+gap is not the rule's price. One race cannot separate those.
