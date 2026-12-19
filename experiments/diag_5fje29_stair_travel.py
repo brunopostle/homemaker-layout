@@ -74,7 +74,13 @@ class Walk:
     """The metric walk graph of a design, and what was found building it."""
 
     def __init__(self, fit, root):
-        dom.merge_divided(root)
+        # Owner, 2026-12-19: outdoor space is not circulation, unless sahns are
+        # activated (``allow_sahn_circulation``) in a courtyard building; on the
+        # ground floor an outdoor cell is an escape route (an exit, below).
+        sahn = bool(fit.conf("allow_sahn_circulation"))
+        def outdoor(v):
+            return dom.is_outside(v) and not (sahn and v.type == "S")
+        dom.merge_divided(root, allow_sahn=sahn)
         dom.link(root)
         geometry.clear_cache()
         _, graph_circ, _ = graph.storey_graphs(root, fit.conf("door_width") or 1.2,
@@ -90,7 +96,7 @@ class Walk:
             for a, b, d in G.edges(data=True):
                 if not (dom.is_usable(a) and dom.is_usable(b)):
                     continue
-                oa, ob = dom.is_outside(a), dom.is_outside(b)
+                oa, ob = outdoor(a), outdoor(b)
                 if oa and ob:
                     continue
                 xy = _door(d, a, b)
@@ -107,14 +113,17 @@ class Walk:
                 if dom.is_circulation(a) or dom.is_circulation(b):
                     self.circ.setdefault(i, set()).add(n)
             for v in G.nodes():
-                if (i == 0 and dom.is_circulation(v) and not graph.is_stair_cell(v)
+                if (i == 0 and dom.is_circulation(v) and not outdoor(v)
+                        and not graph.is_stair_cell(v)
                         and fit._public_access(v, root) is not None):
                     n = ("street", id(v))
                     W.add_node(n, xy=geometry.centroid(v), level=0)
                     doors_of.setdefault(v, []).append(n)
                     self.exits.add(n)
+        self.doors_of = {}
         for leaf, ds in doors_of.items():
             ds = list(dict.fromkeys(ds))
+            self.doors_of[leaf] = ds
             lv = W.nodes[ds[0]]["level"]
             if dom.is_circulation(leaf):
                 for p, q in itertools.combinations(ds, 2):
@@ -190,6 +199,111 @@ class Walk:
             ratio.append(w / max(plan, 1.0))
         return excess, ratio, total - len(walks)
 
+    # ------------------------------------------------------------ centrality
+    def centrality(self, force=None):
+        """Measure (b) of 5fje.29: each stair against the best cell it could
+        stand in. A storey's cost is the mean, over its rooms, of the walk to
+        the nearest stair on that storey. A candidate is a node at the
+        centroid of an indoor circulation cell (``C``/``E``, and ``S`` where
+        sahns are circulation), joined to the cell's doors; by the triangle
+        inequality it opens no shortcut. Two relocations, each moving ONE
+        stair and keeping the rest:
+
+        * free: a stair moves to any circulation cell, chosen per storey;
+        * column: a shaft moves to a leaf path that is circulation on every
+          storey it serves, the same cell up the building as a shaft is.
+
+        Returns per-storey and building figures; the building ratio is the
+        total walk now over the total walk after the best move (>= 1, since a
+        stair's own cell is a candidate). ``force`` = {level: [node, ...]}
+        replaces the stairs (the self-test's control).
+        Rooms that reach no stair on their storey are left out, and counted.
+        """
+        G = nx.Graph(self.W)
+        G.remove_edges_from([(a, b) for a, b, d in G.edges(data=True) if d.get("flight")])
+        cand = {}                       # level -> {leaf id: node}
+        for leaf, ds in self.doors_of.items():
+            if not dom.is_circulation(leaf):
+                continue
+            lv = G.nodes[ds[0]]["level"]
+            if graph.is_stair_cell(leaf) and leaf.id in self.stairs.get(lv, {}):
+                n = self.stairs[lv][leaf.id]
+            else:
+                n = ("cand", lv, leaf.id)
+                G.add_node(n, xy=geometry.centroid(leaf), level=lv)
+                for p in ds:
+                    G.add_edge(n, p, weight=math.dist(G.nodes[n]["xy"], G.nodes[p]["xy"]))
+            cand.setdefault(lv, {})[leaf.id] = n
+        stairs = force or {lv: list(ss.values()) for lv, ss in self.stairs.items()}
+        out = {"storeys": {}, "unreached": 0}
+        tot_now = tot_free = 0.0
+        dist = {}                       # level -> {cand node: {room: walk}}
+        for lv, st in stairs.items():
+            if not st or lv not in cand:
+                continue
+            S = G.subgraph([n for n, d in G.nodes(data=True) if d.get("level") == lv])
+            rooms = [r for r, l in self.rooms.items() if l == lv]
+            dl = dist[lv] = {}
+            for c in set(cand[lv].values()) | set(st):
+                dl[c] = nx.single_source_dijkstra_path_length(S, c, weight="weight")
+            walks = out.setdefault("walks", {})[lv] = {}
+            def cost(sset):
+                return [min(dl[s].get(r, math.inf) for s in sset) for r in rooms]
+            now = cost(st)
+            keep = [i for i, x in enumerate(now) if not math.isinf(x)]
+            out["unreached"] += len(rooms) - len(keep)
+            if not keep:
+                continue
+            def total(sset):
+                c = cost(sset)
+                return sum(c[i] for i in keep)
+            t_now = total(st)
+            for c in set(cand[lv].values()):
+                walks[c] = total([c]) / len(keep)
+            best, where = t_now, None
+            for i, s in enumerate(st):
+                for cid, c in cand[lv].items():
+                    t = total(st[:i] + [c] + st[i + 1:])
+                    if t < best - 1e-9:
+                        best, where = t, (s[2] if s[0] == "stair" else s[-1], cid)
+            out["storeys"][lv] = dict(rooms=len(keep), now=t_now / len(keep),
+                                      best=best / len(keep), move=where)
+            tot_now += t_now
+            tot_free += best
+        out["free"] = tot_now / tot_free if tot_free else math.nan
+        out["cand"] = cand
+        # column: move one shaft to a path that is circulation on all its storeys
+        if force is None and dist:
+            flights = nx.Graph([(a, b) for a, b, d in self.W.edges(data=True) if d.get("flight")])
+            flights.add_nodes_from(n for ss in stairs.values() for n in ss)
+            shafts = [{n[1]: n for n in c} for c in nx.connected_components(flights)]
+            def btotal(shs):
+                t = 0.0
+                for lv, dl in dist.items():
+                    rooms = [r for r, l in self.rooms.items() if l == lv]
+                    nodes = [sh[lv] for sh in shs if lv in sh]
+                    if not nodes:
+                        continue
+                    for r in rooms:
+                        x = min(dl[n].get(r, math.inf) if n in dl else math.inf for n in nodes)
+                        y = min(dist[lv][s].get(r, math.inf) for s in stairs[lv])
+                        if not math.isinf(y):
+                            t += x
+                return t
+            t_now = btotal(shafts)
+            best, where = t_now, None
+            for i, sh in enumerate(shafts):
+                lvs = sorted(sh)
+                ids = set.intersection(*(set(cand.get(lv, {})) for lv in lvs))
+                for cid in ids:
+                    new = {lv: cand[lv][cid] for lv in lvs}
+                    t = btotal(shafts[:i] + [new] + shafts[i + 1:])
+                    if t < best - 1e-9:
+                        best, where = t, (sh[lvs[0]][2], cid)
+            out["column"] = t_now / best if best else math.nan
+            out["column_move"] = where
+        return out
+
     # -------------------------------------------------------------- dead end
     def dead_end(self, lv):
         """(worst corridor dead end, worst from a room) on storey ``lv``, or
@@ -228,6 +342,7 @@ def measure(progs, path):
     out = {"prog": prog, "storeys": n, "stairs": len(w.stairs.get(0, {}))}
     if n > 1:
         ex, ra, un = w.detour()
+        out["central"] = w.centrality()
         out.update(pairs=len(ex), unreachable=un,
                    excess_mean=statistics.fmean(ex) if ex else math.nan,
                    excess_max=max(ex, default=math.nan),
@@ -264,6 +379,21 @@ def self_test(progs) -> bool:
         print(f"{path.parent.name}/{path.name}: {len(brute)} pairs, cheap = brute: {same} "
               f"(max diff {diff:.2e}); cheap {1000*(t1-t0):.0f} ms, brute {1000*(t2-t1):.0f} ms")
         ok &= same and len(brute) > 0
+    # centrality controls (on the last design): one stair per storey forced
+    # onto the cell the measure calls best reads 1.0; forced onto the cell
+    # with the longest mean walk it reads well above 1.
+    c = w.centrality()
+    far = {lv: [max(c["cand"][lv].values(),
+                    key=lambda n: c["walks"][lv][n])] for lv in c["storeys"]}
+    near = {lv: [min(c["cand"][lv].values(),
+                     key=lambda n: c["walks"][lv][n])] for lv in c["storeys"]}
+    cf, cn = w.centrality(force=far), w.centrality(force=near)
+    print(f"centrality: as built {c['free']:.3f}, stair at the best cell {cn['free']:.3f}, "
+          f"at the worst {cf['free']:.3f}")
+    ok &= abs(cn["free"] - 1.0) < 1e-9 and cf["free"] > 1.2 and c["free"] >= 1.0
+    # a column move is a free move on every storey at once, so never better
+    print(f"column {c['column']:.3f} <= free {c['free']:.3f}")
+    ok &= 1.0 <= c["column"] <= c["free"] + 1e-9
     w.W.remove_edges_from([(a, b) for a, b, d in w.W.edges(data=True) if d.get("flight")])
     print("no flights: reachable pairs", len(w.detour_cheap()), len(w.detour_brute()))
     ok &= not w.detour_cheap() and not w.detour_brute()
@@ -288,6 +418,11 @@ def fmt(r):
               f"\tpairs {r['pairs']} unreach {r['unreachable']}"
               f"\texcess mean {r['excess_mean']:.1f} max {r['excess_max']:.1f}"
               f"\tratio {r['ratio_mean']:.2f}")
+        c = r["central"]
+        worst = max(c["storeys"].values(), key=lambda v: v["now"] / v["best"], default=None)
+        s += (f"\tcentral free {c['free']:.3f} column {c.get('column', math.nan):.3f}"
+              f" {c.get('column_move')}"
+              + (f" worst storey {worst['now']:.1f}->{worst['best']:.1f} m" if worst else ""))
     return s + f"\t{r['ms']:.0f} ms"
 
 

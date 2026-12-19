@@ -244,7 +244,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (402 of them, 25258 lines)
+## Every section of DESIGN.md (403 of them, 25311 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -697,4 +697,5 @@ below are the most recent work.
 - §39.294 · 25095-25154 · Oversized rooms: the census, and what a rule against them would cost (`homemaker-py-s36o`)
 - §39.295 · 25155-25204 · Owner's ruling: a room at twice its size target fails `oversized` (`homemaker-py-s36o`)
 - §39.296 · 25205-25226 · The harbor-house race at the `oversized` ruling: expectations (`homemaker-py-s36o`)
-- §39.297 · 25227-25258 · The harbor-house race at the `oversized` ruling: read (`homemaker-py-s36o`)
+- §39.297 · 25227-25259 · The harbor-house race at the `oversized` ruling: read (`homemaker-py-s36o`)
+- §39.298 · 25260-25311 · A central stair, measured: each stair against the best cell it could stand in (`homemaker-py-5fje.29`)

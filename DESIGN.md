@@ -25256,3 +25256,56 @@ re-scored, because the plan that won here buries habitable rooms. It is not the 
 squeezed. Which seed wins a 31-candidate race moves with the search commit and with stage
 0's noise as well as with the objective (seed-20 went 50 -> 63 at stage 0), so the 18-vs-20
 gap is not the rule's price. One race cannot separate those.
+
+### 39.298 A central stair, measured: each stair against the best cell it could stand in (`homemaker-py-5fje.29`)
+
+Owner, 2026-12-19, on the open half of `5fje.29`: measure option (b), not a fixed metre threshold
+on the detour. That threshold would grow with the building. On today's race winners the mean
+detour was 8.5-34 m and the walk-over-plan ratio 2.6-6.1, with no break between them. Ruled at
+the same time: **outdoor space is not circulation unless sahns are activated** in a courtyard
+building (`allow_sahn_circulation`, on in no programme today), and **outdoor space on the ground
+floor counts as an escape route**. `diag_5fje29_stair_travel.py` now honours the switch, and
+already treated ground-floor outdoor doors as exits. `5fje.23` was closed on §39.241's corridor
+rulings.
+
+The measure. A storey's cost is the mean walk from each of its rooms to the nearest stair on
+that storey, on the §39.244 walk graph. Every indoor circulation cell gets a candidate node at
+its centroid, joined to its doors. By the triangle inequality this adds no shortcut. Two
+relocations, each moving ONE stair and keeping the rest:
+
+- **free**: the stair moves to any circulation cell, chosen per storey;
+- **column**: the shaft moves to a leaf path that is circulation on every storey it serves. That
+  is a move the search can make, `mutate_stair` relabelling a stacked circulation column.
+
+The figure is the total walk now over the total walk after the best move. It is 1 at best,
+since a stair's own cell is a candidate. Rooms that reach no stair on their storey are left out.
+`--self-test` adds three controls on the maple-court drawing: stairs forced onto the best cell
+read 1.000, forced onto the worst they read 1.93, and column <= free. The first run broke the
+last one: shafts had been built from flight edges alone, so a stair with no flight went
+missing. That is fixed now. A design costs 7-40 ms.
+
+| designs | storeys | free | column | column over 1.2 / 1.25 / 1.3 |
+|---|---|---|---|---|
+| harbor-house race winners, 5 | 2-3 | 1.00-1.46 | 1.00-1.39 | 4 / 2 / 2 |
+| maple-court race winners, 12 | 3 | 1.01-1.50 | 1.00-1.39 | 3 / 3 / 1 |
+| health-centre two-storey winners, 3 | 2 | 1.08-1.41 | 1.00-1.38 | 1 / 1 / 1 |
+| maple-court drawing | 3 | 1.07 | 1.02 | 0 |
+| programme-house cold-start corpora, 21 | 2 | 1.00-1.14 | 1.00 everywhere | 0 |
+
+The counts are unrounded: `maple-cover-connected-bridge/edge-28` is 1.2512 and
+`harbor-bridge-old/seed-2` is 1.2011, so each counts at the threshold it sits on.
+
+What it says:
+
+1. **It separates the case asked about.** Single-stair programme-house reads 1.00 on every
+   column move: its one stair is already where the circulation allows. The larger buildings
+   spread from 1.00 to 1.39, independent of size.
+2. **The latest harbor-house winner (§39.297, `seed-16`) reads 1.31.** Moving its stair `ll`
+   to the column at `lrl` takes the worst storey's mean walk from 13.0 to 9.7 m. A rule at 1.25
+   or 1.3 would fail today's best harbor-house design.
+3. **Free reads above column on most designs** (health `corridors` 1.37 against 1.10): the
+   gain is there, but only with walls moved. A rule on free would charge what no relabelling
+   can mend.
+
+No rule landed. It waits on the owner: column or free, the threshold, and one fail per
+building or per stair.
