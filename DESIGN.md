@@ -25357,3 +25357,24 @@ two of the race it is paired with. Health-centre's recent winners have one store
 show this, so harbor-house or maple-court is the test. If instead the winner pays the fail,
 `mutate_stair` is not reaching the column the rule points at, and the search side is the next
 question rather than the threshold.
+
+### 39.300 The harbor-house race at the `stair not central` ruling: expectations (`homemaker-py-5fje.29`)
+
+`experiments/run_halving_harbor_central.sh`, launched 2026-12-19 on the owner's yes, at
+`15b48390+orth 2ad7e0ce bd9c9b2dda`. The field is §39.257's and §39.296's exactly: 28 committed
+seeds and 3 copies of `init.dom`, under the same names and so the same rng stream for each
+candidate. The settings are the same too: 4k -> 128k, eta 2, ranked on total fails, `pivot3`,
+7 slots. **The search commit and config are the same as §39.296's race, so the objective is the
+only difference**, and this is a cleaner pair than §39.297 was. Stage 0 pairs with §39.297's
+through `pair_halving_stages.py`. Results: `experiments/results/halving-harbor-central/`.
+
+Expected, written before it runs:
+
+1. **The winner holds no `stair not central` fail.** Its stairs read under 1.3 on
+   `diag_5fje29_stair_travel.py`'s column figure.
+2. **Its fails, not counting `stair not central`, are within two of §39.297's 20.**
+3. **Stage 0 does not differ from §39.297's** beyond the new fail itself. The rule removes no
+   candidate's plan, so the start of the race should be the same race. 42 of 382 committed
+   harbor designs pay the fail, so a few candidates should pay it at stage 0.
+4. **If the winner pays the fail**, `mutate_stair` is not reaching the column the rule points
+   at, and the next question is the search, not the threshold.
