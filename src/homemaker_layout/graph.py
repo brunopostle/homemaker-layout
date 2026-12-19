@@ -689,6 +689,113 @@ def dead_ends(graph_circ: nx.Graph, graph_base: nx.Graph, level_id: int,
     return worst
 
 
+def stairs_not_central(graph_circ: "list[nx.Graph]", levels: "list[Node]",
+                       limit: float, sahn: bool = False) -> "list[tuple[int, Node]]":
+    """Stairs that stand far from where they would serve best (owner's ruling,
+    2026-12-19, DESIGN.md §39.298-§39.299; ``homemaker-py-5fje.29``): "in real
+    buildings we like to have stairs at the centre where they are equally
+    accessible from every room".
+
+    The walk. On each storey a metric graph whose nodes are doors (the
+    midpoint of each shared wall in ``graph_circ``, so every edge is a door
+    the scorer allows) and room centroids: inside a circulation cell every
+    pair of its doors is joined by a straight line, a room's centroid is
+    joined to its doors, and a door between two rooms joins them. Outdoor
+    cells are not walked (owner, 2026-12-19: outdoor space is not
+    circulation), except a sahn where ``sahn`` (``allow_sahn_circulation``)
+    makes it circulation. A storey's cost is the sum, over its rooms, of the
+    walk to the nearest stair cell on that storey; rooms that reach no stair
+    are left out.
+
+    The move. A shaft (:func:`stair_shaft` from its lowest cell) may move to
+    any leaf path that is indoor circulation on every storey it serves -- a
+    stacked column the search can relabel. A candidate cell is a node at its
+    centroid joined to its doors; by the triangle inequality it opens no
+    shortcut, and a stair's own cell is a candidate. For each shaft, with the
+    others kept where they are, ratio = the building's walk now / its walk
+    after the best such move. Every shaft whose ratio exceeds ``limit`` is
+    returned once, as ``(level, lowest cell)``, so moving one clears one
+    fail. A single-storey building has no stairs and returns nothing.
+    """
+    def outdoor(v):
+        return dom.is_outside(v) and not (sahn and v.type == "S")
+
+    walks = []                     # per level: (graph, rooms, candidates)
+    shafts: dict = {}              # lowest cell -> {level: cell}
+    for lv, G in enumerate(graph_circ):
+        W = nx.Graph()
+        doors_of: dict = {}
+        for a, b in G.edges():
+            if not (dom.is_usable(a) and dom.is_usable(b)) or outdoor(a) or outdoor(b):
+                continue
+            xy = _door_point(G, a, b)
+            n = ("door", round(xy[0], 4), round(xy[1], 4))
+            W.add_node(n, xy=xy)
+            doors_of.setdefault(a, []).append(n)
+            doors_of.setdefault(b, []).append(n)
+        rooms, cand = [], {}
+        for cell in sorted(doors_of, key=lambda c: c.id):
+            ds = list(dict.fromkeys(doors_of[cell]))
+            c = ("cell", cell.id)
+            W.add_node(c, xy=geometry.centroid(cell))
+            for p in ds:
+                W.add_edge(c, p, weight=math.dist(W.nodes[c]["xy"], W.nodes[p]["xy"]))
+            if dom.is_circulation(cell):
+                for p, q in itertools.combinations(ds, 2):
+                    W.add_edge(p, q, weight=math.dist(W.nodes[p]["xy"], W.nodes[q]["xy"]))
+                cand[cell.id] = c
+                if is_stair_core(cell):
+                    low = cell
+                    while True:
+                        lr = dom._level_root(low)
+                        below = lr.below.by_id(low.id) if lr.below is not None else None
+                        if not is_stair_cell(below):
+                            break
+                        low = below
+                    shafts.setdefault(low, {})[lv] = cell.id
+            else:
+                rooms.append(c)
+        walks.append((W, rooms, cand))
+    if not shafts:
+        return []
+
+    dist: dict = {}                # (level, cell id) -> {room node: walk}
+    def d(lv, cid):
+        k = (lv, cid)
+        if k not in dist:
+            W, rooms, cand = walks[lv]
+            dist[k] = nx.single_source_dijkstra_path_length(W, cand[cid], weight="weight")
+        return dist[k]
+
+    order = sorted(shafts, key=lambda c: (min(shafts[c]), c.id))
+    placed = [dict(shafts[s]) for s in order]
+    counted = {}                   # level -> rooms some stair reaches now
+    for lv, (W, rooms, cand) in enumerate(walks):
+        here = [p[lv] for p in placed if lv in p]
+        counted[lv] = [r for r in rooms if here and any(r in d(lv, c) for c in here)]
+
+    def total(config):
+        t = 0.0
+        for lv, rooms in counted.items():
+            here = [p[lv] for p in config if lv in p]
+            for r in rooms:
+                t += min((d(lv, c).get(r, math.inf) for c in here), default=math.inf)
+        return t
+
+    now = total(placed)
+    out = []
+    for i, low in enumerate(order):
+        lvs = sorted(placed[i])
+        ids = set.intersection(*(set(walks[lv][2]) for lv in lvs))
+        best = now
+        for cid in sorted(ids):
+            t = total(placed[:i] + [{lv: cid for lv in lvs}] + placed[i + 1:])
+            best = min(best, t)
+        if best > 0 and now / best > limit:
+            out.append((lvs[0], low))
+    return out
+
+
 # §39.125, owner's ruling: a stair JOINED the circulation of the storeys it
 # serves, so a storey in two pieces, each on its own stair, was connected
 # through the floor below. REVERSED by the owner on 2026-11-16 (§39.237), on a

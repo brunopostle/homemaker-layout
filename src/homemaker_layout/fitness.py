@@ -120,6 +120,7 @@ _HARD_FAIL_MARKERS = (
     "superfluous circulation",  # §39.241: a cell to give to its room or remove
     "superfluous stair",  # §39.243: two stairs too close to be two ways out
     "dead end",  # §39.246: one-direction escape travel over `dead_end_max`
+    "stair not central",  # §39.299: a shaft with a much better column to stand in
     "narrow room",  # §39.249: a room longer than `room_aspect_max` x its width
     "storey limit",
     "storey minimum",
@@ -435,6 +436,13 @@ CONF_DEFAULTS: dict = {
     # 11 m. Each circulation cell with a room door further than this from two
     # directions of escape fails `dead end`. `false` turns it off.
     "dead_end_max": 11.0,
+    # Owner's ruling, 2026-12-19 (DESIGN.md §39.299, `homemaker-py-5fje.29`):
+    # stairs belong where every room reaches them easily. A shaft fails
+    # `stair not central`, once, when moving it to the best column that is
+    # circulation on every storey it serves would cut the building's total
+    # room-to-nearest-stair walk by more than this ratio
+    # (`graph.stairs_not_central`). `false` turns it off.
+    "stair_central_max": 1.3,
     # Owner's ruling, 2026-11-18 (DESIGN.md §39.249): "any normal room that
     # isn't a corridor that has an aspect ratio more than 2 is not ideal, but
     # usable and room with a ratio more than 2.5 should be considered bad
@@ -3190,6 +3198,13 @@ class Fitness:
         if want_grade and self._conn_grade:
             for gc in graph_circ:
                 grade += graph_mod.circulation_connectivity(gc, self.usages())
+
+        central = self.conf("stair_central_max")
+        if central and len(lvls) > 1:
+            for li, low in graph_mod.stairs_not_central(
+                    graph_circ, lvls, central,
+                    sahn=bool(self.conf("allow_sahn_circulation"))):
+                failures.append(f"{li}/{low.id} stair not central")
 
         cost += self.envelope_cost(lvls)
         building_factor = self.evaluate_building(root, tracking)

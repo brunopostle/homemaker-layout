@@ -190,6 +190,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | Health-centre brief redone: an entrance lobby room `lb1` with `street`, `c` and `rc1` adjacency (a ground room that meets `street` is a front door); reception a staff workspace; clinical rooms beside waiting; a nurse room and an accessible WC; no store reached through a public room (new usage `public`); `ao1`-`rc1`, `mo1`-`ao1` (2026-12-07) | §39.280 |
 | A public room (waiting room, entrance lobby) is general circulation: it joins pieces, gives access and meets `adjacency: c`, and is scored as a room otherwise; still no store reached through it (2026-12-09) | §39.285 |
 | A room at twice its size target or more fails `oversized` on top of `size`, every room whatever its usage, only where `size` already fails (2026-12-14) | §39.295 |
+| A stair shaft fails `stair not central`, once per shaft, where moving it to the best column that is circulation on every storey it serves would cut the total room-to-nearest-stair walk by more than 1.3x. Outdoor space is not circulation unless sahns are activated; ground-floor outdoor space is an escape route (2026-12-19) | §39.299 |
 | "We want to do the right thing; chasing scores is of no value if they depend on flawed logic" | `CLAUDE.md`, applied throughout §39 |
 
 ## Measured and negative: read before proposing again
@@ -244,7 +245,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (403 of them, 25311 lines)
+## Every section of DESIGN.md (404 of them, 25359 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -698,4 +699,5 @@ below are the most recent work.
 - §39.295 · 25155-25204 · Owner's ruling: a room at twice its size target fails `oversized` (`homemaker-py-s36o`)
 - §39.296 · 25205-25226 · The harbor-house race at the `oversized` ruling: expectations (`homemaker-py-s36o`)
 - §39.297 · 25227-25259 · The harbor-house race at the `oversized` ruling: read (`homemaker-py-s36o`)
-- §39.298 · 25260-25311 · A central stair, measured: each stair against the best cell it could stand in (`homemaker-py-5fje.29`)
+- §39.298 · 25260-25312 · A central stair, measured: each stair against the best cell it could stand in (`homemaker-py-5fje.29`)
+- §39.299 · 25313-25359 · Owner's ruling: a stair far from its best column fails `stair not central` (`homemaker-py-5fje.29`)

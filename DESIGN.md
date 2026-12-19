@@ -25309,3 +25309,51 @@ What it says:
 
 No rule landed. It waits on the owner: column or free, the threshold, and one fail per
 building or per stair.
+
+### 39.299 Owner's ruling: a stair far from its best column fails `stair not central` (`homemaker-py-5fje.29`)
+
+Owner, 2026-12-19, on §39.298's three questions: **the column move**, a threshold of **1.3**
+("we can try 1.3 and see how this goes"), and **one fail per stair**. That last follows how
+every other per-thing rule is counted: `stair too long` per stair, `superfluous stair` per
+extra stair, `dead end` and `superfluous circulation` per cell, `level N not connected` per
+extra piece (§39.215), so that each fix the search makes clears one fail. Only the
+building-wide limits (`too many stairs`, `too few stairs`) are single fails.
+
+Landed. `graph.stairs_not_central(graph_circ, levels, limit, sahn)` is §39.298's measure, done
+per shaft. Each shaft (`stair_shaft`, from its lowest cell) is tried at every leaf path that is
+indoor circulation on all the storeys it serves, with the other shafts kept where they are.
+Its ratio is the building's total room-to-nearest-stair walk now over the walk after its best
+move. A shaft over `stair_central_max` (1.3, conf, `false` turns it off) fails
+`L/id stair not central`, a HARD fail, since only a move in topology mends it. Two differences
+from the diagnostic: a stair is `is_stair_core`, the scorer's own test, so a lone `E` cell
+with no flight counts as plain circulation; and the fail is per shaft where §39.298 reported
+the single best move. Outdoor cells are walked only where `allow_sahn_circulation` makes a
+sahn circulation (owner, the same day).
+
+**Verified on every committed design** (`experiments/diag_central_stair.py --snapshot`
+before and after, `--diff`, results in `experiments/results/central-stair/`): 1,969 designs.
+The only change anywhere is the new fail, and every score moved by exactly 0.5 per fail added.
+The 2 designs that raised an error before still raise the same one. The full suite passes: 1167 passed, 1 skipped, 4 xfailed.
+
+| programme | designs hit | fails added | most on one | best committed design |
+|---|---|---|---|---|
+| harbor-house | 42 / 382 | 46 | 2 | unchanged (`harbor-bridge-old/seed-25`), 13 -> 14 |
+| maple-court | 159 / 543 | 173 | 3 | unchanged, 17 |
+| health-centre | 9 / 268 | 9 | 1 | unchanged, 8 |
+| programme-house | 2 / 774 | 2 | 1 | unchanged, 0 |
+
+The programme-house pair are `aim-ab` designs, `s13` and `s32`. §39.297's harbor-house winner
+fails it once, at `0/ll`. `tests/test_stair_central.py` pins that, with its design copied to
+`tests/data/stair-central/`. Its control relabels the shaft into the column the rule points
+at (`ll` <-> `lrl` on both storeys), and the fail goes. The test also covers `false`, a
+threshold of 1.4, one halving per fail, and a building with its shafts removed. A score
+costs 12-13% more on harbor-house and maple-court (21.0 against 18.7 ms, 39.7 against
+35.0 ms, CPU) and 3% on programme-house.
+
+**What a race at this stamp should show** (written before one runs; none is launched): the
+winner holds no `stair not central` fail, and its stairs read under 1.3 by
+`diag_5fje29_stair_travel.py`'s column figure. Its total fails, by the old count, are within
+two of the race it is paired with. Health-centre's recent winners have one storey and cannot
+show this, so harbor-house or maple-court is the test. If instead the winner pays the fail,
+`mutate_stair` is not reaching the column the rule points at, and the search side is the next
+question rather than the threshold.
