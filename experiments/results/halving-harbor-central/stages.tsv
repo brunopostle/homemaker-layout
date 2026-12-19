@@ -1,0 +1,63 @@
+stage	budget	candidate	structural	fails	score	elapsed_s	families
+0	4000	seed-14	9	57	1.8118e-18	394	not adjacent to 15; size 10; proportion 9; access 7; crinkliness 6; oversized 4
+0	4000	seed-11	14	62	5.56501e-20	530	size 14; crinkliness 12; not adjacent to 10; access 10; proportion 7; dead end 4
+0	4000	seed-12	18	48	1.20155e-15	578	crinkliness 16; not adjacent to 14; size 7; access 5; oversized 2; width 1
+0	4000	seed-16	17	54	1.78933e-17	598	crinkliness 14; not adjacent to 9; proportion 8; size 7; access 6; inaccessible usable space 2
+0	4000	seed-13	18	58	8.61006e-19	616	crinkliness 14; not adjacent to 11; size 11; access 7; proportion 6; superfluous circulation 3
+0	4000	seed-10	16	62	8.50617e-20	625	not adjacent to 16; access 12; crinkliness 11; size 8; proportion 7; inaccessible usable space 2
+0	4000	seed-15	24	77	2.21072e-24	663	crinkliness 22; not adjacent to 11; size 9; access 6; proportion 6; inaccessible usable space 2
+0	4000	seed-18	15	65	8.54903e-21	402	not adjacent to 15; crinkliness 12; access 12; size 9; proportion 8; inaccessible usable space 2
+0	4000	seed-17	15	65	5.40562e-21	691	crinkliness 13; proportion 12; not adjacent to 11; access 10; size 8; oversized 6
+0	4000	seed-19	22	64	1.71694e-20	541	crinkliness 19; not adjacent to 12; size 10; access 9; proportion 5; inaccessible usable space 2
+0	4000	seed-1	14	49	5.21723e-16	593	crinkliness 12; proportion 9; not adjacent to 9; size 7; superfluous circulation 3; access 3
+0	4000	seed-20	15	65	5.36666e-21	575	size 10; crinkliness 9; not adjacent to 7; proportion 6; access 5; oversized 3
+0	4000	seed-21	19	62	7.86627e-20	623	crinkliness 16; not adjacent to 12; access 9; size 7; proportion 3; inaccessible usable space 2
+0	4000	seed-22	17	65	5.67943e-21	593	crinkliness 15; not adjacent to 13; proportion 12; access 5; size 3; superfluous circulation 3
+0	4000	seed-24	21	53	4.05773e-17	476	crinkliness 17; not adjacent to 10; size 6; access 5; inaccessible usable space 2; proportion 2
+0	4000	seed-23	21	82	7.17131e-26	741	not adjacent to 25; access 18; crinkliness 16; size 10; proportion 7; inaccessible usable space 3
+0	4000	seed-25	24	73	1.46842e-24	581	crinkliness 21; not adjacent to 20; access 12; proportion 8; size 6; inaccessible usable space 3
+0	4000	seed-27	23	84	1.00448e-26	542	crinkliness 18; proportion 11; size 10; not adjacent to 7; access 7; oversized 4
+0	4000	seed-26	15	79	1.90878e-25	615	proportion 12; crinkliness 11; not adjacent to 10; size 7; superfluous circulation 6; access 5
+0	4000	seed-2	12	50	2.47949e-16	616	not adjacent to 15; access 13; crinkliness 10; size 4; inaccessible usable space 2; proportion 2
+0	4000	seed-28	23	105	4.27153e-34	691	crinkliness 15; not adjacent to 14; proportion 14; access 12; size 10; width 5
+0	4000	seed-6	10	42	8.68382e-14	420	not adjacent to 9; crinkliness 8; size 8; access 5; proportion 4; dead end 3
+0	4000	seed-3	24	61	1.50403e-19	629	crinkliness 19; not adjacent to 18; access 10; proportion 4; size 3; inaccessible usable space 2
+0	4000	seed-4	23	63	3.81074e-20	577	crinkliness 18; not adjacent to 12; access 10; proportion 9; size 6; inaccessible usable space 2
+0	4000	seed-5	18	56	3.04808e-18	675	crinkliness 16; size 12; not adjacent to 7; access 6; proportion 5; oversized 4
+0	4000	seed-7	14	49	4.669e-16	615	crinkliness 13; not adjacent to 11; access 7; proportion 6; size 6; superfluous circulation 2
+0	4000	cold-a	29	73	8.95714e-25	284	crinkliness 23; not adjacent to 12; access 8; size 5; corridor too wide 5; proportion 5
+0	4000	seed-8	16	51	1.74316e-16	587	not adjacent to 13; crinkliness 12; access 8; size 8; inaccessible usable space 2; proportion 2
+0	4000	seed-9	18	59	5.26266e-19	561	crinkliness 16; size 9; proportion 8; not adjacent to 6; access 4; oversized 3
+0	4000	cold-b	27	69	4.89418e-24	346	crinkliness 21; not adjacent to 7; access 6; size 5; corridor too wide 4; proportion 3
+0	4000	cold-c	29	76	8.8307e-26	312	crinkliness 22; not adjacent to 16; access 6; corridor too wide 4; size 3; level 3
+1	8000	seed-7	10	37	1.96859e-12	858	not adjacent to 9; crinkliness 8; access 6; size 6; proportion 4; width 1
+1	8000	seed-24	21	44	2.14535e-14	1064	crinkliness 17; not adjacent to 9; size 7; access 3; inaccessible usable space 2; proportion 2
+1	8000	seed-6	6	35	1.00124e-11	1156	size 7; not adjacent to 5; crinkliness 4; proportion 4; access 3; dead end 2
+1	8000	seed-8	17	45	1.10326e-14	1188	crinkliness 13; not adjacent to 10; size 7; access 6; inaccessible usable space 2; proportion 2
+1	8000	seed-12	18	47	2.73912e-15	1198	crinkliness 16; not adjacent to 13; size 7; access 5; oversized 2; width 1
+1	8000	seed-1	12	39	5.82763e-13	1207	crinkliness 10; not adjacent to 8; size 6; proportion 4; superfluous circulation 3; access 3
+1	8000	seed-2	13	48	1.1537e-15	1209	not adjacent to 12; access 11; crinkliness 11; size 6; inaccessible usable space 2; oversized 2
+1	8000	seed-16	18	47	1.91511e-15	861	crinkliness 14; size 8; not adjacent to 8; access 5; proportion 5; inaccessible usable space 3
+1	8000	seed-10	13	58	1.19395e-18	930	not adjacent to 17; access 14; crinkliness 8; size 7; proportion 5; inaccessible usable space 2
+1	8000	seed-5	18	52	5.40817e-17	1273	crinkliness 16; not adjacent to 9; size 8; proportion 6; access 6; inaccessible usable space 2
+1	8000	seed-14	7	43	3.35751e-14	1185	not adjacent to 15; size 8; access 5; crinkliness 5; proportion 5; inaccessible usable space 2
+1	8000	seed-13	18	53	4.00901e-17	1177	crinkliness 14; not adjacent to 11; access 8; size 8; proportion 6; inaccessible usable space 2
+1	8000	seed-3	23	60	3.03666e-19	1179	crinkliness 18; not adjacent to 18; access 10; proportion 4; size 3; inaccessible usable space 2
+1	8000	seed-9	19	48	8.92688e-16	1197	crinkliness 17; not adjacent to 7; size 7; proportion 5; access 5; width 2
+1	8000	seed-21	19	60	3.39568e-19	985	crinkliness 16; not adjacent to 11; access 8; size 7; proportion 3; inaccessible usable space 2
+1	8000	seed-11	13	57	1.95261e-18	813	crinkliness 11; not adjacent to 11; size 10; access 10; proportion 6; dead end 3
+2	16000	seed-12	18	47	2.75353e-15	1658	crinkliness 16; not adjacent to 13; size 7; access 5; oversized 2; width 1
+2	16000	seed-6	6	26	5.40079e-09	2060	size 7; crinkliness 4; not adjacent to 3; proportion 3; access 2; dead end 2
+2	16000	seed-8	17	42	8.2987e-14	2242	crinkliness 13; size 8; not adjacent to 7; access 5; inaccessible usable space 2; proportion 2
+2	16000	seed-1	11	37	2.4154e-12	2284	crinkliness 8; not adjacent to 8; size 6; proportion 4; access 4; inaccessible usable space 2
+2	16000	seed-24	25	43	2.64562e-14	2307	crinkliness 23; not adjacent to 8; size 7; inaccessible usable space 1; oversized 1; access 1
+2	16000	seed-7	10	32	6.67779e-11	2311	not adjacent to 8; crinkliness 8; access 5; size 4; proportion 3; width 1
+2	16000	seed-14	5	40	2.73937e-13	2377	not adjacent to 13; size 8; proportion 5; access 5; crinkliness 4; width 2
+2	16000	seed-16	17	43	3.6634e-14	1519	crinkliness 14; size 7; not adjacent to 7; proportion 5; access 4; inaccessible usable space 2
+3	32000	seed-7	9	29	5.95737e-10	2904	not adjacent to 9; crinkliness 7; access 4; proportion 3; size 3; width 1
+3	32000	seed-1	10	33	3.78469e-11	2918	crinkliness 7; not adjacent to 7; size 6; proportion 4; access 4; inaccessible usable space 2
+3	32000	seed-14	5	38	1.19722e-12	2934	not adjacent to 15; size 6; proportion 5; access 5; crinkliness 4; stair not central 1
+3	32000	seed-6	5	23	4.26529e-08	3008	size 6; not adjacent to 4; crinkliness 3; access 2; dead end 2; proportion 2
+4	64000	seed-7	8	26	2.90842e-09	5404	crinkliness 7; size 5; not adjacent to 5; proportion 4; access 4; inaccessible usable space 1
+4	64000	seed-6	2	12	0.000113305	5620	size 4; proportion 2; inaccessible usable space 1; width 1; oversized 1; not adjacent to 1
+5	128000	seed-6	2	12	0.000113985	11149	size 4; proportion 2; inaccessible usable space 1; width 1; oversized 1; not adjacent to 1
