@@ -25378,3 +25378,40 @@ Expected, written before it runs:
    harbor designs pay the fail, so a few candidates should pay it at stage 0.
 4. **If the winner pays the fail**, `mutate_stair` is not reaching the column the rule points
    at, and the next question is the search, not the threshold.
+
+### 39.301 The harbor-house race at the `stair not central` ruling: read (`homemaker-py-5fje.29`)
+
+`run_halving_harbor_central.sh`, 2026-12-19 03:49 to 11:43 (7.9 h), at `15b48390+orth
+2ad7e0ce bd9c9b2dda`, over §39.257's field. **Winner `seed-6`, 12 fails, score 1.14e-04**, on
+three storeys: 4 size, 1 `oversized`, 2 proportion, 1 width, 1 adjacency (`t`), `too many
+spaces: st2 (found 4)`, `too few stairs (1, min 2)` and `1 inaccessible usable space`. It
+has no crinkliness and no `stair not central`. §39.297's winner (`seed-16`), re-scored at this
+stamp, has 21 fails (its 20 plus `0/ll stair not central`) and scores 1.87e-07.
+
+Against §39.300:
+
+1. **No `stair not central` in the winner -- held, but by having one stair.** `seed-6` came
+   in with two shafts, `rrrll` and `ll`, and ends with one at `lrrr` (`diag_halving_stairs.py`:
+   moved 22.8 m and 5.1 m). That one reads 1.214 on the column figure (free 1.281), under 1.3.
+   The brief asks for two (`staircase_min`), so the winner pays `too few stairs`, a hard fail,
+   where §39.297's winner paid `stair not central` on one of its two.
+2. **Fails within two of 20, not counting the new fail -- exceeded.** 12, against 20.
+3. **Stage 0 is the same race -- held.** Paired over 31 candidates: fails 63.81 against
+   62.94, margin -0.87, 95% CI [-2.0, +0.3], under the MDD of 1.16. Structural fails 18.71
+   against 18.52, CI [-0.8, +0.4]. Both underpowered: no difference.
+4. Does not apply.
+
+**The 12 against 20 is not the rule's doing on this evidence.** In §39.297's race `seed-6`
+was at 30 fails after stage 3, tied with `seed-16` for the second of two places, and went out
+on the tie. `seed-16` went on to win. Here `seed-6` took a different path from stage 1 (35
+against 37 fails), led at stage 3 with 23, and dropped to 12 at 64k, a budget it never reached
+before. Both races start from the same rng stream for each name, but one changed fail changes
+every comparison after it, so the paths part early. What the pair shows is that the old race
+lost its best candidate on a tie, not that the rule makes better plans.
+
+**What it raises for the owner.** The winner meets `stair not central` by keeping one central
+stair and paying `too few stairs`, on a brief that asks for two. That trade is cheap under
+A0: both are one hard fail at x0.5. It is what the owner's words ask for when there is one
+stair ("stairs at the centre"), and the opposite of the brief when there should be two. It
+has also left one storey with an `inaccessible usable space`. Whether one central stair in a
+building that should have two is acceptable is the owner's call.
