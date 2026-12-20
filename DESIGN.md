@@ -25500,3 +25500,12 @@ Expected, written before it runs:
 **Judging round 4** is built from today's designs, choosing the pairs where A0 and P1 disagree
 most, for the owner to answer blind. It is round 4 because round 3 is reserved for
 `5fje.18`'s shape-matched pairs.
+
+**Round 4, built** (`judge_pairs.py build --round 4 --pairs 30`), at `15b48390+orth` from 197
+designs: `phase3-sliver`, `phase3-q2` and every race `final-*.dom`. Pairs are ranked by how
+strongly A0 and P1 disagree, taking the programmes in turn, and none was judged before. Only
+2 of the 30 pairs use a race final. The rest are Phase 3 designs, because the cold arms of
+Phase 3 spread much more widely than the race finals do, so their disagreements stand out
+more in z. The round therefore asks about the arms on the kind of design a cold search
+makes, not on the best plans this project now produces.
+To answer: `python experiments/judge_pairs.py ask --round 4`.
