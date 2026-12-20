@@ -191,6 +191,7 @@ These are decisions, not measurements. Do not re-argue one from a score.
 | A public room (waiting room, entrance lobby) is general circulation: it joins pieces, gives access and meets `adjacency: c`, and is scored as a room otherwise; still no store reached through it (2026-12-09) | §39.285 |
 | A room at twice its size target or more fails `oversized` on top of `size`, every room whatever its usage, only where `size` already fails (2026-12-14) | §39.295 |
 | A stair shaft fails `stair not central`, once per shaft, where moving it to the best column that is circulation on every storey it serves would cut the total room-to-nearest-stair walk by more than 1.3x. Outdoor space is not circulation unless sahns are activated; ground-floor outdoor space is an escape route (2026-12-19) | §39.299 |
+| One stair must be central; where the brief asks for two, one stair is also a fail. Both already charged, one hard fail each, neither weighted more (2026-12-20) | §39.302 |
 | "We want to do the right thing; chasing scores is of no value if they depend on flawed logic" | `CLAUDE.md`, applied throughout §39 |
 
 ## Measured and negative: read before proposing again
@@ -245,7 +246,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (406 of them, 25417 lines)
+## Every section of DESIGN.md (407 of them, 25438 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -702,4 +703,5 @@ below are the most recent work.
 - §39.298 · 25260-25312 · A central stair, measured: each stair against the best cell it could stand in (`homemaker-py-5fje.29`)
 - §39.299 · 25313-25360 · Owner's ruling: a stair far from its best column fails `stair not central` (`homemaker-py-5fje.29`)
 - §39.300 · 25361-25381 · The harbor-house race at the `stair not central` ruling: expectations (`homemaker-py-5fje.29`)
-- §39.301 · 25382-25417 · The harbor-house race at the `stair not central` ruling: read (`homemaker-py-5fje.29`)
+- §39.301 · 25382-25418 · The harbor-house race at the `stair not central` ruling: read (`homemaker-py-5fje.29`)
+- §39.302 · 25419-25438 · Owner's ruling: one stair must be central, and one where the brief asks for two is still a fail (`homemaker-py-5fje.29`)

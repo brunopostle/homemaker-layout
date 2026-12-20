@@ -25415,3 +25415,24 @@ A0: both are one hard fail at x0.5. It is what the owner's words ask for when th
 stair ("stairs at the centre"), and the opposite of the brief when there should be two. It
 has also left one storey with an `inaccessible usable space`. Whether one central stair in a
 building that should have two is acceptable is the owner's call.
+
+### 39.302 Owner's ruling: one stair must be central, and one where the brief asks for two is still a fail (`homemaker-py-5fje.29`)
+
+Owner, 2026-12-20, on §39.301's question: "When there is one stair it needs to be central, but
+if the brief requires two stairs then one stair is also a fail."
+
+**The scorer already does this, and nothing changes.** `stair not central` is measured on
+every shaft whatever the count, so a lone stair is held to the centre. `too few stairs`
+(`staircase_min`) is charged separately, so a building with one stair on a two-stair brief
+pays it however central that stair is. §39.301's winner pays exactly that: its one stair reads
+1.214, under 1.3, and it fails `too few stairs (1, min 2)`.
+
+What the ruling settles is that the trade §39.301 found is acceptable. Under A0, one central
+stair on a two-stair brief costs the same, one hard fail, as two stairs with one of them not
+central. The owner rules both are fails and does not ask for either to weigh more. If a later
+race shows the search routinely dropping a required stair to escape centrality, that would be
+a question about weight, not about either rule.
+
+`5fje.29` closes. Its three parts are a dead end over 11 m (§39.246), stairs far apart
+(`superfluous stair`, §39.243) and the centre (§39.299, 1.3). The threshold is the owner's
+"try 1.3": a race that shows it biting wrongly reopens it.
