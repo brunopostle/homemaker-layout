@@ -1,0 +1,71 @@
+harbor-house: 31 candidates, budget 4000 rising x2 to 128000, ranked on total fails, 7 slots; at most 6 stages
+  stage 0 (4000): seed-15: 20 structural, 77 fails, score 1.18e-05, 504s
+  stage 0 (4000): seed-13: 18 structural, 59 fails, score 1.57e-06, 568s
+  stage 0 (4000): seed-16: 14 structural, 55 fails, score 5.62e-05, 606s
+  stage 0 (4000): seed-14: 12 structural, 76 fails, score 4.39e-06, 608s
+  stage 0 (4000): seed-12: 20 structural, 65 fails, score 3.67e-05, 610s
+  stage 0 (4000): seed-10: 16 structural, 61 fails, score 1.76e-06, 619s
+  stage 0 (4000): seed-11: 19 structural, 66 fails, score 8.45e-07, 635s
+  stage 0 (4000): seed-19: 22 structural, 73 fails, score 1.18e-06, 428s
+  stage 0 (4000): seed-17: 12 structural, 58 fails, score 2.02e-05, 617s
+  stage 0 (4000): seed-18: 11 structural, 58 fails, score 0.000167, 583s
+  stage 0 (4000): seed-20: 17 structural, 69 fails, score 1.64e-08, 620s
+  stage 0 (4000): seed-1: 12 structural, 54 fails, score 0.000166, 637s
+  stage 0 (4000): seed-21: 22 structural, 63 fails, score 1.9e-06, 649s
+  stage 0 (4000): seed-22: 17 structural, 86 fails, score 8.92e-07, 633s
+  stage 0 (4000): seed-23: 9 structural, 71 fails, score 1.08e-05, 575s
+  stage 0 (4000): seed-25: 15 structural, 81 fails, score 2.34e-07, 504s
+  stage 0 (4000): seed-24: 24 structural, 64 fails, score 3.86e-06, 637s
+  stage 0 (4000): seed-27: 21 structural, 89 fails, score 4.57e-07, 632s
+  stage 0 (4000): seed-28: 13 structural, 91 fails, score 1.65e-08, 614s
+  stage 0 (4000): seed-2: 11 structural, 49 fails, score 0.00049, 616s
+  stage 0 (4000): seed-26: 17 structural, 96 fails, score 2.45e-09, 693s
+  stage 0 (4000): seed-5: 15 structural, 64 fails, score 1.81e-05, 484s
+  stage 0 (4000): seed-3: 18 structural, 54 fails, score 0.000119, 657s
+  stage 0 (4000): seed-4: 16 structural, 58 fails, score 3.87e-05, 617s
+  stage 0 (4000): seed-9: 17 structural, 66 fails, score 1.88e-05, 498s
+  stage 0 (4000): seed-7: 14 structural, 47 fails, score 0.0011, 581s
+  stage 0 (4000): seed-8: 17 structural, 62 fails, score 4.45e-06, 641s
+  stage 0 (4000): seed-6: 15 structural, 61 fails, score 0.000263, 657s
+  stage 0 (4000): cold-a: 29 structural, 77 fails, score 2.12e-10, 323s
+  stage 0 (4000): cold-c: 28 structural, 72 fails, score 1.04e-10, 334s
+  stage 0 (4000): cold-b: 31 structural, 84 fails, score 2.72e-11, 345s
+stage 0: keep seed-7, seed-2, seed-1, seed-3, seed-16, seed-18, seed-4, seed-17, seed-13, seed-6, seed-10, seed-8, seed-21, seed-5, seed-24, seed-12; drop seed-9, seed-11, seed-20, seed-23, cold-c, seed-19, seed-14, seed-15, cold-a, seed-25, cold-b, seed-22, seed-27, seed-28, seed-26
+  stage 1 (8000): seed-3: 18 structural, 53 fails, score 0.000239, 828s
+  stage 1 (8000): seed-4: 18 structural, 48 fails, score 1.77e-05, 1060s
+  stage 1 (8000): seed-2: 11 structural, 47 fails, score 0.00105, 1136s
+  stage 1 (8000): seed-1: 14 structural, 38 fails, score 0.000219, 1158s
+  stage 1 (8000): seed-7: 13 structural, 40 fails, score 0.00111, 1170s
+  stage 1 (8000): seed-16: 15 structural, 38 fails, score 0.000442, 1199s
+  stage 1 (8000): seed-18: 9 structural, 52 fails, score 0.000196, 1247s
+  stage 1 (8000): seed-13: 18 structural, 53 fails, score 5.75e-06, 966s
+  stage 1 (8000): seed-17: 11 structural, 51 fails, score 0.000209, 1289s
+  stage 1 (8000): seed-6: 14 structural, 36 fails, score 0.000322, 1033s
+  stage 1 (8000): seed-21: 20 structural, 51 fails, score 8.61e-06, 1114s
+  stage 1 (8000): seed-8: 13 structural, 38 fails, score 0.000274, 1231s
+  stage 1 (8000): seed-5: 16 structural, 53 fails, score 8.89e-05, 1187s
+  stage 1 (8000): seed-10: 16 structural, 58 fails, score 3.84e-06, 1287s
+  stage 1 (8000): seed-24: 20 structural, 59 fails, score 1.7e-05, 709s
+  stage 1 (8000): seed-12: 18 structural, 47 fails, score 5.06e-05, 725s
+stage 1: keep seed-6, seed-16, seed-8, seed-1, seed-7, seed-2, seed-12, seed-4; drop seed-17, seed-21, seed-18, seed-3, seed-5, seed-13, seed-10, seed-24
+  stage 2 (16000): seed-1: 14 structural, 36 fails, score 0.000453, 1918s
+  stage 2 (16000): seed-7: 14 structural, 39 fails, score 0.00102, 1938s
+  stage 2 (16000): seed-12: 18 structural, 46 fails, score 0.000185, 2214s
+  stage 2 (16000): seed-2: 9 structural, 44 fails, score 0.00328, 2272s
+  stage 2 (16000): seed-8: 8 structural, 35 fails, score 0.00106, 2325s
+  stage 2 (16000): seed-16: 15 structural, 38 fails, score 0.000245, 2365s
+  stage 2 (16000): seed-6: 13 structural, 35 fails, score 0.00088, 2411s
+  stage 2 (16000): seed-4: 14 structural, 41 fails, score 0.000248, 1551s
+stage 2: keep seed-8, seed-6, seed-1, seed-16; drop seed-7, seed-4, seed-2, seed-12
+  stage 3 (32000): seed-8: 8 structural, 25 fails, score 0.0125, 2844s
+  stage 3 (32000): seed-1: 13 structural, 32 fails, score 0.0009, 2894s
+  stage 3 (32000): seed-16: 15 structural, 34 fails, score 0.000505, 2918s
+  stage 3 (32000): seed-6: 12 structural, 28 fails, score 0.000771, 3062s
+stage 3: keep seed-8, seed-6; drop seed-1, seed-16
+  stage 4 (64000): seed-8: 4 structural, 23 fails, score 0.0431, 5440s
+  stage 4 (64000): seed-6: 12 structural, 25 fails, score 0.00116, 5618s
+stage 4: keep seed-8; drop seed-6
+  stage 5 (128000): seed-8: 4 structural, 19 fails, score 0.0989, 10225s
+
+winner seed-8: 4 structural, 19 fails, score 0.0989 (stage 5, budget 128000)
+wrote experiments/results/halving-harbor-p1/winner.dom
