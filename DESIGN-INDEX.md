@@ -246,7 +246,7 @@ below are the most recent work.
 
 <!-- GENERATED BELOW THIS LINE by experiments/build_design_index.py -- do not edit -->
 
-## Every section of DESIGN.md (407 of them, 25438 lines)
+## Every section of DESIGN.md (408 of them, 25502 lines)
 
 `lines` is where to read: `sed -n '<first>,<last>p' DESIGN.md`, or the Read tool with that offset and limit. A top-level section's range is its own introduction only; its subsections follow with theirs.
 
@@ -704,4 +704,5 @@ below are the most recent work.
 - §39.299 · 25313-25360 · Owner's ruling: a stair far from its best column fails `stair not central` (`homemaker-py-5fje.29`)
 - §39.300 · 25361-25381 · The harbor-house race at the `stair not central` ruling: expectations (`homemaker-py-5fje.29`)
 - §39.301 · 25382-25418 · The harbor-house race at the `stair not central` ruling: read (`homemaker-py-5fje.29`)
-- §39.302 · 25419-25438 · Owner's ruling: one stair must be central, and one where the brief asks for two is still a fail (`homemaker-py-5fje.29`)
+- §39.302 · 25419-25439 · Owner's ruling: one stair must be central, and one where the brief asks for two is still a fail (`homemaker-py-5fje.29`)
+- §39.303 · 25440-25502 · The aggregation re-posed at `15b48390`: today's numbers, a P1 race on harbor-house, and judging round 4 (`homemaker-py-5fje.30`)

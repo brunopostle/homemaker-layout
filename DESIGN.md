@@ -25436,3 +25436,67 @@ a question about weight, not about either rule.
 `5fje.29` closes. Its three parts are a dead end over 11 m (§39.246), stairs far apart
 (`superfluous stair`, §39.243) and the centre (§39.299, 1.3). The threshold is the owner's
 "try 1.3": a race that shows it biting wrongly reopens it.
+
+### 39.303 The aggregation re-posed at `15b48390`: today's numbers, a P1 race on harbor-house, and judging round 4 (`homemaker-py-5fje.30`)
+
+§39.227 left A0 as the default until shape (`5fje.8`), token rooms (`hlm1`) and the stair
+rulings had moved the objective. All three have closed, so on 2026-12-20 the owner chose to
+bring the question back. The measurements below were made in a container at `15b48390+orth`.
+
+**The judging no longer separates the arms.** `judge_pairs.py report --rescore` scores every
+design of rounds 0-2 with today's code. A0 agrees with the owner on **44 of 71** decisive
+pairs (p 0.057) and P1 on **45** (p 0.032). At `2d4f3d4` (§39.225) the split was 38 to 46.
+The movement is almost all in round 0, where A0 went from 9 of 25 as built to 16 today and P1
+from 16 to 17. Round 1 is 8 and 10 of 17, unchanged. Round 2 is 20 and 18 of 29, against 21
+and 20. Since round 0 was built, 31 of A0's 96 pairwise preferences and 25 of P1's have
+flipped. The rulings since `c73dfde` (stair fit, circulation as a network, slivers, shape,
+token rooms, the stair rules) moved A0 towards the judge's choices on exactly the pairs P1 used
+to win. The report-card facts are unchanged in what they say: the plan chosen has fewer
+slivers (2 of 27, p 6e-6) and more missing rooms (11 of 13, p 0.02), meaning a room left out
+was preferred to a token room.
+
+**But the arms still rank today's designs differently.** 89 searched designs were re-ranked
+under A0, P1 and P2: the 48 of `phase3-sliver` and every `final-*.dom` of the
+`halving-*` races (scratch script, scores from `judge_pairs.score_all`).
+
+| programme | designs | tau A0-P1 | pairs ordered differently | same best design |
+|---|---|---|---|---|
+| harbor-house | 19 | 0.64 | 31 of 171 | no |
+| health-centre | 12 | 0.38 | 20 of 66 | no |
+| maple-court | 46 | 0.58 | 219 of 1035 | no |
+| programme-house | 12 | 0.61 | 13 of 66 | no |
+
+P1 and P2 agree with each other far more closely: tau 0.78-0.93 everywhere except
+programme-house. So the aggregation still decides which design wins, and the judging so far
+cannot say which choice is right. That leaves two questions: what the search does under each
+arm, and which of their disagreements the owner sides with at today's objective.
+
+**The race.** `experiments/run_halving_harbor_p1.sh` reruns §39.300's race, over the same 31
+candidates under the same names and with the same settings, with one change:
+`HOMEMAKER_AGGREGATION=P1`. The stamp is `15b48390+orth+P1 2ad7e0ce bd9c9b2dda`. The search
+commit and config are the A0 race's, so the aggregation is the only difference. The race still
+ranks on total fails, which makes this the P1-fails arm. Under `--rank fails` the aggregation
+acts in two places: in every inner-loop ratio solve, and in breaking ties between equal fail
+counts. Stage 0 pairs with §39.301's race through `pair_halving_stages.py`, and the stage-0
+designs are carded with `report_card.py` on both sides. Results go to
+`experiments/results/halving-harbor-p1/`.
+
+Expected, written before it runs:
+
+1. **Stage 0 total fails within the MDD of the A0 race's 63.81** (MDD about 1.2). Phase 3 at the
+   sliver objective found no resolved fail difference between A0-fails and P1-fails (§39.226).
+   If one resolves here it is more likely to favour A0, because §39.200's re-tunes raised the
+   fail count under the P arms.
+2. **At stage 0, P1 has fewer circulation pieces and a lower `adj_share`** than A0, paired.
+   This is the one trade both Phase 3 runs pointed to (§39.220, §39.226). Over 31 pairs it may
+   still be unresolved, but the direction should be P1's.
+3. **At stage 0, P1 rooms sit nearer their brief**: lower `shortfall_m2`, and `surplus_m2` no
+   higher. Under P1 every required room is one equal vote, so walls move toward the target
+   rather than toward area (§39.200, §39.208).
+4. **The winner is one sample, so I make no claim about it** beyond fails within ±4 of the A0
+   race's 12. §39.301 showed that two races over one field part company after stage 0, and a
+   winner can come down to a tie.
+
+**Judging round 4** is built from today's designs, choosing the pairs where A0 and P1 disagree
+most, for the owner to answer blind. It is round 4 because round 3 is reserved for
+`5fje.18`'s shape-matched pairs.
