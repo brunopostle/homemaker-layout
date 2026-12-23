@@ -29,6 +29,8 @@ export HOMEMAKER_ORTHOGONAL_DIVISION=1
 # The recipe does not fit the views to the sheet: at 1:100 everything bigger
 # than programme-house overflows A2, and at 1:200 so do the buildings with
 # eight or more views.
+# The two *-best picks are the highest-scoring committed designs at 15b48390+orth
+# (2026-12-23); the others were picked at older objectives.
 PICKS="
 programme-house|experiments/results/seedsolve-ab/seedsolve-ab-programme-house-built-s3.dom|examples/programme-house|100|A2|
 harbor-house-handseed|examples/harbor-house/handseed-4428262+orth-500000-s2.dom|examples/harbor-house|200|A1|
@@ -36,6 +38,8 @@ harbor-house-evolved|experiments/results/halving-harbor-heights/best-heights-nos
 maple-court|experiments/results/halving-maple-connect/guard/winner.dom|examples/maple-court|200|A1|
 maple-court-cover|experiments/results/halving-maple-cover-pieces-bridge/final-edge-17.dom|examples/maple-court|200|A1|
 health-centre|experiments/results/pivot-ab/pivot-ab-health-centre-pivot-s4.dom|examples/health-centre|200|A2|
+programme-house-best|experiments/results/phase3-q2/A0-tiers--programme-house--3.dom|examples/programme-house|100|A2|
+harbor-house-best|experiments/results/halving-harbor-central/winner.dom|examples/harbor-house|200|A1|
 "
 
 draw() {
